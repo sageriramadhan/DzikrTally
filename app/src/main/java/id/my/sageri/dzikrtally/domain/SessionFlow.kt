@@ -33,7 +33,6 @@ data class FlowState(
  */
 class SessionFlow(
     val session: DzikirSession,
-    private val idleLimitMs: Long = 60_000,
     private val now: () -> Long,
     private val buzz: (Buzz) -> Unit,
 ) {
@@ -48,6 +47,7 @@ class SessionFlow(
     private var askDeadline = 0L
 
     private val phase get() = _state.value.phase
+    private val idleLimitMs get() = session.settings().idleSeconds * 1_000L
 
     // Daur hidup aplikasi
 

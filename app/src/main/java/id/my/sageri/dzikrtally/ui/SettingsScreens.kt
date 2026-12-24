@@ -1,0 +1,291 @@
+package id.my.sageri.dzikrtally.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.rotary.onRotaryScrollEvent
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.wear.compose.foundation.lazy.items
+import androidx.wear.compose.material3.Button
+import androidx.wear.compose.material3.ButtonDefaults
+import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.SurfaceTransformation
+import androidx.wear.compose.material3.lazy.rememberTransformationSpec
+import androidx.wear.compose.material3.lazy.transformedHeight
+import id.my.sageri.dzikrtally.R
+import id.my.sageri.dzikrtally.domain.Accent
+import id.my.sageri.dzikrtally.domain.Settings
+import id.my.sageri.dzikrtally.domain.TextScale
+import id.my.sageri.dzikrtally.domain.Vibration
+import id.my.sageri.dzikrtally.ui.theme.schemeOf
+import kotlin.math.abs
+
+private const val DEFAULT_CUSTOM = 40
+private val optionStyle = TextStyle(fontSize = 13.2.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold)
+
+enum class SettingsGroup(@StringRes val title: Int, @StringRes val hint: Int) {
+    DZIKIR(R.string.settings_dzikir, R.string.settings_dzikir_hint),
+    DISPLAY(R.string.settings_display, R.string.settings_display_hint),
+}
+
+enum class Setting(@StringRes val title: Int, val group: SettingsGroup) {
+    VIBRATION(R.string.vibration, SettingsGroup.DZIKIR),
+    MULTIPLE(R.string.vibrate_every, SettingsGroup.DZIKIR),
+    CHANGE_CUE(R.string.change_cue, SettingsGroup.DZIKIR),
+    IDLE(R.string.idle_limit, SettingsGroup.DZIKIR),
+    COLOR(R.string.color, SettingsGroup.DISPLAY),
+    ARABIC(R.string.size_arabic, SettingsGroup.DISPLAY),
+    LATIN(R.string.size_latin, SettingsGroup.DISPLAY),
+    MEANING(R.string.size_meaning, SettingsGroup.DISPLAY),
+}
+
+/** [result] null berarti pilihan ini membuka layar angka sendiri. */
+private class Option(val label: String, val selected: Boolean, val result: Settings?, val swatch: Color? = null)
+
+@Composable
+fun SettingsScreen(onBack: () -> Unit, onGroup: (SettingsGroup) -> Unit) {
+    val spec = rememberTransformationSpec()
+    BackList(stringResource(R.string.settings), onBack) {
+        items(SettingsGroup.entries) { group ->
+            SettingRow(stringResource(group.title), stringResource(group.hint), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec)) { onGroup(group) }
+        }
+    }
+}
+
+@Composable
+fun SettingsGroupScreen(
+    group: SettingsGroup,
+    settings: Settings,
+    previewArabic: String,
+    onBack: () -> Unit,
+    onOpen: (Setting) -> Unit,
+) {
+    val spec = rememberTransformationSpec()
+    BackList(stringResource(group.title), onBack) {
+        if (group == SettingsGroup.DISPLAY) item { ReadingPreview(previewArabic) }
+        items(Setting.entries.filter { it.group == group }) { setting ->
+            SettingRow(stringResource(setting.title), valueOf(setting, settings), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec)) { onOpen(setting) }
+        }
+    }
+}
+
+@Composable
+fun SettingOptionsScreen(
+    setting: Setting,
+    settings: Settings,
+    onBack: () -> Unit,
+    onPick: (Settings) -> Unit,
+    onCustom: () -> Unit,
+) {
+    val options = optionsOf(setting, settings)
+    val colors = MaterialTheme.colorScheme
+    val spec = rememberTransformationSpec()
+    BackList(stringResource(setting.title), onBack) {
+        items(options) { option ->
+            val content = if (option.selected) colors.onPrimary else colors.onSurface
+            Button(
+                onClick = { option.result?.let(onPick) ?: onCustom() },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).transformedHeight(this, spec)
+                    .semantics {
+                        role = Role.RadioButton
+                        selected = option.selected
+                    },
+                transformation = SurfaceTransformation(spec),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (option.selected) colors.primary else colors.surfaceContainer,
+                    contentColor = content,
+                ),
+            ) {
+                Styled(option.label, optionStyle, Modifier.weight(1f), content)
+                Box(
+                    Modifier.size(15.dp).border(1.4.dp, content, CircleShape).padding(1.4.dp)
+                        .background(option.swatch ?: if (option.selected) content else Color.Transparent, CircleShape),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun CustomMultipleScreen(current: Int, onBack: () -> Unit, onSave: (Int) -> Unit) {
+    var value by rememberSaveable { mutableIntStateOf(if (current in Settings.MULTIPLES) DEFAULT_CUSTOM else current) }
+    var turned by remember { mutableFloatStateOf(0f) }
+    val turnPerStep = with(LocalDensity.current) { 24.dp.toPx() }
+    val focus = remember { FocusRequester() }
+    val colors = MaterialTheme.colorScheme
+    fun change(by: Int) {
+        value = (value + by).coerceIn(Settings.MULTIPLE_RANGE)
+    }
+    LaunchedEffect(Unit) { focus.requestFocus() }
+    Column(
+        Modifier.fillMaxSize().background(colors.background)
+            .onRotaryScrollEvent {
+                turned += it.verticalScrollPixels
+                if (abs(turned) >= turnPerStep) {
+                    change(if (turned > 0) 1 else -1)
+                    turned = 0f
+                }
+                true
+            }
+            .focusRequester(focus).focusable()
+            .padding(top = 17.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        BackHeader(stringResource(R.string.vibrate_every_title), onBack, Modifier.width(118.dp))
+        CountText("%d".format(value), TextStyle(fontSize = 49.sp, lineHeight = 52.sp, fontWeight = FontWeight.SemiBold))
+        Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
+            RoundButton("−", R.string.decrease, 40.dp) { change(-1) }
+            Button(
+                onClick = { onSave(value) },
+                modifier = Modifier.size(62.dp, 40.dp),
+                contentPadding = PaddingValues(0.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
+            ) {
+                Styled(
+                    stringResource(R.string.save), optionStyle.copy(fontSize = 12.7.sp, textAlign = TextAlign.Center),
+                    Modifier.fillMaxWidth(), colors.onPrimary,
+                )
+            }
+            RoundButton("+", R.string.increase, 40.dp) { change(1) }
+        }
+        Styled(
+            stringResource(R.string.or_turn_bezel), TextStyle(fontSize = 11.3.sp, lineHeight = 14.sp),
+            color = colors.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun ReadingPreview(arabic: String) {
+    val scale = LocalReadingScale.current
+    val text = textOf("tasbih")
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxWidth().heightIn(min = 70.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        ArabicText(arabic, TextStyle(fontSize = 18.8.sp * scale.arabic, lineHeight = 26.4.sp * scale.arabic), colors.secondary)
+        Styled(
+            stringResource(text.latin),
+            TextStyle(fontSize = 13.2.sp * scale.latin, lineHeight = 15.8.sp * scale.latin, fontWeight = FontWeight.SemiBold),
+        )
+        Styled(
+            stringResource(text.meaning),
+            TextStyle(fontSize = 11.8.sp * scale.meaning, lineHeight = 15.3.sp * scale.meaning),
+            color = colors.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun SettingRow(
+    label: String,
+    value: String,
+    modifier: Modifier,
+    transformation: SurfaceTransformation,
+    onClick: () -> Unit,
+) = Button(
+    onClick = onClick,
+    modifier = modifier.fillMaxWidth().heightIn(min = 43.dp),
+    transformation = transformation,
+    colors = ButtonDefaults.buttonColors(
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ),
+) {
+    Column(Modifier.weight(1f)) {
+        Styled(label, TextStyle(fontSize = 12.2.sp, lineHeight = 14.6.sp, fontWeight = FontWeight.SemiBold))
+        Styled(
+            value, TextStyle(fontSize = 11.3.sp, lineHeight = 13.6.sp, fontWeight = FontWeight.Medium),
+            color = MaterialTheme.colorScheme.secondary,
+        )
+    }
+}
+
+@Composable
+private fun valueOf(setting: Setting, settings: Settings): String =
+    if (setting == Setting.MULTIPLE) "%d".format(settings.multiple)
+    else optionsOf(setting, settings).first { it.selected }.label
+
+@Composable
+private fun optionsOf(setting: Setting, s: Settings): List<Option> = when (setting) {
+    Setting.VIBRATION -> Vibration.entries.map {
+        val label = when (it) {
+            Vibration.OFF -> R.string.off
+            Vibration.LIGHT -> R.string.vibration_light
+            Vibration.MEDIUM -> R.string.vibration_medium
+            Vibration.STRONG -> R.string.vibration_strong
+        }
+        Option(stringResource(label), it == s.vibration, s.copy(vibration = it))
+    }
+    Setting.MULTIPLE -> Settings.MULTIPLES.map { Option("%d".format(it), it == s.multiple, s.copy(multiple = it)) } +
+        Option(stringResource(R.string.custom), s.multiple !in Settings.MULTIPLES, null)
+    Setting.CHANGE_CUE -> listOf(false to R.string.off, true to R.string.on).map { (on, label) ->
+        Option(stringResource(label), on == s.changeCue, s.copy(changeCue = on))
+    }
+    Setting.IDLE -> listOf(30 to R.string.idle_30s, 60 to R.string.idle_1m).map { (seconds, label) ->
+        Option(stringResource(label), seconds == s.idleSeconds, s.copy(idleSeconds = seconds))
+    }
+    Setting.COLOR -> Accent.entries.map {
+        val label = when (it) {
+            Accent.EMERALD -> R.string.color_emerald
+            Accent.BLUE -> R.string.color_blue
+            Accent.PURPLE -> R.string.color_purple
+            Accent.GOLD -> R.string.color_gold
+            Accent.WHITE -> R.string.color_white
+        }
+        Option(stringResource(label), it == s.accent, s.copy(accent = it), schemeOf(it).primary)
+    }
+    Setting.ARABIC -> sizeOptions(s.arabicSize) { s.copy(arabicSize = it) }
+    Setting.LATIN -> sizeOptions(s.latinSize) { s.copy(latinSize = it) }
+    Setting.MEANING -> sizeOptions(s.meaningSize) { s.copy(meaningSize = it) }
+}
+
+@Composable
+private fun sizeOptions(current: TextScale, change: (TextScale) -> Settings) = TextScale.entries.map {
+    val label = when (it) {
+        TextScale.SMALL -> R.string.size_small
+        TextScale.MEDIUM -> R.string.size_medium
+        TextScale.LARGE -> R.string.size_large
+    }
+    Option(stringResource(label), it == current, change(it))
+}

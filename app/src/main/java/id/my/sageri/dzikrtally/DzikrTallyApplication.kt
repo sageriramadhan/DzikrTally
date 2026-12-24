@@ -7,10 +7,13 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import id.my.sageri.dzikrtally.data.CounterStore
 import id.my.sageri.dzikrtally.data.Haptics
+import id.my.sageri.dzikrtally.data.SettingsStore
+import id.my.sageri.dzikrtally.domain.Buzz
 import id.my.sageri.dzikrtally.domain.CounterState
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.DzikirSession
 import id.my.sageri.dzikrtally.domain.SessionFlow
+import id.my.sageri.dzikrtally.domain.Settings
 import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -25,6 +28,11 @@ private val Application.counterDataStore by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )
 
+private val Application.settingsDataStore by preferencesDataStore(
+    name = "settings",
+    corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+)
+
 /** Sesi hidup selama proses aplikasi, jadi penulisan tidak terputus saat layar ditutup. */
 class DzikrTallyApplication : Application() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -33,23 +41,42 @@ class DzikrTallyApplication : Application() {
     /** Null selama data masih dibaca. */
     val flow: StateFlow<SessionFlow?> = _flow
 
+    private val _settings = MutableStateFlow(Settings())
+
+    /** Sudah berisi data tersimpan begitu [flow] tidak null. */
+    val settings: StateFlow<Settings> = _settings
+
+    private val pendingSettings = Channel<Settings>(Channel.CONFLATED)
+    private val haptics by lazy { Haptics(this) { settings.value.vibration } }
+
+    fun changeSettings(new: Settings) {
+        val old = _settings.value
+        _settings.value = new
+        pendingSettings.trySend(new)
+        // Contoh getaran, supaya tingkatnya bisa langsung dirasakan.
+        if (new.vibration != old.vibration) haptics.play(Buzz.MULTIPLE)
+    }
+
     override fun onCreate() {
         super.onCreate()
         val store = CounterStore(counterDataStore)
-        val haptics = Haptics(this)
+        val settingsStore = SettingsStore(settingsDataStore)
         // Satu penulis berurutan. Jika ketukan lebih cepat dari penulisan, yang terbaru menang.
         val pending = Channel<CounterState>(Channel.CONFLATED)
         scope.launch {
             val catalog = assets.open("dzikir.json").bufferedReader().use { it.readText() }
                 .let(DzikirCatalog::parse)
+            _settings.value = settingsStore.load()
             val session = DzikirSession(
                 catalog = catalog,
                 initial = store.load(),
+                settings = settings::value,
                 today = { LocalDate.now().toEpochDay() },
                 save = { pending.trySend(it) },
                 buzz = haptics::play,
             )
             _flow.value = SessionFlow(session, now = SystemClock::elapsedRealtime, buzz = haptics::play)
+            launch { for (new in pendingSettings) settingsStore.save(new) }
             for (state in pending) store.save(state)
         }
     }

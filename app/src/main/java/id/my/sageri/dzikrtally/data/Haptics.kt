@@ -6,18 +6,23 @@ import android.os.VibrationAttributes
 import android.os.VibrationEffect
 import android.os.Vibrator
 import id.my.sageri.dzikrtally.domain.Buzz
+import id.my.sageri.dzikrtally.domain.Vibration
 
-/** Tingkat Sedang. Pilihan tingkat lain menyusul bersama Pengaturan. */
-class Haptics(context: Context) {
+class Haptics(context: Context, private val level: () -> Vibration) {
     private val vibrator = context.getSystemService(Vibrator::class.java)
 
     fun play(buzz: Buzz) {
+        val strength = when (level()) {
+            Vibration.OFF -> return
+            Vibration.LIGHT -> 80
+            Vibration.MEDIUM -> 160
+            Vibration.STRONG -> 255
+        }
         val effect = when (buzz) {
-            Buzz.MULTIPLE -> VibrationEffect.createOneShot(150, 160)
-            Buzz.TARGET -> VibrationEffect.createOneShot(800, 160)
-            Buzz.ASK -> VibrationEffect.createWaveform(
-                longArrayOf(0, 200, 200, 200, 200, 200), intArrayOf(0, 160, 0, 160, 0, 160), -1,
-            )
+            Buzz.MULTIPLE -> VibrationEffect.createOneShot(150, strength)
+            Buzz.TARGET -> VibrationEffect.createOneShot(800, strength)
+            Buzz.ASK -> pulses(strength, 200, 200, 200, 200, 200)
+            Buzz.CHANGE -> pulses(strength, 60, 90, 60)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             vibrator.vibrate(
@@ -28,4 +33,9 @@ class Haptics(context: Context) {
             vibrator.vibrate(effect)
         }
     }
+
+    /** Lama nyala dan jeda bergantian, dimulai dari nyala. */
+    private fun pulses(strength: Int, vararg timings: Long) = VibrationEffect.createWaveform(
+        timings, IntArray(timings.size) { if (it % 2 == 0) strength else 0 }, -1,
+    )
 }

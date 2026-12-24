@@ -33,6 +33,8 @@ import id.my.sageri.dzikrtally.ui.theme.BaseTextStyle
 internal class Canvas432(private val unit: Dp, private val density: Density) {
     fun dp(px: Int): Dp = unit * px
 
+    fun px(px: Int): Int = with(density) { dp(px).roundToPx() }
+
     fun text(size: Int, lineHeight: Int, weight: FontWeight) = with(density) {
         TextStyle(
             fontSize = dp(size).toSp(),
@@ -85,11 +87,12 @@ internal fun Styled(
 
 @Composable
 internal fun ArabicText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) = Text(
-    text, modifier, color,
-    style = BaseTextStyle.merge(style).copy(
-        fontFamily = ArabicFont,
-        textDirection = TextDirection.Rtl,
-        textAlign = TextAlign.Center,
-        lineBreak = LineBreak.Heading,
-    ),
+    text, modifier, color, style = arabicStyle(style),
+)
+
+internal fun arabicStyle(style: TextStyle) = BaseTextStyle.merge(style).copy(
+    fontFamily = ArabicFont,
+    textDirection = TextDirection.Rtl,
+    textAlign = TextAlign.Center,
+    lineBreak = LineBreak.Heading,
 )

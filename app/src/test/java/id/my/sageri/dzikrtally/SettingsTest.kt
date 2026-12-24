@@ -1,0 +1,110 @@
+package id.my.sageri.dzikrtally
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import id.my.sageri.dzikrtally.data.SettingsStore
+import id.my.sageri.dzikrtally.domain.Accent
+import id.my.sageri.dzikrtally.domain.Buzz
+import id.my.sageri.dzikrtally.domain.CounterState
+import id.my.sageri.dzikrtally.domain.DzikirCatalog
+import id.my.sageri.dzikrtally.domain.DzikirSession
+import id.my.sageri.dzikrtally.domain.Settings
+import id.my.sageri.dzikrtally.domain.TextScale
+import id.my.sageri.dzikrtally.domain.Vibration
+import java.io.File
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class SettingsTest {
+    @get:Rule
+    val folder = TemporaryFolder()
+
+    private val catalog = DzikirCatalog.parse(File("../data/dzikir.json").readText())
+    private val buzzes = mutableListOf<Buzz>()
+    private var settings = Settings()
+
+    private fun session(id: String, count: Int = 0) = DzikirSession(
+        catalog, CounterState(id, count), settings = { settings }, today = { 20_000 }, save = {}, buzz = { buzzes += it },
+    )
+
+    private fun <T> withStore(block: suspend (SettingsStore) -> T): T = runBlocking {
+        val job = Job()
+        val file = File(folder.root, "settings.preferences_pb")
+        val store = PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + job)) { file }
+        block(SettingsStore(store)).also { job.cancelAndJoin() }
+    }
+
+    @Test
+    fun `kelipatan mengikuti pengaturan dan target tetap memakai getar target`() {
+        settings = Settings(multiple = 11)
+        val session = session("tasbih")
+        repeat(33) { session.increment() }
+        assertEquals(listOf(Buzz.MULTIPLE, Buzz.MULTIPLE, Buzz.TARGET), buzzes)
+    }
+
+    @Test
+    fun `kelipatan yang diubah di tengah hitungan langsung berlaku`() {
+        val session = session("bebas")
+        repeat(8) { session.increment() }
+        settings = Settings(multiple = 10)
+        repeat(2) { session.increment() }
+        assertEquals(listOf(Buzz.MULTIPLE), buzzes)
+    }
+
+    @Test
+    fun `tanda ganti hanya saat dzikir berbeda`() {
+        val session = session("tasbih", 5)
+        session.select("tasbih")
+        session.reset()
+        session.startFromDetail("tasbih")
+        assertEquals(emptyList<Buzz>(), buzzes)
+        session.select("istigfar")
+        session.startNext()
+        assertEquals(listOf(Buzz.CHANGE, Buzz.CHANGE), buzzes)
+    }
+
+    @Test
+    fun `tanda ganti bisa dimatikan`() {
+        settings = Settings(changeCue = false)
+        session("tasbih").select("istigfar")
+        assertEquals(emptyList<Buzz>(), buzzes)
+    }
+
+    @Test
+    fun `berkas kosong memberi nilai bawaan`() {
+        assertEquals(Settings(), withStore { it.load() })
+    }
+
+    @Test
+    fun `pengaturan bertahan setelah dibuka ulang`() {
+        val changed = Settings(
+            Vibration.STRONG, 40, false, 30, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
+        )
+        withStore { it.save(changed) }
+        assertEquals(changed, withStore { it.load() })
+    }
+
+    @Test
+    fun `nilai tidak dikenal kembali ke bawaan`() = runBlocking {
+        val job = Job()
+        val store = PreferenceDataStoreFactory.create(scope = CoroutineScope(Dispatchers.IO + job)) {
+            File(folder.root, "rusak.preferences_pb")
+        }
+        store.edit {
+            it[stringPreferencesKey("accent")] = "MERAH"
+            it[intPreferencesKey("multiple")] = 0
+            it[intPreferencesKey("idle_seconds")] = 5
+        }
+        assertEquals(Settings(), SettingsStore(store).load())
+        job.cancelAndJoin()
+    }
+}

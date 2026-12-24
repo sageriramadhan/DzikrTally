@@ -40,6 +40,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,6 +64,7 @@ fun DetailScreen(
     onStart: () -> Unit,
 ) {
     val text = textOf(dzikir.id)
+    val scale = LocalReadingScale.current
     val colors = MaterialTheme.colorScheme
     val scroll = rememberScrollState()
     val scrollFocus = remember { FocusRequester() }
@@ -91,9 +93,9 @@ fun DetailScreen(
             verticalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             BackHeader(stringResource(text.name), onBack, Modifier.width(132.dp))
-            ArabicText(dzikir.arabic, TextStyle(fontSize = 20.sp, lineHeight = 36.sp), colors.onSurface, Modifier.fillMaxWidth())
-            Label(text.latin, 13.2.sp, 18.sp, FontWeight.Medium)
-            Label(text.meaning, 12.2.sp, 17.sp, FontWeight.Normal, color = colors.onSurfaceVariant)
+            ArabicText(dzikir.arabic, TextStyle(fontSize = 20.sp * scale.arabic, lineHeight = 36.sp * scale.arabic), colors.onSurface, Modifier.fillMaxWidth())
+            Label(text.latin, 13.2.sp * scale.latin, 18.sp * scale.latin, FontWeight.Medium)
+            Label(text.meaning, 12.2.sp * scale.meaning, 17.sp * scale.meaning, FontWeight.Normal, color = colors.onSurfaceVariant)
             Label(
                 if (dzikir.targetFromHadith) R.string.target else R.string.target_optional,
                 11.3.sp, 13.sp, FontWeight.Medium, Modifier.padding(top = 6.dp), colors.secondary,
@@ -148,10 +150,10 @@ private fun TargetNumber(target: Int, editing: Boolean, onToggle: () -> Unit) {
 }
 
 @Composable
-private fun RoundButton(symbol: String, @StringRes label: Int, onClick: () -> Unit) {
+internal fun RoundButton(symbol: String, @StringRes label: Int, size: Dp = 36.dp, onClick: () -> Unit) {
     val description = stringResource(label)
     Box(
-        Modifier.size(36.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainer)
+        Modifier.size(size).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainer)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,

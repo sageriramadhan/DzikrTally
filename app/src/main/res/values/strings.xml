@@ -30,6 +30,42 @@
     <string name="history_empty">Belum ada riwayat</string>
     <string name="history_empty_hint">Hitungan Anda akan muncul di sini.</string>
 
+    <!-- Pengaturan -->
+    <string name="settings">Pengaturan</string>
+    <string name="settings_dzikir">Dzikir</string>
+    <string name="settings_dzikir_hint">Getaran dan sesi</string>
+    <string name="settings_display">Tampilan</string>
+    <string name="settings_display_hint">Warna dan huruf</string>
+    <string name="vibration">Tingkat getaran</string>
+    <string name="vibration_light">Lembut</string>
+    <string name="vibration_medium">Sedang</string>
+    <string name="vibration_strong">Kuat</string>
+    <string name="vibrate_every">Getar pada hitungan</string>
+    <string name="custom">Custom</string>
+    <string name="vibrate_every_title">Getar tiap</string>
+    <string name="or_turn_bezel">atau putar bezel</string>
+    <string name="save">Simpan</string>
+    <string name="change_cue">Tanda ganti bacaan</string>
+    <string name="off">Mati</string>
+    <string name="on">Nyala</string>
+    <string name="idle_limit">Batas tanpa aktivitas</string>
+    <string name="idle_30s">30 detik</string>
+    <string name="idle_1m">1 menit</string>
+    <string name="color">Warna</string>
+    <string name="color_emerald">Hijau zamrud</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_purple">Ungu</string>
+    <string name="color_gold">Emas</string>
+    <string name="color_white">Putih</string>
+    <string name="size_arabic">Ukuran Arab</string>
+    <string name="size_latin">Ukuran latin</string>
+    <string name="size_meaning">Ukuran arti</string>
+    <string name="size_small">Kecil</string>
+    <string name="size_medium">Sedang</string>
+    <string name="size_large">Besar</string>
+    <string name="decrease">Kurangi</string>
+    <string name="increase">Tambah</string>
+
     <!-- Sesi -->
     <string name="add_or_hold_to_wake">Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar</string>
     <string name="target_reached">Target tercapai</string>

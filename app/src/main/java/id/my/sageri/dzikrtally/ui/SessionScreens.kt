@@ -130,6 +130,14 @@ fun DimScreen(name: String, latin: String?, count: Int, target: Int?, onTap: () 
     }
 }
 
+/** Tidak menangkap sentuhan, jadi ketukan pertama tetap dihitung oleh penghitung di bawahnya. */
+@Composable
+fun ChangeCueScreen(name: String) =
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+        val c = Canvas432(maxWidth / 432, LocalDensity.current)
+        Styled(name, c.text(48, 56, FontWeight.SemiBold), Modifier.width(c.dp(360)), MaterialTheme.colorScheme.secondary)
+    }
+
 @Composable
 fun TargetReachedScreen(
     name: String,

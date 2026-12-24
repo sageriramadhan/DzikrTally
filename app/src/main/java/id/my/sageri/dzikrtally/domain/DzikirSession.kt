@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class Buzz { MULTIPLE, TARGET, ASK }
+enum class Buzz { MULTIPLE, TARGET, ASK, CHANGE }
 
 data class CounterState(
     val activeId: String = FREE_ID,
@@ -23,7 +23,7 @@ data class CounterState(
 class DzikirSession(
     val catalog: DzikirCatalog,
     initial: CounterState,
-    private val multiple: Int = 33,
+    val settings: () -> Settings = { Settings() },
     val today: () -> Long,
     private val save: (CounterState) -> Unit,
     private val buzz: (Buzz) -> Unit,
@@ -58,7 +58,7 @@ class DzikirSession(
         )
         when {
             hitsTarget -> buzz(Buzz.TARGET)
-            count % multiple == 0 -> buzz(Buzz.MULTIPLE)
+            count % settings().multiple == 0 -> buzz(Buzz.MULTIPLE)
         }
         return hitsTarget
     }
@@ -114,7 +114,9 @@ class DzikirSession(
 
     private fun startFromZero(id: String) {
         require(id in catalog.order) { "Dzikir tidak dikenal: $id" }
+        val changed = id != _state.value.activeId
         update(_state.value.copy(activeId = id, count = 0, targetReached = false))
+        if (changed && settings().changeCue) buzz(Buzz.CHANGE)
     }
 
     private fun update(new: CounterState) {

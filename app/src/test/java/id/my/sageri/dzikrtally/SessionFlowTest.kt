@@ -7,6 +7,7 @@ import id.my.sageri.dzikrtally.domain.DzikirSession
 import id.my.sageri.dzikrtally.domain.FREE_ID
 import id.my.sageri.dzikrtally.domain.Phase
 import id.my.sageri.dzikrtally.domain.SessionFlow
+import id.my.sageri.dzikrtally.domain.Settings
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -18,15 +19,17 @@ class SessionFlowTest {
     private val catalog = DzikirCatalog.parse(File("../data/dzikir.json").readText())
     private val buzzes = mutableListOf<Buzz>()
     private var time = 1_000_000L
+    private var settings = Settings()
     private lateinit var flow: SessionFlow
 
     private val phase get() = flow.state.value.phase
     private val active get() = flow.state.value.active
     private val counter get() = flow.session.state.value
 
-    private fun open(id: String = "tasbih", count: Int = 0, idle: Long = 60_000) {
-        val session = DzikirSession(catalog, CounterState(id, count), today = { 20_000 }, save = {}, buzz = { buzzes += it })
-        flow = SessionFlow(session, idle, now = { time }, buzz = { buzzes += it })
+    private fun open(id: String = "tasbih", count: Int = 0, idle: Int = 60) {
+        settings = Settings(idleSeconds = idle, changeCue = false)
+        val session = DzikirSession(catalog, CounterState(id, count), settings = { settings }, today = { 20_000 }, save = {}, buzz = { buzzes += it })
+        flow = SessionFlow(session, now = { time }, buzz = { buzzes += it })
         flow.onStart()
     }
 
@@ -49,6 +52,18 @@ class SessionFlowTest {
         tap(target)
         assertEquals(Phase.TargetReached, phase)
         pass(1_000)
+    }
+
+    @Test
+    fun `batas yang dipersingkat di tengah sesi langsung berlaku`() {
+        open()
+        tap()
+        pass(20_000)
+        settings = settings.copy(idleSeconds = 30)
+        pass(9_999)
+        assertEquals(Phase.Dim, phase)
+        pass(1)
+        assertTrue(phase is Phase.Asking)
     }
 
     @Test
@@ -143,7 +158,7 @@ class SessionFlowTest {
 
     @Test
     fun `batas 30 detik juga berlaku`() {
-        open(idle = 30_000)
+        open(idle = 30)
         tap()
         pass(30_000)
         assertEquals(Phase.Asking(30), phase)

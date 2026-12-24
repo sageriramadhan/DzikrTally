@@ -4,7 +4,9 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
@@ -44,6 +46,7 @@ fun DzikirListScreen(
     onPick: (String) -> Unit,
     onDetail: (String) -> Unit,
     onHistory: () -> Unit,
+    onSettings: () -> Unit,
 ) {
     val listState = rememberTransformingLazyColumnState()
     val spec = rememberTransformationSpec()
@@ -52,8 +55,9 @@ fun DzikirListScreen(
     ScreenScaffold(scrollState = listState) { padding ->
         TransformingLazyColumn(state = listState, contentPadding = padding) {
             item {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally)) {
                     TopIcon(R.drawable.ic_history, R.string.history, onHistory)
+                    TopIcon(R.drawable.ic_settings, R.string.settings, onSettings)
                 }
             }
             item {

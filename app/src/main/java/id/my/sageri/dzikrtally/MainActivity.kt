@@ -17,15 +17,19 @@ import id.my.sageri.dzikrtally.domain.SessionFlow
 import id.my.sageri.dzikrtally.ui.DzikrTallyApp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /** Kecerahan jendela di mode redup, dari 0 sampai 1. */
 private const val DIM_BRIGHTNESS = 0.1f
 
 class MainActivity : ComponentActivity() {
-    private val flow get() = (application as DzikrTallyApplication).flow
+    private val app get() = application as DzikrTallyApplication
+    private val flow get() = app.flow
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
@@ -37,7 +41,7 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             val loaded by flow.collectAsState()
-            loaded?.let { DzikrTallyApp(it) }
+            loaded?.let { DzikrTallyApp(it, app.settings, app::changeSettings) }
         }
     }
 
@@ -53,7 +57,9 @@ class MainActivity : ComponentActivity() {
 
     private suspend fun drive(flow: SessionFlow) {
         flow.onStart()
-        flow.state.collectLatest { state ->
+        // Batas waktu yang dipersingkat di Pengaturan harus membatalkan penantian yang lama.
+        val idle = app.settings.map { it.idleSeconds }.distinctUntilChanged()
+        combine(flow.state, idle) { state, _ -> state }.collectLatest { state ->
             applyScreen(state)
             if (state.phase == Phase.Closed) finish()
             // Ketukan hanya memundurkan tenggat, jadi cukup dihitung ulang setelah menunggu.

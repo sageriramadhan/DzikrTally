@@ -13,14 +13,26 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
 import id.my.sageri.dzikrtally.R
+import id.my.sageri.dzikrtally.domain.Accent
 
-// Nilai dari tabel Warna di docs/SPESIFIKASI.md.
-private val DzikrColorScheme = ColorScheme(
-    primary = Color(0xFF1FC98B),
-    onPrimary = Color(0xFF00251A),
-    secondary = Color(0xFF5FE0B0),
-    onSecondary = Color(0xFF00251A),
-    surfaceContainer = Color(0xFF0D3325),
+// Hijau zamrud dan warna utama lainnya dari tabel Warna di docs/SPESIFIKASI.md. Turunan warna lain
+// mengikuti perbandingan yang sama: lebih muda untuk teks Arab, lebih gelap untuk permukaan.
+private val schemes = mapOf(
+    Accent.EMERALD to scheme(0xFF1FC98B, 0xFF5FE0B0, 0xFF0D3325, 0xFF00251A),
+    Accent.BLUE to scheme(0xFF6CB4FF, 0xFF95C9FF, 0xFF1B2D40, 0xFF101B26),
+    Accent.PURPLE to scheme(0xFFB79CFF, 0xFFCBB8FF, 0xFF2E2740, 0xFF1B1726),
+    Accent.GOLD to scheme(0xFFF2C14E, 0xFFF6D280, 0xFF3C3014, 0xFF241D0C),
+    Accent.WHITE to scheme(0xFFF1F7F4, 0xFFF1F7F4, 0xFF2E3331, 0xFF1A1F1D),
+)
+
+fun schemeOf(accent: Accent): ColorScheme = schemes.getValue(accent)
+
+private fun scheme(primary: Long, light: Long, surface: Long, onPrimary: Long) = ColorScheme(
+    primary = Color(primary),
+    onPrimary = Color(onPrimary),
+    secondary = Color(light),
+    onSecondary = Color(onPrimary),
+    surfaceContainer = Color(surface),
     onSurface = Color(0xFFF1F7F4),
     onSurfaceVariant = Color(0xFFA9BDB4),
     background = Color.Black,
@@ -49,6 +61,6 @@ val BaseTextStyle = TextStyle(
 val ArabicFont = FontFamily(variableFont(R.font.noto_naskh_arabic, FontWeight.Medium))
 
 @Composable
-fun DzikrTallyTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = DzikrColorScheme, content = content)
+fun DzikrTallyTheme(accent: Accent, content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = schemeOf(accent), content = content)
 }

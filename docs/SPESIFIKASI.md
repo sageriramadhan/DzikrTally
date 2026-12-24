@@ -85,6 +85,10 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 
 **Getar pada hitungan** berulang di setiap kelipatan (33, 66, 99) dan terpisah dari target. Saat keduanya jatuh bersamaan, pakai getar target saja.
 
+Tanda ganti bacaan: dua denyut pendek dan nama dzikir baru selama 1 detik. Ketukan selama itu tetap dihitung.
+
+Ukuran Besar mengecilkan angka supaya bacaan tidak menyentuh tombol. Bacaan panjang yang tetap tidak muat dikecilkan bertahap, paling kecil sampai ukuran Sedang. Mode redup tidak mengikuti ukuran ini.
+
 Tombol situs membuka https://sageri.my.id di ponsel, karena jam umumnya tidak punya browser.
 
 ## Bahasa

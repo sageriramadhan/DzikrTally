@@ -49,7 +49,7 @@ fun HistoryScreen(history: History, today: () -> Long, onBack: () -> Unit, onDay
     val days = kept.days.keys.sortedDescending()
     val colors = MaterialTheme.colorScheme
     val spec = rememberTransformationSpec()
-    HistoryList(stringResource(R.string.history), onBack) {
+    BackList(stringResource(R.string.history), onBack) {
         if (days.isEmpty()) {
             item {
                 Styled(
@@ -83,7 +83,7 @@ fun HistoryScreen(history: History, today: () -> Long, onBack: () -> Unit, onDay
 fun HistoryDayScreen(day: Long, history: History, order: List<String>, today: () -> Long, onBack: () -> Unit) {
     val counts = history.days[day].orEmpty()
     val colors = MaterialTheme.colorScheme
-    HistoryList(dayLabel(day, currentDay(today)), onBack) {
+    BackList(dayLabel(day, currentDay(today)), onBack) {
         item {
             CountText(
                 "%d".format(history.total(day)),
@@ -105,7 +105,7 @@ fun HistoryDayScreen(day: Long, history: History, order: List<String>, today: ()
 }
 
 @Composable
-private fun HistoryList(title: String, onBack: () -> Unit, content: TransformingLazyColumnScope.() -> Unit) {
+internal fun BackList(title: String, onBack: () -> Unit, content: TransformingLazyColumnScope.() -> Unit) {
     val state = rememberTransformingLazyColumnState()
     ScreenScaffold(scrollState = state) { padding ->
         TransformingLazyColumn(state = state, contentPadding = padding) {
