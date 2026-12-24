@@ -10,7 +10,7 @@ data class Settings(
     val vibration: Vibration = Vibration.MEDIUM,
     /** Getar di setiap kelipatan angka ini. */
     val multiple: Int = 33,
-    /** Getar khusus dan nama dzikir baru yang tampil sebentar. */
+    /** Nama dzikir baru tampil sebentar, tanpa getaran. */
     val changeCue: Boolean = true,
     val idleSeconds: Int = 60,
     val accent: Accent = Accent.EMERALD,

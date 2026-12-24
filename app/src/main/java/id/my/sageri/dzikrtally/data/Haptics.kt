@@ -22,7 +22,6 @@ class Haptics(context: Context, private val level: () -> Vibration) {
             Buzz.MULTIPLE -> VibrationEffect.createOneShot(150, strength)
             Buzz.TARGET -> VibrationEffect.createOneShot(800, strength)
             Buzz.ASK -> pulses(strength, 200, 200, 200, 200, 200)
-            Buzz.CHANGE -> pulses(strength, 60, 90, 60)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             vibrator.vibrate(

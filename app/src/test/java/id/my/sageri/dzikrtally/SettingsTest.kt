@@ -61,21 +61,12 @@ class SettingsTest {
     }
 
     @Test
-    fun `tanda ganti hanya saat dzikir berbeda`() {
+    fun `mengganti dzikir tidak bergetar`() {
         val session = session("tasbih", 5)
         session.select("tasbih")
-        session.reset()
-        session.startFromDetail("tasbih")
-        assertEquals(emptyList<Buzz>(), buzzes)
         session.select("istigfar")
         session.startNext()
-        assertEquals(listOf(Buzz.CHANGE, Buzz.CHANGE), buzzes)
-    }
-
-    @Test
-    fun `tanda ganti bisa dimatikan`() {
-        settings = Settings(changeCue = false)
-        session("tasbih").select("istigfar")
+        session.startFromDetail("hasbalah")
         assertEquals(emptyList<Buzz>(), buzzes)
     }
 

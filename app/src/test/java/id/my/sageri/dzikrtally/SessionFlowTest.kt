@@ -27,7 +27,7 @@ class SessionFlowTest {
     private val counter get() = flow.session.state.value
 
     private fun open(id: String = "tasbih", count: Int = 0, idle: Int = 60) {
-        settings = Settings(idleSeconds = idle, changeCue = false)
+        settings = Settings(idleSeconds = idle)
         val session = DzikirSession(catalog, CounterState(id, count), settings = { settings }, today = { 20_000 }, save = {}, buzz = { buzzes += it })
         flow = SessionFlow(session, now = { time }, buzz = { buzzes += it })
         flow.onStart()
@@ -100,10 +100,10 @@ class SessionFlowTest {
     }
 
     @Test
-    fun `bacaan panjang redup setelah 4 detik`() {
+    fun `bacaan panjang juga redup setelah 1,5 detik`() {
         open("istigfar")
         tap()
-        pass(3_999)
+        pass(1_499)
         assertEquals(Phase.Counting, phase)
         pass(1)
         assertEquals(Phase.Dim, phase)

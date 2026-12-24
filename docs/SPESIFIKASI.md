@@ -29,7 +29,7 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 - Selalu di urutan pertama daftar.
 
 ## 2. Mode redup
-- Aktif setelah hitungan terakhir: 1,5 detik untuk bacaan singkat dan Dzikir bebas, 4 detik untuk bacaan panjang, 15 detik jika arti sedang bergantian.
+- Aktif setelah hitungan terakhir: 1,5 detik untuk semua bacaan, atau 15 detik jika arti sedang bergantian.
 - Hanya nama dzikir, latin, angka, dan "dari [target]", abu-abu redup di atas hitam, dengan kecerahan jendela diturunkan.
 - Layar tetap menyala. Ketukan dan pinch tetap menghitung tanpa menerangkan layar.
 - Geser ke atas, atau tekan lama sekitar 600 ms, untuk menerangkan layar. Keduanya tidak menambah hitungan.
@@ -75,7 +75,7 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 | Dzikir | Sensitivitas pinch: Rendah, Sedang, Tinggi (hanya tampil jika pinch nyala) | Sedang |
 | Dzikir | Tingkat getaran: Mati, Lembut, Sedang, Kuat | Sedang |
 | Dzikir | Getar pada hitungan: 11, 33, 99, 100, Custom (1-999) | 33 |
-| Dzikir | Tanda ganti bacaan: Mati, Nyala (getar khusus dan nama dzikir baru tampil sebentar) | Nyala |
+| Dzikir | Tanda ganti bacaan: Mati, Nyala (nama dzikir baru tampil sebentar, tanpa getaran) | Nyala |
 | Dzikir | Batas tanpa aktivitas: 30 detik, 1 menit | 1 menit |
 | Tampilan | Warna | Hijau zamrud |
 | Tampilan | Ukuran Arab, latin, arti: Kecil, Sedang, Besar, dengan pratinjau | Sedang |
@@ -85,7 +85,7 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 
 **Getar pada hitungan** berulang di setiap kelipatan (33, 66, 99) dan terpisah dari target. Saat keduanya jatuh bersamaan, pakai getar target saja.
 
-Tanda ganti bacaan: dua denyut pendek dan nama dzikir baru selama 1 detik. Ketukan selama itu tetap dihitung.
+Tanda ganti bacaan: nama dzikir baru tampil selama 1 detik, tanpa getaran. Ketukan selama itu tetap dihitung.
 
 Ukuran Besar mengecilkan angka supaya bacaan tidak menyentuh tombol. Bacaan panjang yang tetap tidak muat dikecilkan bertahap, paling kecil sampai ukuran Sedang. Mode redup tidak mengikuti ukuran ini.
 
