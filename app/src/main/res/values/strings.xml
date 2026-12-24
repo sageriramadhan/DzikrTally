@@ -48,8 +48,7 @@
     <string name="change_cue">Tanda ganti bacaan</string>
     <string name="off">Mati</string>
     <string name="on">Nyala</string>
-    <string name="dim_short">Redup bacaan pendek</string>
-    <string name="dim_long">Redup bacaan panjang</string>
+    <string name="dim_after">Waktu redup</string>
     <string name="seconds_value">%1$s detik</string>
     <string name="idle_limit">Batas tanpa aktivitas</string>
     <string name="idle_30s">30 detik</string>

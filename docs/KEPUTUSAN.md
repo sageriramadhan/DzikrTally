@@ -17,7 +17,7 @@ Disepakati dengan Geri pada 24 Desember 2026.
 | Pembuat ditulis Sageri Fikri Ramadhan | Disetujui Geri. |
 | Geser ke atas menerangkan layar redup | Permintaan Geri setelah uji Tahap 2. Tekan lama tetap ada. |
 | Semua bacaan meredup setelah 1,5 detik | Permintaan Geri. Bacaan singkat sejak uji Tahap 2, bacaan panjang sejak uji 3B. Sebelumnya 4 detik. |
-| Waktu redup bisa diatur, terpisah untuk bacaan pendek dan panjang | Permintaan Geri setelah uji 3B. Bawaannya tetap 1,5 detik. |
+| Waktu redup bisa diatur, satu pengaturan untuk semua bacaan | Permintaan Geri setelah uji 3B. Bawaannya tetap 1,5 detik. |
 | Ganti dzikir tanpa getaran | Permintaan Geri setelah uji 3B. Nama dzikir baru tetap tampil sebentar. |
 | Layar mati saat ditutup telapak tangan | Perilaku bawaan jam, dianggap normal oleh Geri. |
 

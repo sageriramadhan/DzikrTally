@@ -182,11 +182,7 @@ class SessionFlow(
 
     private fun idleAt() = lastActivity + idleLimitMs
 
-    private fun dimAt(state: FlowState) = lastActivity + when {
-        state.alternating -> DIM_ALTERNATING_MS
-        session.catalog.find(session.state.value.activeId)?.isLong == true -> session.settings().dimLongMs.toLong()
-        else -> session.settings().dimShortMs.toLong()
-    }
+    private fun dimAt(state: FlowState) = lastActivity + if (state.alternating) DIM_ALTERNATING_MS else session.settings().dimMs.toLong()
 
     private fun touch() {
         lastActivity = now()

@@ -719,18 +719,11 @@
         "ar": "تشغيل"
       },
       {
-        "kunci": "dim_short",
-        "id": "Redup bacaan pendek",
-        "en": "Dim: short dhikr",
-        "ms": "Malap bacaan pendek",
-        "ar": "تعتيم الأذكار القصيرة"
-      },
-      {
-        "kunci": "dim_long",
-        "id": "Redup bacaan panjang",
-        "en": "Dim: long dhikr",
-        "ms": "Malap bacaan panjang",
-        "ar": "تعتيم الأذكار الطويلة"
+        "kunci": "dim_after",
+        "id": "Waktu redup",
+        "en": "Dim after",
+        "ms": "Masa malap",
+        "ar": "مهلة التعتيم"
       },
       {
         "kunci": "seconds_value",

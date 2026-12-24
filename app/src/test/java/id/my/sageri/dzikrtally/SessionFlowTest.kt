@@ -100,12 +100,12 @@ class SessionFlowTest {
     }
 
     @Test
-    fun `waktu redup pendek dan panjang mengikuti pengaturan masing-masing`() {
-        for ((id, ms) in listOf("tasbih" to 2_500L, FREE_ID to 2_500L, "istigfar" to 6_000L)) {
+    fun `waktu redup dari pengaturan berlaku untuk semua bacaan`() {
+        for (id in listOf("tasbih", FREE_ID, "istigfar")) {
             open(id)
-            settings = settings.copy(dimShortMs = 2_500, dimLongMs = 6_000)
+            settings = settings.copy(dimMs = 6_000)
             tap()
-            pass(ms - 1)
+            pass(5_999)
             assertEquals(Phase.Counting, phase)
             pass(1)
             assertEquals(Phase.Dim, phase)
