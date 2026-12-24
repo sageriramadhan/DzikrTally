@@ -18,6 +18,7 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 - Sensor pinch menyala hanya di penghitung, mode redup, dan "Masih ingin berdzikir?", dan hanya jika pinch dinyalakan. Diperiksa di jam lewat `dumpsys sensorservice`.
 - Getaran dan sentuhan layar mematikan pendeteksi sesaat (sampai 300 ms sesudahnya), supaya tidak terbaca sebagai pinch.
 - Gestur double pinch bawaan Samsung (`setting_gesture_quick_action_on`) ikut mengenali pinch saat Dzikr Tally terbuka dan bergetar halus sekitar 120 ms. Getaran itu dari sistem, muncul sesudah pinch selesai, dan tidak bisa dimatikan dari aplikasi.
+- Deteksi double pinch Samsung tidak bisa dipakai aplikasi ini. Dicoba 24 Desember 2026 di SM-L300 (Wear OS 6) atas izin Geri: pustaka `wear-sem-gesturemanager-lib` bisa dimuat, tetapi Android memblokir isinya sebagai antarmuka non-SDK (`api=blocked`, `denied`). Pembatas ini tidak diakali. Membaca log juga tertutup, karena `READ_LOGS` hanya untuk aplikasi sistem.
 - Jangan sampai satu pinch terhitung dua kali jika kedua jalur aktif bersamaan.
 - API sistem tidak mengirim gestur saat layar mati atau ambient. Mode redup harus tetap berada di mode interaktif.
 - Getaran jam dapat mengganggu akselerometer. Abaikan sensor sesaat setelah bergetar.
