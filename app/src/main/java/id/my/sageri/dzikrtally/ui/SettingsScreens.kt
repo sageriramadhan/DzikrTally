@@ -69,6 +69,8 @@ enum class Setting(@StringRes val title: Int, val group: SettingsGroup) {
     VIBRATION(R.string.vibration, SettingsGroup.DZIKIR),
     MULTIPLE(R.string.vibrate_every, SettingsGroup.DZIKIR),
     CHANGE_CUE(R.string.change_cue, SettingsGroup.DZIKIR),
+    DIM_SHORT(R.string.dim_short, SettingsGroup.DZIKIR),
+    DIM_LONG(R.string.dim_long, SettingsGroup.DZIKIR),
     IDLE(R.string.idle_limit, SettingsGroup.DZIKIR),
     COLOR(R.string.color, SettingsGroup.DISPLAY),
     ARABIC(R.string.size_arabic, SettingsGroup.DISPLAY),
@@ -262,6 +264,8 @@ private fun optionsOf(setting: Setting, s: Settings): List<Option> = when (setti
     Setting.CHANGE_CUE -> listOf(false to R.string.off, true to R.string.on).map { (on, label) ->
         Option(stringResource(label), on == s.changeCue, s.copy(changeCue = on))
     }
+    Setting.DIM_SHORT -> dimOptions(s.dimShortMs) { s.copy(dimShortMs = it) }
+    Setting.DIM_LONG -> dimOptions(s.dimLongMs) { s.copy(dimLongMs = it) }
     Setting.IDLE -> listOf(30 to R.string.idle_30s, 60 to R.string.idle_1m).map { (seconds, label) ->
         Option(stringResource(label), seconds == s.idleSeconds, s.copy(idleSeconds = seconds))
     }
@@ -278,6 +282,12 @@ private fun optionsOf(setting: Setting, s: Settings): List<Option> = when (setti
     Setting.ARABIC -> sizeOptions(s.arabicSize) { s.copy(arabicSize = it) }
     Setting.LATIN -> sizeOptions(s.latinSize) { s.copy(latinSize = it) }
     Setting.MEANING -> sizeOptions(s.meaningSize) { s.copy(meaningSize = it) }
+}
+
+@Composable
+private fun dimOptions(current: Int, change: (Int) -> Settings) = Settings.DIM_MS.map {
+    val seconds = if (it % 1_000 == 0) "%d".format(it / 1_000) else "%.1f".format(it / 1_000f)
+    Option(stringResource(R.string.seconds_value, seconds), it == current, change(it))
 }
 
 @Composable

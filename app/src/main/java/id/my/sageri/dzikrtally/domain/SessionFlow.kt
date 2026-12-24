@@ -182,7 +182,11 @@ class SessionFlow(
 
     private fun idleAt() = lastActivity + idleLimitMs
 
-    private fun dimAt(state: FlowState) = lastActivity + if (state.alternating) DIM_ALTERNATING_MS else DIM_MS
+    private fun dimAt(state: FlowState) = lastActivity + when {
+        state.alternating -> DIM_ALTERNATING_MS
+        session.catalog.find(session.state.value.activeId)?.isLong == true -> session.settings().dimLongMs.toLong()
+        else -> session.settings().dimShortMs.toLong()
+    }
 
     private fun touch() {
         lastActivity = now()
@@ -217,7 +221,6 @@ class SessionFlow(
     }
 
     companion object {
-        const val DIM_MS = 1_500L
         const val DIM_ALTERNATING_MS = 15_000L
         const val ASK_MS = 30_000L
         const val TARGET_GUARD_MS = 800L

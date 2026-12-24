@@ -29,7 +29,7 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 - Selalu di urutan pertama daftar.
 
 ## 2. Mode redup
-- Aktif setelah hitungan terakhir: 1,5 detik untuk semua bacaan, atau 15 detik jika arti sedang bergantian.
+- Aktif setelah hitungan terakhir: bawaan 1,5 detik, bisa diatur terpisah untuk bacaan pendek (termasuk Dzikir bebas) dan panjang, atau 15 detik jika arti sedang bergantian.
 - Hanya nama dzikir, latin, angka, dan "dari [target]", abu-abu redup di atas hitam, dengan kecerahan jendela diturunkan.
 - Layar tetap menyala. Ketukan dan pinch tetap menghitung tanpa menerangkan layar.
 - Geser ke atas, atau tekan lama sekitar 600 ms, untuk menerangkan layar. Keduanya tidak menambah hitungan.
@@ -76,6 +76,8 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 | Dzikir | Tingkat getaran: Mati, Lembut, Sedang, Kuat | Sedang |
 | Dzikir | Getar pada hitungan: 11, 33, 99, 100, Custom (1-999) | 33 |
 | Dzikir | Tanda ganti bacaan: Mati, Nyala (nama dzikir baru tampil sebentar, tanpa getaran) | Nyala |
+| Dzikir | Redup bacaan pendek: 1,5, 2,5, 4, 6, 10 detik | 1,5 detik |
+| Dzikir | Redup bacaan panjang: 1,5, 2,5, 4, 6, 10 detik | 1,5 detik |
 | Dzikir | Batas tanpa aktivitas: 30 detik, 1 menit | 1 menit |
 | Tampilan | Warna | Hijau zamrud |
 | Tampilan | Ukuran Arab, latin, arti: Kecil, Sedang, Besar, dengan pratinjau | Sedang |

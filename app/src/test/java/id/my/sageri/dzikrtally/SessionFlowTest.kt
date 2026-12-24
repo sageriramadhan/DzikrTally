@@ -100,6 +100,19 @@ class SessionFlowTest {
     }
 
     @Test
+    fun `waktu redup pendek dan panjang mengikuti pengaturan masing-masing`() {
+        for ((id, ms) in listOf("tasbih" to 2_500L, FREE_ID to 2_500L, "istigfar" to 6_000L)) {
+            open(id)
+            settings = settings.copy(dimShortMs = 2_500, dimLongMs = 6_000)
+            tap()
+            pass(ms - 1)
+            assertEquals(Phase.Counting, phase)
+            pass(1)
+            assertEquals(Phase.Dim, phase)
+        }
+    }
+
+    @Test
     fun `bacaan panjang juga redup setelah 1,5 detik`() {
         open("istigfar")
         tap()

@@ -78,7 +78,7 @@ class SettingsTest {
     @Test
     fun `pengaturan bertahan setelah dibuka ulang`() {
         val changed = Settings(
-            Vibration.STRONG, 40, false, 30, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
+            Vibration.STRONG, 40, false, 30, 4_000, 10_000, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
         )
         withStore { it.save(changed) }
         assertEquals(changed, withStore { it.load() })
@@ -94,6 +94,7 @@ class SettingsTest {
             it[stringPreferencesKey("accent")] = "MERAH"
             it[intPreferencesKey("multiple")] = 0
             it[intPreferencesKey("idle_seconds")] = 5
+            it[intPreferencesKey("dim_short_ms")] = 0
         }
         assertEquals(Settings(), SettingsStore(store).load())
         job.cancelAndJoin()

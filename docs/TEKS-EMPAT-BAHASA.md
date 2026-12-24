@@ -154,51 +154,54 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 98 | Tanda ganti bacaan | Dhikr change cue | Tanda tukar bacaan | تنبيه تغيير الذكر |
 | 99 | Mati | Off | Mati | إيقاف |
 | 100 | Nyala | On | Hidup | تشغيل |
-| 101 | Batas tanpa aktivitas | Inactivity limit | Had tanpa aktiviti | مهلة عدم النشاط |
-| 102 | 30 detik | 30 seconds | 30 saat | 30 ثانية |
-| 103 | 1 menit | 1 minute | 1 minit | دقيقة واحدة |
+| 101 | Redup bacaan pendek | Dim: short dhikr | Malap bacaan pendek | تعتيم الأذكار القصيرة |
+| 102 | Redup bacaan panjang | Dim: long dhikr | Malap bacaan panjang | تعتيم الأذكار الطويلة |
+| 103 | … detik | … seconds | … saat | … ثانية |
+| 104 | Batas tanpa aktivitas | Inactivity limit | Had tanpa aktiviti | مهلة عدم النشاط |
+| 105 | 30 detik | 30 seconds | 30 saat | 30 ثانية |
+| 106 | 1 menit | 1 minute | 1 minit | دقيقة واحدة |
 
 ## Pengaturan: Tampilan
 
 | No | Indonesia | Inggris | Melayu | Arab |
 |---|---|---|---|---|
-| 104 | Warna | Color | Warna | اللون |
-| 105 | Hijau zamrud | Emerald green | Hijau zamrud | أخضر زمردي |
-| 106 | Biru | Blue | Biru | أزرق |
-| 107 | Ungu | Purple | Ungu | بنفسجي |
-| 108 | Emas | Gold | Emas | ذهبي |
-| 109 | Putih | White | Putih | أبيض |
-| 110 | Ukuran Arab | Arabic size | Saiz Arab | حجم النص العربي |
-| 111 | Ukuran latin | Transliteration size | Saiz rumi | - |
-| 112 | Ukuran arti | Meaning size | Saiz makna | - |
-| 113 | Kecil | Small | Kecil | صغير |
-| 114 | Sedang | Medium | Sederhana | متوسط |
-| 115 | Besar | Large | Besar | كبير |
+| 107 | Warna | Color | Warna | اللون |
+| 108 | Hijau zamrud | Emerald green | Hijau zamrud | أخضر زمردي |
+| 109 | Biru | Blue | Biru | أزرق |
+| 110 | Ungu | Purple | Ungu | بنفسجي |
+| 111 | Emas | Gold | Emas | ذهبي |
+| 112 | Putih | White | Putih | أبيض |
+| 113 | Ukuran Arab | Arabic size | Saiz Arab | حجم النص العربي |
+| 114 | Ukuran latin | Transliteration size | Saiz rumi | - |
+| 115 | Ukuran arti | Meaning size | Saiz makna | - |
+| 116 | Kecil | Small | Kecil | صغير |
+| 117 | Sedang | Medium | Sederhana | متوسط |
+| 118 | Besar | Large | Besar | كبير |
 
 ## Tentang
 
 | No | Indonesia | Inggris | Melayu | Arab |
 |---|---|---|---|---|
-| 116 | Tentang | About | Perihal | حول |
-| 117 | Versi … | Version … | Versi … | الإصدار … |
-| 118 | Dibuat oleh | Made by | Dibuat oleh | من إعداد |
-| 119 | Dibuka di ponsel | Opened on phone | Dibuka di telefon | تم الفتح على الهاتف |
-| 120 | Ponsel tidak terhubung | Phone not connected | Telefon tidak bersambung | الهاتف غير متصل |
+| 119 | Tentang | About | Perihal | حول |
+| 120 | Versi … | Version … | Versi … | الإصدار … |
+| 121 | Dibuat oleh | Made by | Dibuat oleh | من إعداد |
+| 122 | Dibuka di ponsel | Opened on phone | Dibuka di telefon | تم الفتح على الهاتف |
+| 123 | Ponsel tidak terhubung | Phone not connected | Telefon tidak bersambung | الهاتف غير متصل |
 
 ## Label pembaca layar
 
 | No | Indonesia | Inggris | Melayu | Arab |
 |---|---|---|---|---|
-| 121 | Tambah satu hitungan | Add one count | Tambah satu kiraan | إضافة عدّة واحدة |
-| 122 | Kurangi satu hitungan | Subtract one count | Tolak satu kiraan | إنقاص عدّة واحدة |
-| 123 | Tahan untuk reset | Hold to reset | Tahan untuk set semula | اضغط مطولًا لإعادة الضبط |
-| 124 | Pilih bacaan dzikir | Choose a dhikr | Pilih bacaan zikir | اختيار الذكر |
-| 125 | Tampilkan atau sembunyikan arti | Show or hide the meaning | Tunjuk atau sembunyi makna | - |
-| 126 | Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar | Add one count, hold or swipe up to brighten the screen | Tambah satu kiraan, tahan atau leret ke atas untuk mencerahkan skrin | إضافة عدّة واحدة، اضغط مطولًا أو اسحب لأعلى لإضاءة الشاشة |
-| 127 | Buka detail | Open details | Buka butiran | فتح التفاصيل |
-| 128 | Kembali | Back | Kembali | رجوع |
-| 129 | Kurangi target | Decrease target | Kurangkan sasaran | تقليل الهدف |
-| 130 | Tambah target | Increase target | Tambah sasaran | زيادة الهدف |
-| 131 | Ubah target dengan bezel | Adjust target with the bezel | Ubah sasaran dengan bezel | تغيير الهدف بالإطار |
-| 132 | Kurangi | Decrease | Kurangkan | تقليل |
-| 133 | Tambah | Increase | Tambah | زيادة |
+| 124 | Tambah satu hitungan | Add one count | Tambah satu kiraan | إضافة عدّة واحدة |
+| 125 | Kurangi satu hitungan | Subtract one count | Tolak satu kiraan | إنقاص عدّة واحدة |
+| 126 | Tahan untuk reset | Hold to reset | Tahan untuk set semula | اضغط مطولًا لإعادة الضبط |
+| 127 | Pilih bacaan dzikir | Choose a dhikr | Pilih bacaan zikir | اختيار الذكر |
+| 128 | Tampilkan atau sembunyikan arti | Show or hide the meaning | Tunjuk atau sembunyi makna | - |
+| 129 | Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar | Add one count, hold or swipe up to brighten the screen | Tambah satu kiraan, tahan atau leret ke atas untuk mencerahkan skrin | إضافة عدّة واحدة، اضغط مطولًا أو اسحب لأعلى لإضاءة الشاشة |
+| 130 | Buka detail | Open details | Buka butiran | فتح التفاصيل |
+| 131 | Kembali | Back | Kembali | رجوع |
+| 132 | Kurangi target | Decrease target | Kurangkan sasaran | تقليل الهدف |
+| 133 | Tambah target | Increase target | Tambah sasaran | زيادة الهدف |
+| 134 | Ubah target dengan bezel | Adjust target with the bezel | Ubah sasaran dengan bezel | تغيير الهدف بالإطار |
+| 135 | Kurangi | Decrease | Kurangkan | تقليل |
+| 136 | Tambah | Increase | Tambah | زيادة |
