@@ -44,6 +44,9 @@ data class Settings(
     val arabicSize: TextScale = TextScale.MEDIUM,
     val latinSize: TextScale = TextScale.MEDIUM,
     val meaningSize: TextScale = TextScale.MEDIUM,
+    /** Mati secara bawaan karena berisiko salah hitung. */
+    val pinch: PinchMode = PinchMode.OFF,
+    val pinchSensitivity: PinchSensitivity = PinchSensitivity.MEDIUM,
 ) {
     companion object {
         val MULTIPLES = listOf(11, 33, 99, 100)

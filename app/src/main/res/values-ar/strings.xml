@@ -45,6 +45,7 @@
     <string name="howto_1">اضغط على الشاشة لزيادة العدد</string>
     <string name="howto_2">اضغط على اسم الذكر لتغييره</string>
     <string name="howto_wake">اسحب لأعلى عند خفوت الشاشة</string>
+    <string name="howto_pinch">حركة القرص في الإعدادات</string>
     <string name="welcome_go">ابدأ الذكر</string>
     <!-- Riwayat -->
     <string name="history">السجل</string>
@@ -57,7 +58,7 @@
     <!-- Pengaturan: menu -->
     <string name="settings">الإعدادات</string>
     <string name="settings_dzikir">الذكر</string>
-    <string name="settings_dzikir_hint">الاهتزاز والجلسة</string>
+    <string name="settings_dzikir_hint_pinch">القرص والاهتزاز</string>
     <string name="settings_display">العرض</string>
     <string name="settings_display_hint">اللون والخط</string>
     <string name="settings_language">اللغة</string>
@@ -65,6 +66,14 @@
     <string name="settings_guide_hint">عرض طريقة الاستخدام</string>
     <string name="settings_about">حول التطبيق</string>
     <!-- Pengaturan: Dzikir -->
+    <string name="pinch">القرص</string>
+    <string name="pinch_single">مرة واحدة</string>
+    <string name="pinch_single_note">قد يخطئ في العد</string>
+    <string name="pinch_double">مرتان</string>
+    <string name="pinch_sensitivity">حساسية القرص</string>
+    <string name="level_low">منخفضة</string>
+    <string name="level_medium">متوسطة</string>
+    <string name="level_high">عالية</string>
     <string name="vibration">قوة الاهتزاز</string>
     <string name="vibration_light">خفيف</string>
     <string name="vibration_medium">متوسط</string>

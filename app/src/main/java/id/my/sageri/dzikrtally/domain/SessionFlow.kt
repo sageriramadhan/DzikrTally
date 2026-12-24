@@ -1,8 +1,11 @@
 package id.my.sageri.dzikrtally.domain
 
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 sealed interface Phase {
     data object Counting : Phase
@@ -40,11 +43,16 @@ class SessionFlow(
     val state: StateFlow<FlowState> = _state.asStateFlow()
 
     private var opened = false
-    private var counterVisible = true
+    private val counterShown = MutableStateFlow(true)
+    private val counterVisible get() = counterShown.value
     private var lastActivity = 0L
     private var leftAt = 0L
     private var targetShownAt = 0L
     private var askDeadline = 0L
+
+    /** true selama pinch punya arti di layar yang tampil. Di luar itu sensor dimatikan. */
+    val acceptsPinch: Flow<Boolean> = combine(_state, counterShown) { state, shown -> acceptsPinch(state.phase, shown) }
+        .distinctUntilChanged()
 
     private val phase get() = _state.value.phase
     private val idleLimitMs get() = session.settings().idleSeconds * 1_000L
@@ -70,7 +78,7 @@ class SessionFlow(
 
     fun setCounterVisible(visible: Boolean) {
         if (visible == counterVisible) return
-        counterVisible = visible
+        counterShown.value = visible
         touch()
         if (!visible) update { copy(alternating = false) }
     }
@@ -92,6 +100,15 @@ class SessionFlow(
             update { copy(active = true) }
         }
     }
+
+    /** Menghitung tanpa menerangkan layar, atau menjawab Ya tanpa menambah hitungan. */
+    fun pinch() {
+        if (!acceptsPinch(phase, counterVisible)) return
+        if (phase is Phase.Asking) answerYes() else increment()
+    }
+
+    private fun acceptsPinch(phase: Phase, shown: Boolean) =
+        phase is Phase.Asking || shown && (phase == Phase.Counting || phase == Phase.Dim)
 
     fun decrement() {
         touch()

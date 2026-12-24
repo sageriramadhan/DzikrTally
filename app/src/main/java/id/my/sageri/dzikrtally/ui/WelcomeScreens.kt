@@ -144,18 +144,23 @@ fun GlanceScreen(onNext: () -> Unit) =
 
 @Composable
 fun HowToScreen(onDone: () -> Unit) =
-    TextPage(33, R.string.howto_title, listOf(R.string.howto_1, R.string.howto_2, R.string.howto_wake), R.string.welcome_go, onDone)
+    TextPage(
+        33, R.string.howto_title, listOf(R.string.howto_1, R.string.howto_2, R.string.howto_wake, R.string.howto_pinch),
+        R.string.welcome_go, onDone,
+    )
 
 @Composable
 private fun TextPage(beads: Int, @StringRes title: Int, lines: List<Int>, @StringRes button: Int, onClick: () -> Unit) =
     BeadPage(beads) { c ->
+        // Empat petunjuk hanya muat dengan huruf dan jarak yang sedikit lebih kecil.
+        val dense = lines.size > 3
         Column(
             Modifier.align(Alignment.TopCenter).offset(y = c.dp(44)).width(c.dp(292)),
-            verticalArrangement = Arrangement.spacedBy(c.dp(8)),
+            verticalArrangement = Arrangement.spacedBy(c.dp(if (dense) 5 else 8)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Styled(stringResource(title), c.text(26, 36, FontWeight.SemiBold), color = MaterialTheme.colorScheme.secondary)
-            lines.forEach { Styled(stringResource(it), c.text(25, 31, FontWeight.Medium)) }
+            Styled(stringResource(title), c.text(26, if (dense) 33 else 36, FontWeight.SemiBold), color = MaterialTheme.colorScheme.secondary)
+            lines.forEach { Styled(stringResource(it), if (dense) c.text(23, 28, FontWeight.Medium) else c.text(25, 31, FontWeight.Medium)) }
         }
         val text = stringResource(button)
         Box(Modifier.align(Alignment.TopCenter).offset(y = c.dp(304))) {

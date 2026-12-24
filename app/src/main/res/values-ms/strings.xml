@@ -67,6 +67,7 @@
     <string name="howto_1">Ketik skrin untuk menambah kiraan</string>
     <string name="howto_2">Ketik nama zikir untuk menukar bacaan</string>
     <string name="howto_wake">Leret ke atas apabila skrin malap</string>
+    <string name="howto_pinch">Pinch ada di Tetapan</string>
     <string name="welcome_go">Berzikir</string>
     <!-- Riwayat -->
     <string name="history">Sejarah</string>
@@ -79,7 +80,7 @@
     <!-- Pengaturan: menu -->
     <string name="settings">Tetapan</string>
     <string name="settings_dzikir">Zikir</string>
-    <string name="settings_dzikir_hint">Getaran dan sesi</string>
+    <string name="settings_dzikir_hint_pinch">Pinch dan getaran</string>
     <string name="settings_display">Paparan</string>
     <string name="settings_display_hint">Warna dan huruf</string>
     <string name="settings_language">Bahasa</string>
@@ -87,6 +88,14 @@
     <string name="settings_guide_hint">Lihat cara guna</string>
     <string name="settings_about">Perihal aplikasi</string>
     <!-- Pengaturan: Dzikir -->
+    <string name="pinch">Pinch</string>
+    <string name="pinch_single">Sekali</string>
+    <string name="pinch_single_note">Boleh tersalah kira</string>
+    <string name="pinch_double">Dua kali</string>
+    <string name="pinch_sensitivity">Kepekaan pinch</string>
+    <string name="level_low">Rendah</string>
+    <string name="level_medium">Sederhana</string>
+    <string name="level_high">Tinggi</string>
     <string name="vibration">Tahap getaran</string>
     <string name="vibration_light">Lembut</string>
     <string name="vibration_medium">Sederhana</string>

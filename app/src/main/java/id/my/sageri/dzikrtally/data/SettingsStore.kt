@@ -26,6 +26,8 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             arabicSize = prefs[ARABIC].toEnum(default.arabicSize),
             latinSize = prefs[LATIN].toEnum(default.latinSize),
             meaningSize = prefs[MEANING].toEnum(default.meaningSize),
+            pinch = prefs[PINCH].toEnum(default.pinch),
+            pinchSensitivity = prefs[PINCH_SENSITIVITY].toEnum(default.pinchSensitivity),
         )
     }
 
@@ -42,6 +44,8 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             prefs[ARABIC] = settings.arabicSize.name
             prefs[LATIN] = settings.latinSize.name
             prefs[MEANING] = settings.meaningSize.name
+            prefs[PINCH] = settings.pinch.name
+            prefs[PINCH_SENSITIVITY] = settings.pinchSensitivity.name
         }
     }
 
@@ -60,5 +64,7 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         val ARABIC = stringPreferencesKey("arabic_size")
         val LATIN = stringPreferencesKey("latin_size")
         val MEANING = stringPreferencesKey("meaning_size")
+        val PINCH = stringPreferencesKey("pinch")
+        val PINCH_SENSITIVITY = stringPreferencesKey("pinch_sensitivity")
     }
 }

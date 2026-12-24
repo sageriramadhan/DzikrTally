@@ -11,6 +11,8 @@ import id.my.sageri.dzikrtally.domain.CounterState
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.DzikirSession
 import id.my.sageri.dzikrtally.domain.Language
+import id.my.sageri.dzikrtally.domain.PinchMode
+import id.my.sageri.dzikrtally.domain.PinchSensitivity
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.domain.TextScale
 import id.my.sageri.dzikrtally.domain.Vibration
@@ -82,6 +84,9 @@ class SettingsTest {
     }
 
     @Test
+    fun `pinch mati secara bawaan`() = assertEquals(PinchMode.OFF, Settings().pinch)
+
+    @Test
     fun `berkas kosong memberi nilai bawaan`() {
         assertEquals(Settings(), withStore { it.load() })
     }
@@ -90,6 +95,7 @@ class SettingsTest {
     fun `pengaturan bertahan setelah dibuka ulang`() {
         val changed = Settings(
             Language.AR, true, Vibration.STRONG, 40, false, 30, 10_000, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
+            PinchMode.DOUBLE, PinchSensitivity.HIGH,
         )
         withStore { it.save(changed) }
         assertEquals(changed, withStore { it.load() })

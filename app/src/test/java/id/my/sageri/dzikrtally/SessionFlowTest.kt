@@ -9,6 +9,8 @@ import id.my.sageri.dzikrtally.domain.Phase
 import id.my.sageri.dzikrtally.domain.SessionFlow
 import id.my.sageri.dzikrtally.domain.Settings
 import java.io.File
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -142,6 +144,60 @@ class SessionFlowTest {
         tap(2)
         assertEquals(3, counter.count)
         assertEquals(Phase.Dim, phase)
+    }
+
+    private fun acceptsPinch() = runBlocking { flow.acceptsPinch.first() }
+
+    @Test
+    fun `pinch memulai sesi dan menghitung tanpa menerangkan mode redup`() {
+        open()
+        flow.pinch()
+        assertTrue(active)
+        pass(5_000)
+        assertEquals(Phase.Dim, phase)
+        assertTrue(acceptsPinch())
+        flow.pinch()
+        assertEquals(Phase.Dim, phase)
+        assertEquals(2, counter.count)
+    }
+
+    @Test
+    fun `pinch menjawab Ya tanpa menambah hitungan`() {
+        open()
+        tap(3)
+        pass(60_000)
+        assertTrue(phase is Phase.Asking)
+        assertTrue(acceptsPinch())
+        flow.pinch()
+        assertEquals(Phase.Counting, phase)
+        assertEquals(3, counter.count)
+    }
+
+    @Test
+    fun `pinch diabaikan saat target tercapai dan saat ditawari melanjutkan`() {
+        openAtTarget()
+        assertFalse(acceptsPinch())
+        flow.pinch()
+        assertEquals(Phase.TargetReached, phase)
+        assertEquals(33, counter.count)
+
+        open(count = 5)
+        assertEquals(Phase.Resuming, phase)
+        assertFalse(acceptsPinch())
+        flow.pinch()
+        assertEquals(5, counter.count)
+    }
+
+    @Test
+    fun `pinch diabaikan di luar penghitung`() {
+        open()
+        tap()
+        flow.setCounterVisible(false)
+        assertFalse(acceptsPinch())
+        flow.pinch()
+        assertEquals(1, counter.count)
+        flow.setCounterVisible(true)
+        assertTrue(acceptsPinch())
     }
 
     @Test

@@ -33,7 +33,15 @@
     <!-- Pengaturan -->
     <string name="settings">Pengaturan</string>
     <string name="settings_dzikir">Dzikir</string>
-    <string name="settings_dzikir_hint">Getaran dan sesi</string>
+    <string name="settings_dzikir_hint_pinch">Pinch dan getaran</string>
+    <string name="pinch">Pinch</string>
+    <string name="pinch_single">Single</string>
+    <string name="pinch_single_note">Bisa salah hitung</string>
+    <string name="pinch_double">Double</string>
+    <string name="pinch_sensitivity">Sensitivitas pinch</string>
+    <string name="level_low">Rendah</string>
+    <string name="level_medium">Sedang</string>
+    <string name="level_high">Tinggi</string>
     <string name="settings_display">Tampilan</string>
     <string name="settings_display_hint">Warna dan huruf</string>
     <string name="vibration">Tingkat getaran</string>
@@ -100,6 +108,7 @@
     <string name="howto_1">Ketuk layar untuk menambah hitungan</string>
     <string name="howto_2">Ketuk nama dzikir untuk mengganti bacaan</string>
     <string name="howto_wake">Geser ke atas saat layar redup</string>
+    <string name="howto_pinch">Pinch ada di Pengaturan</string>
     <string name="welcome_go">Berdzikir</string>
 
     <!-- Bahasa, Panduan, dan Tentang -->

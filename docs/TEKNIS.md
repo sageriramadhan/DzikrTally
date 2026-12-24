@@ -15,6 +15,8 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 - Buat alat rekam sensor sederhana di build debug untuk mengumpulkan contoh pinch dan gerakan biasa.
 - Sensor jam Geri: akselerometer dan giroskop paling cepat 100 sampel per detik. Minta periode 10.000 mikrodetik. `SENSOR_DELAY_FASTEST` membuat aplikasi crash tanpa izin HIGH_SAMPLING_RATE_SENSORS, dan izin itu tidak diperlukan.
 - Rekaman ada di jam pada `files/rekaman/*.csv` (waktu dalam ns, `a` akselerometer, `g` giroskop, `e` kejadian). Salinan di PC masuk folder `rekaman/`, yang tidak ikut Git.
+- Sensor pinch menyala hanya di penghitung, mode redup, dan "Masih ingin berdzikir?", dan hanya jika pinch dinyalakan. Diperiksa di jam lewat `dumpsys sensorservice`.
+- Getaran dan sentuhan layar mematikan pendeteksi sesaat (sampai 300 ms sesudahnya), supaya tidak terbaca sebagai pinch.
 - Jangan sampai satu pinch terhitung dua kali jika kedua jalur aktif bersamaan.
 - API sistem tidak mengirim gestur saat layar mati atau ambient. Mode redup harus tetap berada di mode interaktif.
 - Getaran jam dapat mengganggu akselerometer. Abaikan sensor sesaat setelah bergetar.

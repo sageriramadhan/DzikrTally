@@ -61,7 +61,7 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 ## 7. Sambutan (hanya saat pertama dibuka)
 Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 butir terisi 11, 22, lalu 33.
 - Bahasa yang disorot mengikuti bahasa jam. Jika belum didukung, Inggris.
-- Cara pakai: ketuk untuk menghitung, ketuk nama untuk mengganti bacaan, geser ke atas saat layar redup. Teks pinch baru muncul setelah pinch tersedia.
+- Cara pakai: ketuk untuk menghitung, ketuk nama untuk mengganti bacaan, geser ke atas saat layar redup. Baris keempat menyebut pinch ada di Pengaturan.
 - Sambutan dianggap selesai setelah tombol terakhir ditekan. Pertanyaan lanjut sesi muncul sesudahnya.
 
 ## 8. Riwayat
@@ -74,7 +74,7 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 ## 9. Pengaturan
 | Kelompok | Isi | Bawaan |
 |---|---|---|
-| Dzikir | Pinch: Mati, Single, Double | Mati |
+| Dzikir | Pinch: Mati, Single (dengan peringatan "Bisa salah hitung"), Double | Mati |
 | Dzikir | Sensitivitas pinch: Rendah, Sedang, Tinggi (hanya tampil jika pinch nyala) | Sedang |
 | Dzikir | Tingkat getaran: Mati, Lembut, Sedang, Kuat | Sedang |
 | Dzikir | Getar pada hitungan: 11, 33, 99, 100, Custom (1-999) | 33 |

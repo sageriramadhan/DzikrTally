@@ -22,6 +22,7 @@ Disepakati dengan Geri pada 24 Desember 2026.
 | Teks Arab, latin, dan arti bisa disembunyikan | Permintaan Geri setelah uji 3C. Angka dan tombol membesar, mode redup tidak berubah. |
 | Pinch memakai pendeteksi sendiri, API resmi ditunda | Disetujui Geri. API resmi perlu Wear OS 7, tidak mengenal single pinch, dan belum terbukti di Galaxy Watch. |
 | Target akurasi pinch: Double 95/100, Single 90/100 | Disetujui Geri sebelum Tahap 4. Rinciannya di TAHAPAN.md. |
+| Single pinch tetap disediakan dengan peringatan "Bisa salah hitung" | Pilihan Geri setelah melihat hasil 4B: Single belum memenuhi target. |
 | Layar mati saat ditutup telapak tangan | Perilaku bawaan jam, dianggap normal oleh Geri. |
 
 ## Status pemeriksaan isi

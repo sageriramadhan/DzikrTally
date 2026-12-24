@@ -53,6 +53,8 @@ import androidx.wear.compose.material3.lazy.transformedHeight
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.Accent
 import id.my.sageri.dzikrtally.domain.Language
+import id.my.sageri.dzikrtally.domain.PinchMode
+import id.my.sageri.dzikrtally.domain.PinchSensitivity
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.domain.TextScale
 import id.my.sageri.dzikrtally.domain.Vibration
@@ -63,11 +65,13 @@ private const val DEFAULT_CUSTOM = 40
 private val optionStyle = TextStyle(fontSize = 13.2.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold)
 
 enum class SettingsGroup(@StringRes val title: Int, @StringRes val hint: Int) {
-    DZIKIR(R.string.settings_dzikir, R.string.settings_dzikir_hint),
+    DZIKIR(R.string.settings_dzikir, R.string.settings_dzikir_hint_pinch),
     DISPLAY(R.string.settings_display, R.string.settings_display_hint),
 }
 
 enum class Setting(@StringRes val title: Int, val group: SettingsGroup) {
+    PINCH(R.string.pinch, SettingsGroup.DZIKIR),
+    PINCH_SENSITIVITY(R.string.pinch_sensitivity, SettingsGroup.DZIKIR),
     VIBRATION(R.string.vibration, SettingsGroup.DZIKIR),
     MULTIPLE(R.string.vibrate_every, SettingsGroup.DZIKIR),
     CHANGE_CUE(R.string.change_cue, SettingsGroup.DZIKIR),
@@ -80,7 +84,7 @@ enum class Setting(@StringRes val title: Int, val group: SettingsGroup) {
 }
 
 /** [result] null berarti pilihan ini membuka layar angka sendiri. */
-private class Option(val label: String, val selected: Boolean, val result: Settings?, val swatch: Color? = null)
+private class Option(val label: String, val selected: Boolean, val result: Settings?, val swatch: Color? = null, val note: String? = null)
 
 @Composable
 fun SettingsScreen(
@@ -124,7 +128,14 @@ fun SettingsGroupScreen(
     val scale = LocalReadingScale.current
     BackList(stringResource(group.title), onBack) {
         if (group == SettingsGroup.DISPLAY && scale.arabic + scale.latin + scale.meaning > 0f) item { ReadingPreview(previewArabic) }
-        items(Setting.entries.filter { it.group == group && (reading || it != Setting.LATIN && it != Setting.MEANING) }) { setting ->
+        val shown = Setting.entries.filter {
+            it.group == group && when (it) {
+                Setting.LATIN, Setting.MEANING -> reading
+                Setting.PINCH_SENSITIVITY -> settings.pinch != PinchMode.OFF
+                else -> true
+            }
+        }
+        items(shown) { setting ->
             SettingRow(stringResource(setting.title), valueOf(setting, settings), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec)) { onOpen(setting) }
         }
     }
@@ -157,7 +168,10 @@ fun SettingOptionsScreen(
                     contentColor = content,
                 ),
             ) {
-                Styled(option.label, optionStyle, Modifier.weight(1f), content)
+                Column(Modifier.weight(1f)) {
+                    Styled(option.label, optionStyle, color = content)
+                    option.note?.let { Styled(it, TextStyle(fontSize = 11.3.sp, lineHeight = 13.6.sp, fontWeight = FontWeight.Medium), color = content) }
+                }
                 Box(
                     Modifier.size(15.dp).border(1.4.dp, content, CircleShape).padding(1.4.dp)
                         .background(option.swatch ?: if (option.selected) content else Color.Transparent, CircleShape),
@@ -272,6 +286,23 @@ private fun valueOf(setting: Setting, settings: Settings): String =
 
 @Composable
 private fun optionsOf(setting: Setting, s: Settings): List<Option> = when (setting) {
+    Setting.PINCH -> PinchMode.entries.map {
+        val label = when (it) {
+            PinchMode.OFF -> R.string.off
+            PinchMode.SINGLE -> R.string.pinch_single
+            PinchMode.DOUBLE -> R.string.pinch_double
+        }
+        val note = if (it == PinchMode.SINGLE) stringResource(R.string.pinch_single_note) else null
+        Option(stringResource(label), it == s.pinch, s.copy(pinch = it), note = note)
+    }
+    Setting.PINCH_SENSITIVITY -> PinchSensitivity.entries.map {
+        val label = when (it) {
+            PinchSensitivity.LOW -> R.string.level_low
+            PinchSensitivity.MEDIUM -> R.string.level_medium
+            PinchSensitivity.HIGH -> R.string.level_high
+        }
+        Option(stringResource(label), it == s.pinchSensitivity, s.copy(pinchSensitivity = it))
+    }
     Setting.VIBRATION -> Vibration.entries.map {
         val label = when (it) {
             Vibration.OFF -> R.string.off

@@ -600,6 +600,13 @@
         "ar": "مرة واحدة"
       },
       {
+        "kunci": "pinch_single_note",
+        "id": "Bisa salah hitung",
+        "en": "May miscount",
+        "ms": "Boleh tersalah kira",
+        "ar": "قد يخطئ في العد"
+      },
+      {
         "kunci": "pinch_double",
         "id": "Double",
         "en": "Double",

@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import id.my.sageri.dzikrtally.data.CounterStore
 import id.my.sageri.dzikrtally.data.Haptics
+import id.my.sageri.dzikrtally.data.PinchSensor
 import id.my.sageri.dzikrtally.data.SettingsStore
 import id.my.sageri.dzikrtally.domain.Buzz
 import id.my.sageri.dzikrtally.domain.CounterState
@@ -49,7 +50,8 @@ class DzikrTallyApplication : Application() {
     val settings: StateFlow<Settings> = _settings
 
     private val pendingSettings = Channel<Settings>(Channel.CONFLATED)
-    private val haptics by lazy { Haptics(this) { settings.value.vibration } }
+    val pinchSensor by lazy { PinchSensor(this) }
+    private val haptics by lazy { Haptics(this, onPlay = pinchSensor::disturb) { settings.value.vibration } }
 
     fun changeSettings(new: Settings) {
         val old = _settings.value
