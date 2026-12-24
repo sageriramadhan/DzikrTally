@@ -29,7 +29,7 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 - Selalu di urutan pertama daftar.
 
 ## 2. Mode redup
-- Aktif 4 detik setelah hitungan terakhir (15 detik jika arti sedang bergantian).
+- Aktif setelah hitungan terakhir: 1,5 detik untuk bacaan singkat dan Dzikir bebas, 4 detik untuk bacaan panjang, 15 detik jika arti sedang bergantian.
 - Hanya nama dzikir, latin, angka, dan "dari [target]", abu-abu redup di atas hitam, dengan kecerahan jendela diturunkan.
 - Layar tetap menyala. Ketukan dan pinch tetap menghitung tanpa menerangkan layar.
 - Geser ke atas, atau tekan lama sekitar 600 ms, untuk menerangkan layar. Keduanya tidak menambah hitungan.

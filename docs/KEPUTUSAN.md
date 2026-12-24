@@ -16,6 +16,7 @@ Disepakati dengan Geri pada 24 Desember 2026.
 | Tasbih Gabungan = Subhanallahi wa bihamdihi, subhanallahil 'azhim | Ditentukan Geri. |
 | Pembuat ditulis Sageri Fikri Ramadhan | Disetujui Geri. |
 | Geser ke atas menerangkan layar redup | Permintaan Geri setelah uji Tahap 2. Tekan lama tetap ada. |
+| Bacaan singkat meredup setelah 1,5 detik | Permintaan Geri setelah uji Tahap 2, sebelumnya 4 detik. |
 | Layar mati saat ditutup telapak tangan | Perilaku bawaan jam, dianggap normal oleh Geri. |
 
 ## Status pemeriksaan isi

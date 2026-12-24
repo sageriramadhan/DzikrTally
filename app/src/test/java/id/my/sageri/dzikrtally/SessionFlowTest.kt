@@ -62,11 +62,31 @@ class SessionFlowTest {
     }
 
     @Test
-    fun `redup tepat 4 detik setelah hitungan terakhir`() {
+    fun `bacaan singkat redup tepat 1,5 detik setelah hitungan terakhir`() {
         open()
         tap()
         assertTrue(active)
-        pass(3_000)
+        pass(1_000)
+        tap()
+        pass(1_499)
+        assertEquals(Phase.Counting, phase)
+        pass(1)
+        assertEquals(Phase.Dim, phase)
+    }
+
+    @Test
+    fun `dzikir bebas redup setelah 1,5 detik`() {
+        open(FREE_ID)
+        tap()
+        pass(1_499)
+        assertEquals(Phase.Counting, phase)
+        pass(1)
+        assertEquals(Phase.Dim, phase)
+    }
+
+    @Test
+    fun `bacaan panjang redup setelah 4 detik`() {
+        open("istigfar")
         tap()
         pass(3_999)
         assertEquals(Phase.Counting, phase)
@@ -104,7 +124,7 @@ class SessionFlowTest {
         flow.wake()
         assertEquals(Phase.Counting, phase)
         assertEquals(1, counter.count)
-        pass(3_999)
+        pass(1_499)
         assertEquals(Phase.Counting, phase)
     }
 
@@ -293,7 +313,7 @@ class SessionFlowTest {
         time += 60_000
         flow.onStart()
         assertEquals(Phase.Counting, phase)
-        pass(3_999)
+        pass(1_499)
         assertEquals(Phase.Counting, phase)
         flow.onStop()
         time += 60_001
