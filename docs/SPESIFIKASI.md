@@ -32,7 +32,7 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 - Aktif 4 detik setelah hitungan terakhir (15 detik jika arti sedang bergantian).
 - Hanya nama dzikir, latin, angka, dan "dari [target]", abu-abu redup di atas hitam, dengan kecerahan jendela diturunkan.
 - Layar tetap menyala. Ketukan dan pinch tetap menghitung tanpa menerangkan layar.
-- Tekan lama sekitar 600 ms untuk menerangkan layar. Tekanan ini tidak menambah hitungan.
+- Geser ke atas, atau tekan lama sekitar 600 ms, untuk menerangkan layar. Keduanya tidak menambah hitungan.
 - Geser posisi teks beberapa piksel secara berkala untuk mencegah burn-in.
 
 ## 3. Target tercapai

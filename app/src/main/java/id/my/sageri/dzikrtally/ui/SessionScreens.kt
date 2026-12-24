@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -30,7 +29,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
+import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -40,11 +41,13 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.MaterialTheme
 import id.my.sageri.dzikrtally.R
 import kotlinx.coroutines.delay
 
 private const val WAKE_HOLD_MS = 600L
+private val WakeSwipeDistance = 32.dp
 private const val SHIFT_INTERVAL_MS = 20_000L
 private const val ASK_SECONDS = 30f
 private val DimColor = Color(0xFF7C7C7C)
@@ -52,6 +55,35 @@ private val NeutralSurface = Color(0xFF262B29)
 
 /** Geseran teks dalam px kanvas 432, bergantian supaya piksel yang sama tidak menyala terus. */
 private val burnInShifts = listOf(0 to 0, 6 to -4, -4 to 6, -8 to -6, 4 to 8, 8 to 2, -6 to 0, 0 to -8)
+
+private enum class DimGesture { TAP, WAKE }
+
+/**
+ * Tekan lama atau geser ke atas menerangkan layar. Selain itu dihitung sebagai ketukan, termasuk
+ * jika jari sedikit bergeser. Null jika sentuhan dibatalkan sistem.
+ */
+private suspend fun AwaitPointerEventScope.awaitDimGesture(swipeDistance: Float): DimGesture? {
+    val down = awaitFirstDown()
+    down.consume()
+    return try {
+        withTimeout(WAKE_HOLD_MS) {
+            var result: DimGesture? = null
+            while (result == null) {
+                val change = awaitPointerEvent().changes.firstOrNull { it.id == down.id }
+                if (change == null || change.isConsumed) break
+                result = when {
+                    down.position.y - change.position.y >= swipeDistance -> DimGesture.WAKE
+                    change.changedToUp() -> DimGesture.TAP
+                    else -> null
+                }
+                change.consume()
+            }
+            result
+        }
+    } catch (_: PointerEventTimeoutCancellationException) {
+        DimGesture.WAKE
+    }
+}
 
 @Composable
 fun DimScreen(name: String, latin: String?, count: Int, target: Int?, onTap: () -> Unit, onWake: () -> Unit) {
@@ -70,14 +102,10 @@ fun DimScreen(name: String, latin: String?, count: Int, target: Int?, onTap: () 
         Modifier.fillMaxSize().background(Color.Black)
             .pointerInput(Unit) {
                 awaitEachGesture {
-                    awaitFirstDown().consume()
-                    try {
-                        withTimeout(WAKE_HOLD_MS) { waitForUpOrCancellation() }?.let {
-                            it.consume()
-                            tap()
-                        }
-                    } catch (_: PointerEventTimeoutCancellationException) {
-                        wake()
+                    when (awaitDimGesture(WakeSwipeDistance.toPx())) {
+                        DimGesture.TAP -> tap()
+                        DimGesture.WAKE -> wake()
+                        null -> Unit
                     }
                 }
             }

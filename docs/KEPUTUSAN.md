@@ -15,6 +15,8 @@ Disepakati dengan Geri pada 24 Desember 2026.
 | Tahlil memakai lafal pendek, target 100 | Disetujui Geri. Hadits 100 kali memakai lafal panjang, jadi ditandai target pilihan. |
 | Tasbih Gabungan = Subhanallahi wa bihamdihi, subhanallahil 'azhim | Ditentukan Geri. |
 | Pembuat ditulis Sageri Fikri Ramadhan | Disetujui Geri. |
+| Geser ke atas menerangkan layar redup | Permintaan Geri setelah uji Tahap 2. Tekan lama tetap ada. |
+| Layar mati saat ditutup telapak tangan | Perilaku bawaan jam, dianggap normal oleh Geri. |
 
 ## Status pemeriksaan isi
 Teks dan target disetujui Geri sendiri, belum oleh ustadz. Terjemahan ditulis Claude dan belum diperiksa penutur asli. Sampaikan ini sebelum aplikasi dibagikan ke umum.
