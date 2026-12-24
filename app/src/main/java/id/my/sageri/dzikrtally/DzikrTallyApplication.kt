@@ -11,6 +11,7 @@ import id.my.sageri.dzikrtally.domain.CounterState
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.DzikirSession
 import id.my.sageri.dzikrtally.domain.SessionFlow
+import java.time.LocalDate
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -44,6 +45,7 @@ class DzikrTallyApplication : Application() {
             val session = DzikirSession(
                 catalog = catalog,
                 initial = store.load(),
+                today = { LocalDate.now().toEpochDay() },
                 save = { pending.trySend(it) },
                 buzz = haptics::play,
             )

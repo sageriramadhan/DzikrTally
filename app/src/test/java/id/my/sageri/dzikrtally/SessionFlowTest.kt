@@ -25,7 +25,7 @@ class SessionFlowTest {
     private val counter get() = flow.session.state.value
 
     private fun open(id: String = "tasbih", count: Int = 0, idle: Long = 60_000) {
-        val session = DzikirSession(catalog, CounterState(id, count), save = {}, buzz = { buzzes += it })
+        val session = DzikirSession(catalog, CounterState(id, count), today = { 20_000 }, save = {}, buzz = { buzzes += it })
         flow = SessionFlow(session, idle, now = { time }, buzz = { buzzes += it })
         flow.onStart()
     }

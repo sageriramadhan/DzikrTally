@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import id.my.sageri.dzikrtally.domain.CounterState
+import id.my.sageri.dzikrtally.domain.History
 import id.my.sageri.dzikrtally.domain.TARGET_RANGE
 import kotlinx.coroutines.flow.first
 
@@ -24,6 +25,13 @@ class CounterStore(private val dataStore: DataStore<Preferences>) {
                 .associate { (key, value) ->
                     key.name.removePrefix(TARGET_PREFIX) to (value as Int).coerceIn(TARGET_RANGE)
                 },
+            history = History(
+                prefs.asMap().entries
+                    .filter { it.key.name.startsWith(HISTORY_PREFIX) }
+                    .associate { (key, value) ->
+                        key.name.removePrefix(HISTORY_PREFIX).toLong() to decodeDay(value as String)
+                    },
+            ),
         )
     }
 
@@ -35,13 +43,27 @@ class CounterStore(private val dataStore: DataStore<Preferences>) {
             state.customTargets.forEach { (id, target) ->
                 prefs[intPreferencesKey(TARGET_PREFIX + id)] = target
             }
+            prefs.asMap().keys
+                .filter { it.name.startsWith(HISTORY_PREFIX) && it.name.removePrefix(HISTORY_PREFIX).toLong() !in state.history.days }
+                .forEach { prefs.remove(it) }
+            state.history.days.forEach { (day, counts) ->
+                prefs[stringPreferencesKey(HISTORY_PREFIX + day)] = encodeDay(counts)
+            }
         }
     }
 
     private companion object {
         const val TARGET_PREFIX = "target_"
+        const val HISTORY_PREFIX = "history_"
         val ACTIVE_ID = stringPreferencesKey("active_id")
         val COUNT = intPreferencesKey("count")
         val TARGET_REACHED = booleanPreferencesKey("reached")
+
+        /** Contoh: "tasbih=33,tahmid=20". */
+        fun encodeDay(counts: Map<String, Int>) = counts.entries.joinToString(",") { "${it.key}=${it.value}" }
+
+        fun decodeDay(text: String) = text.split(",").associate {
+            it.substringBefore("=") to it.substringAfter("=").toInt()
+        }
     }
 }

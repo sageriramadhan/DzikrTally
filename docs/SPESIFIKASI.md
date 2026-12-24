@@ -65,7 +65,8 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 - Total per hari, lalu rincian per dzikir. Ada tampilan untuk riwayat kosong.
 - Hari berganti pukul 00.00 waktu jam. Tiap hitungan dicatat pada tanggal saat hitungan dilakukan.
 - Data lebih dari 14 hari dihapus otomatis.
-- **-1 mengurangi riwayat, Reset tidak.**
+- **-1 mengurangi riwayat, Reset tidak.** -1 mengurangi hari ini, atau hari sebelumnya jika hari ini masih 0 untuk dzikir itu.
+- 14 hari dihitung termasuk hari ini.
 
 ## 9. Pengaturan
 | Kelompok | Isi | Bawaan |

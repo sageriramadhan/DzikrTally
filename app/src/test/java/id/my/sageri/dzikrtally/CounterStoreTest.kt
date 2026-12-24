@@ -3,6 +3,7 @@ package id.my.sageri.dzikrtally
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import id.my.sageri.dzikrtally.data.CounterStore
 import id.my.sageri.dzikrtally.domain.CounterState
+import id.my.sageri.dzikrtally.domain.History
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -36,5 +37,15 @@ class CounterStoreTest {
         val state = CounterState("tasbih", 40, true, mapOf("tasbih" to 40, "istigfar" to 70))
         withStore { it.save(state) }
         assertEquals(state, withStore { it.load() })
+    }
+
+    @Test
+    fun `riwayat bertahan dan hari yang terhapus ikut hilang dari berkas`() {
+        val today = mapOf("tasbih" to 33, "bebas" to 7)
+        withStore { it.save(CounterState(history = History(mapOf(19_990L to mapOf("istigfar" to 100), 20_000L to today)))) }
+        assertEquals(2, withStore { it.load() }.history.days.size)
+        val kept = CounterState(history = History(mapOf(20_000L to today)))
+        withStore { it.save(kept) }
+        assertEquals(kept, withStore { it.load() })
     }
 }

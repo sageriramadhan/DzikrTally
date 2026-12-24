@@ -13,24 +13,31 @@ data class CounterState(
     val targetReached: Boolean = false,
     /** Hanya target yang diubah pengguna. */
     val customTargets: Map<String, Int> = emptyMap(),
+    val history: History = History(),
 )
 
 /**
  * Aturan hitungan, tanpa ketergantungan pada Android.
- * [save] dipanggil setiap kali keadaan berubah.
+ * [save] dipanggil setiap kali keadaan berubah. [today] adalah tanggal di jam sebagai epoch day.
  */
 class DzikirSession(
     val catalog: DzikirCatalog,
     initial: CounterState,
     private val multiple: Int = 33,
+    val today: () -> Long,
     private val save: (CounterState) -> Unit,
     private val buzz: (Buzz) -> Unit,
 ) {
     private val _state = MutableStateFlow(
         if (initial.activeId in catalog.order) initial
-        else CounterState(customTargets = initial.customTargets),
+        else CounterState(customTargets = initial.customTargets, history = initial.history),
     )
     val state: StateFlow<CounterState> = _state.asStateFlow()
+
+    init {
+        val state = _state.value
+        update(state.copy(history = state.history.prune(today())))
+    }
 
     /** Null untuk dzikir bebas. */
     fun target(id: String, state: CounterState = _state.value): Int? =
@@ -41,7 +48,14 @@ class DzikirSession(
         val old = _state.value
         val count = old.count + 1
         val hitsTarget = !old.targetReached && count == target(old.activeId)
-        update(old.copy(count = count, targetReached = old.targetReached || hitsTarget))
+        val day = today()
+        update(
+            old.copy(
+                count = count,
+                targetReached = old.targetReached || hitsTarget,
+                history = old.history.add(day, old.activeId).prune(day),
+            ),
+        )
         when {
             hitsTarget -> buzz(Buzz.TARGET)
             count % multiple == 0 -> buzz(Buzz.MULTIPLE)
@@ -51,10 +65,18 @@ class DzikirSession(
 
     fun decrement() {
         val old = _state.value
-        val count = (old.count - 1).coerceAtLeast(0)
-        update(old.copy(count = count, targetReached = old.targetReached && count > 0))
+        if (old.count == 0) return
+        val count = old.count - 1
+        update(
+            old.copy(
+                count = count,
+                targetReached = old.targetReached && count > 0,
+                history = old.history.subtract(today(), old.activeId),
+            ),
+        )
     }
 
+    /** Tidak mengubah riwayat. */
     fun reset() = update(_state.value.copy(count = 0, targetReached = false))
 
     /** Dzikir yang sedang aktif dilanjutkan, yang lain mulai dari 0. */

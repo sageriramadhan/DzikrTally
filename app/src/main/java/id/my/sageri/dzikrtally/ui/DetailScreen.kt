@@ -90,16 +90,7 @@ fun DetailScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(7.dp),
         ) {
-            val backLabel = stringResource(R.string.back)
-            Row(
-                Modifier.width(132.dp).heightIn(min = 28.dp)
-                    .clickable(role = Role.Button, onClickLabel = backLabel, onClick = onBack),
-                horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(painterResource(R.drawable.ic_back), null, Modifier.size(11.dp), colors.primary)
-                Label(text.name, 12.7.sp, 15.sp, FontWeight.SemiBold)
-            }
+            BackHeader(stringResource(text.name), onBack, Modifier.width(132.dp))
             ArabicText(dzikir.arabic, TextStyle(fontSize = 20.sp, lineHeight = 36.sp), colors.onSurface, Modifier.fillMaxWidth())
             Label(text.latin, 13.2.sp, 18.sp, FontWeight.Medium)
             Label(text.meaning, 12.2.sp, 17.sp, FontWeight.Normal, color = colors.onSurfaceVariant)
@@ -123,6 +114,18 @@ fun DetailScreen(
             ) { Label(R.string.start, 15.sp, 18.sp, FontWeight.SemiBold, color = colors.onPrimary) }
         }
     }
+}
+
+/** Judul layar yang juga menjadi tombol kembali. */
+@Composable
+internal fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) = Row(
+    modifier.heightIn(min = 28.dp)
+        .clickable(role = Role.Button, onClickLabel = stringResource(R.string.back), onClick = onBack),
+    horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    Icon(painterResource(R.drawable.ic_back), null, Modifier.size(11.dp), MaterialTheme.colorScheme.primary)
+    Styled(title, TextStyle(fontSize = 12.7.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center))
 }
 
 @Composable

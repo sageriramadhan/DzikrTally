@@ -17,6 +17,7 @@ import id.my.sageri.dzikrtally.ui.theme.DzikrTallyTheme
 private const val COUNTER = "counter"
 private const val LIST = "list"
 private const val DETAIL = "detail"
+private const val HISTORY = "history"
 
 @Composable
 fun DzikrTallyApp(flow: SessionFlow) {
@@ -62,6 +63,25 @@ fun DzikrTallyApp(flow: SessionFlow) {
                         targetOf = { session.target(it, state) },
                         onPick = { flow.select(it); backToCounter() },
                         onDetail = { nav.navigate("$DETAIL/$it") { launchSingleTop = true } },
+                        onHistory = { nav.navigate(HISTORY) { launchSingleTop = true } },
+                    )
+                }
+                composable(HISTORY) {
+                    HistoryScreen(
+                        history = state.history,
+                        today = session.today,
+                        onBack = { nav.popBackStack() },
+                        onDay = { nav.navigate("$HISTORY/$it") { launchSingleTop = true } },
+                    )
+                }
+                composable("$HISTORY/{day}") { entry ->
+                    val day = entry.arguments?.getString("day")?.toLongOrNull() ?: return@composable
+                    HistoryDayScreen(
+                        day = day,
+                        history = state.history,
+                        order = session.catalog.order,
+                        today = session.today,
+                        onBack = { nav.popBackStack() },
                     )
                 }
                 composable("$DETAIL/{id}") { entry ->

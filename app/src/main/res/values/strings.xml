@@ -21,6 +21,15 @@
     <string name="adjust_target_with_bezel">Ubah target dengan bezel</string>
     <string name="start">Mulai</string>
 
+    <!-- Riwayat -->
+    <string name="history">Riwayat</string>
+    <string name="today">Hari ini</string>
+    <string name="yesterday">Kemarin</string>
+    <string name="total_count">total hitungan</string>
+    <string name="history_expiry">Terhapus otomatis setelah 14 hari</string>
+    <string name="history_empty">Belum ada riwayat</string>
+    <string name="history_empty_hint">Hitungan Anda akan muncul di sini.</string>
+
     <!-- Sesi -->
     <string name="add_or_hold_to_wake">Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar</string>
     <string name="target_reached">Target tercapai</string>

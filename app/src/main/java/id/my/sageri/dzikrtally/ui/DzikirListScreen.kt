@@ -1,10 +1,21 @@
 package id.my.sageri.dzikrtally.ui
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -13,6 +24,7 @@ import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
+import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
@@ -31,6 +43,7 @@ fun DzikirListScreen(
     targetOf: (String) -> Int?,
     onPick: (String) -> Unit,
     onDetail: (String) -> Unit,
+    onHistory: () -> Unit,
 ) {
     val listState = rememberTransformingLazyColumnState()
     val spec = rememberTransformationSpec()
@@ -38,6 +51,11 @@ fun DzikirListScreen(
     val detailLabel = stringResource(R.string.open_detail)
     ScreenScaffold(scrollState = listState) { padding ->
         TransformingLazyColumn(state = listState, contentPadding = padding) {
+            item {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    TopIcon(R.drawable.ic_history, R.string.history, onHistory)
+                }
+            }
             item {
                 ListHeader(
                     Modifier.fillMaxWidth().transformedHeight(this, spec),
@@ -67,3 +85,10 @@ fun DzikirListScreen(
         }
     }
 }
+
+@Composable
+private fun TopIcon(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit) = Box(
+    Modifier.size(40.dp, 34.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainer)
+        .clickable(role = Role.Button, onClick = onClick),
+    contentAlignment = Alignment.Center,
+) { Icon(painterResource(icon), stringResource(label), Modifier.size(17.dp), MaterialTheme.colorScheme.secondary) }

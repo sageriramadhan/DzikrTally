@@ -19,6 +19,7 @@ class DzikirSessionTest {
     private fun start(id: String = FREE_ID, count: Int = 0) {
         session = DzikirSession(
             catalog, CounterState(id, count),
+            today = { 20_000 },
             save = { saved += it },
             buzz = { buzzes += session.state.value.count to it },
         )
