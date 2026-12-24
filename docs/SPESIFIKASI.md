@@ -82,7 +82,7 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 | Dzikir | Waktu redup: 1,5, 2,5, 4, 6, 10 detik | 1,5 detik |
 | Dzikir | Batas tanpa aktivitas: 30 detik, 1 menit | 1 menit |
 | Tampilan | Warna | Hijau zamrud |
-| Tampilan | Ukuran Arab, latin, arti: Kecil, Sedang, Besar, dengan pratinjau | Sedang |
+| Tampilan | Ukuran Arab, latin, arti: Kecil, Sedang, Besar, Sembunyikan, dengan pratinjau | Sedang |
 | Bahasa | Lihat bagian Bahasa | Pilihan saat sambutan |
 | Panduan | Membuka lagi Sekilas pandang dan Cara pakai | |
 | Tentang aplikasi | Ikon, nama, versi, pembuat, tombol sageri.my.id | |
@@ -92,6 +92,21 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 Tanda ganti bacaan: nama dzikir baru tampil selama 1 detik, tanpa getaran. Ketukan selama itu tetap dihitung.
 
 Ukuran Besar mengecilkan angka supaya bacaan tidak menyentuh tombol. Bacaan panjang yang tetap tidak muat dikecilkan bertahap, paling kecil sampai ukuran Sedang. Mode redup tidak mengikuti ukuran ini.
+
+**Sembunyikan** menghilangkan teks itu dari layar penghitung dan pratinjau. Makin banyak yang disembunyikan, makin besar angka dan tombolnya:
+
+| Teks disembunyikan | Tombol -1 dan Reset (kanvas 432) | Huruf angka paling besar |
+|---|---|---|
+| 0 | 80 | 96, atau 76 untuk bacaan panjang |
+| 1 | 88 | 122 |
+| 2 | 96 | 144 |
+| 3 | 104 | 168 |
+
+- Sisa ruang dibagi rata. Tombol naik sedikit supaya tidak menyentuh cincin. Dzikir bebas memakai ukuran tombol yang sama.
+- Bacaan terpanjang boleh mengecil sampai 85% dari Sedang supaya angkanya tetap lebih besar dari semula.
+- Bacaan panjang: arti tetap bergantian dengan Arab atau latin. Jika hanya arti yang tampil, arti menetap. Jika arti disembunyikan, ketukan di bacaan ikut menghitung.
+- Bahasa Arab: menyembunyikan teks Arab sama dengan menyembunyikan ketiganya.
+- Mode redup tidak berubah, termasuk latinnya. Detail dzikir tetap menampilkan bacaan lengkap.
 
 Tombol situs membuka https://sageri.my.id di ponsel, karena jam umumnya tidak punya browser. Hasilnya tertulis di bawah tombol: "Dibuka di ponsel" atau "Ponsel tidak terhubung".
 

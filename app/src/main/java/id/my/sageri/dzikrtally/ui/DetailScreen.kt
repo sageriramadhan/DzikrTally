@@ -64,7 +64,7 @@ fun DetailScreen(
     onStart: () -> Unit,
 ) {
     val text = textOf(dzikir.id)
-    val scale = LocalReadingScale.current
+    val scale = LocalReadingScale.current.allShown()
     val colors = MaterialTheme.colorScheme
     val scroll = rememberScrollState()
     val scrollFocus = remember { FocusRequester() }

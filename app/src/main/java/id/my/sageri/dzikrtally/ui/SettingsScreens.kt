@@ -121,8 +121,9 @@ fun SettingsGroupScreen(
 ) {
     val spec = rememberTransformationSpec()
     val reading = LocalShowsReading.current
+    val scale = LocalReadingScale.current
     BackList(stringResource(group.title), onBack) {
-        if (group == SettingsGroup.DISPLAY) item { ReadingPreview(previewArabic) }
+        if (group == SettingsGroup.DISPLAY && scale.arabic + scale.latin + scale.meaning > 0f) item { ReadingPreview(previewArabic) }
         items(Setting.entries.filter { it.group == group && (reading || it != Setting.LATIN && it != Setting.MEANING) }) { setting ->
             SettingRow(stringResource(setting.title), valueOf(setting, settings), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec)) { onOpen(setting) }
         }
@@ -226,13 +227,12 @@ private fun ReadingPreview(arabic: String) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ArabicText(arabic, TextStyle(fontSize = 18.8.sp * scale.arabic, lineHeight = 26.4.sp * scale.arabic), colors.secondary)
-        if (!LocalShowsReading.current) return@Column
-        Styled(
+        if (scale.arabic > 0f) ArabicText(arabic, TextStyle(fontSize = 18.8.sp * scale.arabic, lineHeight = 26.4.sp * scale.arabic), colors.secondary)
+        if (scale.latin > 0f) Styled(
             stringResource(text.latin),
             TextStyle(fontSize = 13.2.sp * scale.latin, lineHeight = 15.8.sp * scale.latin, fontWeight = FontWeight.SemiBold),
         )
-        Styled(
+        if (scale.meaning > 0f) Styled(
             stringResource(text.meaning),
             TextStyle(fontSize = 11.8.sp * scale.meaning, lineHeight = 15.3.sp * scale.meaning),
             color = colors.onSurfaceVariant,
@@ -315,6 +315,7 @@ private fun sizeOptions(current: TextScale, change: (TextScale) -> Settings) = T
         TextScale.SMALL -> R.string.size_small
         TextScale.MEDIUM -> R.string.size_medium
         TextScale.LARGE -> R.string.size_large
+        TextScale.HIDDEN -> R.string.size_hidden
     }
     Option(stringResource(label), it == current, change(it))
 }

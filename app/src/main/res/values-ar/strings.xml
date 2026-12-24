@@ -93,6 +93,7 @@
     <string name="size_small">صغير</string>
     <string name="size_medium">متوسط</string>
     <string name="size_large">كبير</string>
+    <string name="size_hidden">إخفاء</string>
     <!-- Tentang -->
     <string name="about">حول</string>
     <string name="version">الإصدار %1$s</string>

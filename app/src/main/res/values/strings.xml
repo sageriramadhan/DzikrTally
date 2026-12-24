@@ -65,6 +65,7 @@
     <string name="size_small">Kecil</string>
     <string name="size_medium">Sedang</string>
     <string name="size_large">Besar</string>
+    <string name="size_hidden">Sembunyikan</string>
     <string name="decrease">Kurangi</string>
     <string name="increase">Tambah</string>
 

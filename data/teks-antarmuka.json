@@ -838,6 +838,13 @@
         "en": "Large",
         "ms": "Besar",
         "ar": "كبير"
+      },
+      {
+        "kunci": "size_hidden",
+        "id": "Sembunyikan",
+        "en": "Hide",
+        "ms": "Sembunyikan",
+        "ar": "إخفاء"
       }
     ],
     "Tentang": [

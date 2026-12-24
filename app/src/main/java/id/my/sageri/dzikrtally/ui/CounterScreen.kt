@@ -50,11 +50,14 @@ import androidx.wear.compose.material3.MaterialTheme
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.Dzikir
 import id.my.sageri.dzikrtally.ui.theme.BaseTextStyle
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
 private const val RESET_HOLD_MS = 700L
 private const val MEANING_INTERVAL_MS = 5_000L
+/** Sedikit di atas angka bacaan panjang yang lengkap (76), supaya angka selalu membesar. */
+private const val MIN_COUNT_SIZE = 82
 private val NameColor = Color(0xFFC5D5CD)
 
 @Composable
@@ -74,6 +77,8 @@ fun CounterScreen(
     val countText = count.toString()
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val c = Canvas432(maxWidth / 432, LocalDensity.current)
+        val hidden = LocalReadingScale.current.hidden
+        val layout = CounterLayout(hidden)
         if (target != null) ProgressRing(count.toFloat() / target)
 
         // Lapisan ketuk memenuhi layar. Tombol di atasnya didahulukan.
@@ -87,16 +92,17 @@ fun CounterScreen(
         )
 
         when {
-            dzikir == null || target == null -> FreeContent(c, count, countText)
+            dzikir == null || target == null -> FreeContent(c, layout, hidden, count, countText)
+            hidden > 0 -> ReducedContent(c, layout, dzikir, count, target, alternating, onToggleMeaning)
             dzikir.isLong -> LongContent(c, dzikir, countText, target, alternating, onToggleMeaning)
             else -> ShortContent(c, dzikir, countText, target)
         }
         NameButton(c, name, dzikir?.isLong == true, onOpenList)
         Row(
-            Modifier.align(Alignment.TopCenter).offset(y = c.dp(312)),
-            horizontalArrangement = Arrangement.spacedBy(c.dp(24)),
+            Modifier.align(Alignment.TopCenter).offset(y = c.dp(layout.buttonTop)),
+            horizontalArrangement = Arrangement.spacedBy(c.dp(layout.buttonGap)),
         ) {
-            val shape = Modifier.size(c.dp(80)).clip(CircleShape)
+            val shape = Modifier.size(c.dp(layout.button)).clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surfaceContainer)
             val subtractLabel = stringResource(R.string.subtract_count)
             Box(
@@ -106,11 +112,11 @@ fun CounterScreen(
             ) {
                 Styled(
                     stringResource(R.string.minus_one),
-                    c.text(32, 40, FontWeight.SemiBold).copy(textDirection = TextDirection.Ltr),
+                    c.text(layout.button * 32 / 80, layout.button / 2, FontWeight.SemiBold).copy(textDirection = TextDirection.Ltr),
                 )
             }
             Box(shape.holdToReset(onReset), contentAlignment = Alignment.Center) {
-                Icon(painterResource(R.drawable.ic_reset), null, Modifier.size(c.dp(38)), MaterialTheme.colorScheme.onSurface)
+                Icon(painterResource(R.drawable.ic_reset), null, Modifier.size(c.dp(layout.button * 38 / 80)), MaterialTheme.colorScheme.onSurface)
             }
         }
     }
@@ -161,13 +167,11 @@ private fun NameButton(c: Canvas432, name: String, isLong: Boolean, onClick: () 
 }
 
 @Composable
-private fun FreeContent(c: Canvas432, count: Int, countText: String) {
-    val size = when {
-        count > 9_999 -> 100
-        count > 999 -> 124
-        else -> 168
-    }
-    Box(Modifier.fillMaxWidth().offset(y = c.dp(84)).height(c.dp(210)), contentAlignment = Alignment.Center) {
+private fun FreeContent(c: Canvas432, layout: CounterLayout, hidden: Int, count: Int, countText: String) {
+    val size = CounterLayout.widestCount(count)
+    val top = if (hidden == 0) 84 else CounterLayout.CONTENT_TOP
+    val height = if (hidden == 0) 210 else layout.contentHeight
+    Box(Modifier.fillMaxWidth().offset(y = c.dp(top)).height(c.dp(height)), contentAlignment = Alignment.Center) {
         CountText(countText, c.text(size, size, FontWeight.SemiBold))
     }
 }
@@ -206,18 +210,108 @@ private fun ShortContent(c: Canvas432, dzikir: Dzikir, countText: String, target
     }
 }
 
+/** Penghitung saat sebagian atau semua bacaan disembunyikan. Sisa ruangnya dibagi rata. */
+@Composable
+private fun ReducedContent(
+    c: Canvas432,
+    layout: CounterLayout,
+    dzikir: Dzikir,
+    count: Int,
+    target: Int,
+    alternating: Boolean,
+    onToggleMeaning: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val text = textOf(dzikir.id)
+    val latin = stringResource(text.latin)
+    val meaning = stringResource(text.meaning)
+    val scale = LocalReadingScale.current
+    val showsArabic = scale.arabic > 0f
+    val showsLatin = scale.latin > 0f
+    val showsMeaning = scale.meaning > 0f
+    // Arti bacaan panjang bergantian dengan bacaannya, kecuali jika hanya arti yang tampil.
+    val takesTurns = dzikir.isLong && showsMeaning && (showsArabic || showsLatin)
+    val measurer = rememberTextMeasurer()
+    val (styles, textHeight) = remember(dzikir.id, latin, meaning, scale, c.dp(1)) {
+        fun height(shown: Boolean, content: String, style: TextStyle, width: Int) = if (!shown) 0
+        else measurer.measure(content, style, constraints = Constraints(maxWidth = c.px(width))).size.height
+        val sizes = growthSteps.map(scale::limitGrowth) + shrinkSteps.map { scale.limitGrowth(0f).shrink(it) }
+        sizes.map { limited ->
+            val styles = if (dzikir.isLong) longStyles(c, limited, true) else shortStyles(c, limited)
+            val reading = height(showsArabic, dzikir.arabic, arabicStyle(styles.arabic), 280) +
+                height(showsLatin, latin, BaseTextStyle.merge(styles.latin), 330)
+            val explained = height(showsMeaning, meaning, BaseTextStyle.merge(styles.meaning), 310)
+            val pixels = if (takesTurns) maxOf(reading, explained) else reading + explained
+            styles to ceil(pixels * 432f / c.px(432)).toInt()
+        }.let { fits -> fits.firstOrNull { layout.countSize(it.second, count = 0) >= MIN_COUNT_SIZE } ?: fits.last() }
+    }
+    val turnedToMeaning = meaningTurn(dzikir.id, alternating)
+    val countSize = layout.countSize(textHeight, count)
+    val countLine = CounterLayout.sizeToLine(countSize)
+    Column(
+        Modifier.fillMaxWidth().offset(y = c.dp(CounterLayout.CONTENT_TOP)).height(c.dp(layout.contentHeight)),
+        verticalArrangement = Arrangement.SpaceEvenly,
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        if (textHeight > 0) Column(
+            Modifier.size(c.dp(330), c.dp(textHeight))
+                .then(if (takesTurns) Modifier.toggleMeaning(onToggleMeaning) else Modifier),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            val meaningOnly = takesTurns && turnedToMeaning
+            if (showsArabic && !meaningOnly) ArabicText(dzikir.arabic, styles.arabic, colors.secondary, Modifier.width(c.dp(280)))
+            if (showsLatin && !meaningOnly) Styled(latin, styles.latin)
+            if (showsMeaning && (!takesTurns || meaningOnly)) Styled(
+                meaning, styles.meaning, Modifier.width(c.dp(310)),
+                if (dzikir.isLong) colors.onSurface else colors.onSurfaceVariant,
+            )
+        }
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            CountText(count.toString(), c.text(countSize, countLine, FontWeight.SemiBold), Modifier.lineBox(c.dp(countLine)))
+            Styled(
+                stringResource(R.string.of_target, target), c.text(24, CounterLayout.TARGET_LINE, FontWeight.Medium),
+                color = colors.onSurfaceVariant,
+            )
+        }
+    }
+}
+
 /** Ukuran Besar dikecilkan bertahap jika bacaan panjang tidak muat, paling kecil sampai Sedang. */
 private val growthSteps = listOf(1f, 0.75f, 0.5f, 0.25f, 0f)
 
-private class LongStyles(val arabic: TextStyle, val latin: TextStyle, val meaning: TextStyle)
+/** Hanya saat ada teks yang disembunyikan, untuk bacaan terpanjang. */
+private val shrinkSteps = listOf(0.95f, 0.9f, 0.85f)
 
-private fun longStyles(c: Canvas432, scale: ReadingScale, reading: Boolean) = LongStyles(
+private class ReadingStyles(val arabic: TextStyle, val latin: TextStyle, val meaning: TextStyle)
+
+private fun longStyles(c: Canvas432, scale: ReadingScale, reading: Boolean) = ReadingStyles(
     arabic = c.text(
         scaled(if (reading) 29 else 38, scale.arabic), scaled(if (reading) 43 else 56, scale.arabic), FontWeight.Medium,
     ),
     latin = c.text(scaled(23, scale.latin), scaled(27, scale.latin), FontWeight.SemiBold),
     meaning = c.text(scaled(25, scale.meaning), scaled(32, scale.meaning), FontWeight.Medium),
 )
+
+private fun shortStyles(c: Canvas432, scale: ReadingScale) = ReadingStyles(
+    arabic = c.text(scaled(38, scale.arabic), scaled(52, scale.arabic), FontWeight.Medium),
+    latin = c.text(scaled(28, scale.latin), scaled(32, scale.latin), FontWeight.SemiBold),
+    meaning = c.text(scaled(24, scale.meaning), scaled(30, scale.meaning), FontWeight.Medium),
+)
+
+/** Selama [alternating], arti dan bacaan bertukar setiap beberapa detik. */
+@Composable
+private fun meaningTurn(id: String, alternating: Boolean): Boolean {
+    var showMeaning by remember(id) { mutableStateOf(false) }
+    LaunchedEffect(id, alternating) {
+        showMeaning = alternating
+        while (alternating) {
+            delay(MEANING_INTERVAL_MS)
+            showMeaning = !showMeaning
+        }
+    }
+    return showMeaning
+}
 
 @Composable
 private fun Modifier.toggleMeaning(onClick: () -> Unit) = clickable(
@@ -259,14 +353,7 @@ private fun LongContent(
             } ?: sizes.last()
         }
     }
-    var showMeaning by remember(dzikir.id) { mutableStateOf(false) }
-    LaunchedEffect(dzikir.id, alternating) {
-        showMeaning = alternating
-        while (alternating) {
-            delay(MEANING_INTERVAL_MS)
-            showMeaning = !showMeaning
-        }
-    }
+    val showMeaning = meaningTurn(dzikir.id, alternating)
     Box(Modifier.fillMaxSize()) {
         Column(
             Modifier.align(Alignment.TopCenter).offset(y = c.dp(68)).size(c.dp(330), c.dp(area))

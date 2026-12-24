@@ -19,6 +19,7 @@ Disepakati dengan Geri pada 24 Desember 2026.
 | Semua bacaan meredup setelah 1,5 detik | Permintaan Geri. Bacaan singkat sejak uji Tahap 2, bacaan panjang sejak uji 3B. Sebelumnya 4 detik. |
 | Waktu redup bisa diatur, satu pengaturan untuk semua bacaan | Permintaan Geri setelah uji 3B. Bawaannya tetap 1,5 detik. |
 | Ganti dzikir tanpa getaran | Permintaan Geri setelah uji 3B. Nama dzikir baru tetap tampil sebentar. |
+| Teks Arab, latin, dan arti bisa disembunyikan | Permintaan Geri setelah uji 3C. Angka dan tombol membesar, mode redup tidak berubah. |
 | Layar mati saat ditutup telapak tangan | Perilaku bawaan jam, dianggap normal oleh Geri. |
 
 ## Status pemeriksaan isi

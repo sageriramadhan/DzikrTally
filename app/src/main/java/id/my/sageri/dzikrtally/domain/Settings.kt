@@ -4,7 +4,8 @@ enum class Vibration { OFF, LIGHT, MEDIUM, STRONG }
 
 enum class Accent { EMERALD, BLUE, PURPLE, GOLD, WHITE }
 
-enum class TextScale { SMALL, MEDIUM, LARGE }
+/** [HIDDEN] hanya menyembunyikan teks di layar penghitung. */
+enum class TextScale { SMALL, MEDIUM, LARGE, HIDDEN }
 
 /** Angka tetap 0-9 di semua bahasa, sama seperti di penghitung. */
 enum class Language(val tag: String, val nativeName: String) {

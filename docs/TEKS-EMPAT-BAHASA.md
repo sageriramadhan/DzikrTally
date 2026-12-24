@@ -176,31 +176,32 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 115 | Kecil | Small | Kecil | صغير |
 | 116 | Sedang | Medium | Sederhana | متوسط |
 | 117 | Besar | Large | Besar | كبير |
+| 118 | Sembunyikan | Hide | Sembunyikan | إخفاء |
 
 ## Tentang
 
 | No | Indonesia | Inggris | Melayu | Arab |
 |---|---|---|---|---|
-| 118 | Tentang | About | Perihal | حول |
-| 119 | Versi … | Version … | Versi … | الإصدار … |
-| 120 | Dibuat oleh | Made by | Dibuat oleh | من إعداد |
-| 121 | Dibuka di ponsel | Opened on phone | Dibuka di telefon | تم الفتح على الهاتف |
-| 122 | Ponsel tidak terhubung | Phone not connected | Telefon tidak bersambung | الهاتف غير متصل |
+| 119 | Tentang | About | Perihal | حول |
+| 120 | Versi … | Version … | Versi … | الإصدار … |
+| 121 | Dibuat oleh | Made by | Dibuat oleh | من إعداد |
+| 122 | Dibuka di ponsel | Opened on phone | Dibuka di telefon | تم الفتح على الهاتف |
+| 123 | Ponsel tidak terhubung | Phone not connected | Telefon tidak bersambung | الهاتف غير متصل |
 
 ## Label pembaca layar
 
 | No | Indonesia | Inggris | Melayu | Arab |
 |---|---|---|---|---|
-| 123 | Tambah satu hitungan | Add one count | Tambah satu kiraan | إضافة عدّة واحدة |
-| 124 | Kurangi satu hitungan | Subtract one count | Tolak satu kiraan | إنقاص عدّة واحدة |
-| 125 | Tahan untuk reset | Hold to reset | Tahan untuk set semula | اضغط مطولًا لإعادة الضبط |
-| 126 | Pilih bacaan dzikir | Choose a dhikr | Pilih bacaan zikir | اختيار الذكر |
-| 127 | Tampilkan atau sembunyikan arti | Show or hide the meaning | Tunjuk atau sembunyi makna | - |
-| 128 | Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar | Add one count, hold or swipe up to brighten the screen | Tambah satu kiraan, tahan atau leret ke atas untuk mencerahkan skrin | إضافة عدّة واحدة، اضغط مطولًا أو اسحب لأعلى لإضاءة الشاشة |
-| 129 | Buka detail | Open details | Buka butiran | فتح التفاصيل |
-| 130 | Kembali | Back | Kembali | رجوع |
-| 131 | Kurangi target | Decrease target | Kurangkan sasaran | تقليل الهدف |
-| 132 | Tambah target | Increase target | Tambah sasaran | زيادة الهدف |
-| 133 | Ubah target dengan bezel | Adjust target with the bezel | Ubah sasaran dengan bezel | تغيير الهدف بالإطار |
-| 134 | Kurangi | Decrease | Kurangkan | تقليل |
-| 135 | Tambah | Increase | Tambah | زيادة |
+| 124 | Tambah satu hitungan | Add one count | Tambah satu kiraan | إضافة عدّة واحدة |
+| 125 | Kurangi satu hitungan | Subtract one count | Tolak satu kiraan | إنقاص عدّة واحدة |
+| 126 | Tahan untuk reset | Hold to reset | Tahan untuk set semula | اضغط مطولًا لإعادة الضبط |
+| 127 | Pilih bacaan dzikir | Choose a dhikr | Pilih bacaan zikir | اختيار الذكر |
+| 128 | Tampilkan atau sembunyikan arti | Show or hide the meaning | Tunjuk atau sembunyi makna | - |
+| 129 | Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar | Add one count, hold or swipe up to brighten the screen | Tambah satu kiraan, tahan atau leret ke atas untuk mencerahkan skrin | إضافة عدّة واحدة، اضغط مطولًا أو اسحب لأعلى لإضاءة الشاشة |
+| 130 | Buka detail | Open details | Buka butiran | فتح التفاصيل |
+| 131 | Kembali | Back | Kembali | رجوع |
+| 132 | Kurangi target | Decrease target | Kurangkan sasaran | تقليل الهدف |
+| 133 | Tambah target | Increase target | Tambah sasaran | زيادة الهدف |
+| 134 | Ubah target dengan bezel | Adjust target with the bezel | Ubah sasaran dengan bezel | تغيير الهدف بالإطار |
+| 135 | Kurangi | Decrease | Kurangkan | تقليل |
+| 136 | Tambah | Increase | Tambah | زيادة |

@@ -117,6 +117,7 @@
     <string name="size_small">Kecil</string>
     <string name="size_medium">Sederhana</string>
     <string name="size_large">Besar</string>
+    <string name="size_hidden">Sembunyikan</string>
     <!-- Tentang -->
     <string name="about">Perihal</string>
     <string name="version">Versi %1$s</string>
