@@ -1,0 +1,47 @@
+<!-- Alat uji untuk Geri, sengaja hanya berbahasa Indonesia. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="RecorderTheme" parent="@android:style/Theme.DeviceDefault">
+        <!-- Geseran saat sesi "Layar" tidak boleh menutup alat rekam. -->
+        <item name="android:windowSwipeToDismiss" tools:ignore="WearBackNavigation">false</item>
+    </style>
+
+    <string name="rec_title" translatable="false">Rekam Pinch</string>
+    <string name="rec_progress" tools:ignore="PluralsCandidate" translatable="false">%1$d dari %2$d selesai</string>
+    <string name="rec_done" translatable="false">Sudah direkam</string>
+    <string name="rec_todo" translatable="false">Belum</string>
+    <string name="rec_start" translatable="false">Mulai</string>
+    <string name="rec_finish" translatable="false">Selesai</string>
+    <string name="rec_saved" translatable="false">Tersimpan</string>
+    <string name="rec_failed" translatable="false">Gagal merekam. Ulangi sesi ini.</string>
+    <string name="rec_ready" translatable="false">Bersiap</string>
+    <string name="rec_wait" translatable="false">Tunggu</string>
+    <string name="rec_cue_single" translatable="false">PINCH</string>
+    <string name="rec_cue_double" translatable="false">2x PINCH</string>
+    <string name="rec_count" translatable="false">%1$d / %2$d</string>
+    <string name="rec_own_pace" translatable="false">Hitung sendiri sampai %1$d, lalu ketuk Selesai</string>
+    <string name="rec_seconds_left" tools:ignore="PluralsCandidate" translatable="false">%1$d detik lagi</string>
+
+    <string name="rec_single_1" translatable="false">Single 1: duduk</string>
+    <string name="rec_single_2" translatable="false">Single 2: duduk</string>
+    <string name="rec_single_3" translatable="false">Single 3: berdiri</string>
+    <string name="rec_single_4" translatable="false">Single 4: bebas</string>
+    <string name="rec_double_1" translatable="false">Double 1: duduk</string>
+    <string name="rec_double_2" translatable="false">Double 2: duduk</string>
+    <string name="rec_double_3" translatable="false">Double 3: berdiri</string>
+    <string name="rec_double_4" translatable="false">Double 4: bebas</string>
+    <string name="rec_still" translatable="false">Biasa 1: diam</string>
+    <string name="rec_walk" translatable="false">Biasa 2: berjalan</string>
+    <string name="rec_type" translatable="false">Biasa 3: mengetik</string>
+    <string name="rec_touch" translatable="false">Biasa 4: layar</string>
+    <string name="rec_hands" translatable="false">Biasa 5: tangan</string>
+
+    <string name="rec_hint_cued" translatable="false">Pinch sekali setiap lingkaran menyala, 25 kali.</string>
+    <string name="rec_hint_cued_double" translatable="false">Pinch dua kali cepat setiap lingkaran menyala, 25 kali.</string>
+    <string name="rec_hint_own" translatable="false">Pinch 25 kali dengan tempo dan posisi tangan seperti berdzikir. Hitung sendiri.</string>
+    <string name="rec_hint_own_double" translatable="false">Double pinch 25 kali dengan tempo dan posisi tangan seperti berdzikir. Hitung sendiri.</string>
+    <string name="rec_hint_still" translatable="false">Duduk santai 2 menit tanpa pinch.</string>
+    <string name="rec_hint_walk" translatable="false">Berjalan biasa 2 menit tanpa pinch.</string>
+    <string name="rec_hint_type" translatable="false">Mengetik di ponsel atau PC 2 menit.</string>
+    <string name="rec_hint_touch" translatable="false">Ketuk dan geser layar jam 2 menit, seperti saat menghitung.</string>
+    <string name="rec_hint_hands" translatable="false">Minum, ambil barang, putar tangan, garuk, 2 menit tanpa pinch.</string>
+</resources>

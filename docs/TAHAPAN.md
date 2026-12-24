@@ -24,8 +24,12 @@ Susun dulu tabel semua teks dalam empat bahasa untuk disetujui Geri.
 Selesai jika sesi yang melewati tengah malam terbagi ke dua tanggal, dan tata letak Arab benar.
 
 ## Tahap 4: Pinch
-Rekam contoh sensor, kalibrasi, lalu aktifkan Single dan Double.
-Sepakati target akurasi dengan Geri, misalnya 100 pinch dan 10 menit gerakan biasa, lalu catat hasilnya.
+Rekam contoh sensor, kalibrasi, lalu aktifkan Single dan Double. Berhenti setelah tiap bagian untuk diuji Geri.
+- 4A: alat rekam di versi uji (`app/src/debug`, ikon "Rekam Pinch"). Geri merekam 13 sesi: 100 single, 100 double, 10 menit gerakan biasa.
+- 4B: pendeteksi terpisah dari UI, diuji dengan rekaman. Sebagian rekaman disisihkan khusus untuk pengujian.
+- 4C: pengaturan Pinch dan Sensitivitas, mode redup, layar pertanyaan, dan teks pinch.
+
+Target akurasi: Double minimal 95 dari 100 dan paling banyak 1 salah hitung dalam 10 menit. Single minimal 90 dari 100 dan paling banyak 3. Jika Single tidak mencapai target, Geri yang memutuskan nasibnya. Catat hasilnya di sini.
 
 ## Tahap 5: Penyempurnaan
 Baterai, burn-in, ukuran huruf Besar, dan pemakaian bezel.

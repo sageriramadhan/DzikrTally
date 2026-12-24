@@ -13,6 +13,8 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 - API resmi `Modifier.oneHandedGesture` memerlukan Wear OS 7 (API 37). Dokumentasi menyebut Pixel Watch 3 ke atas; dukungan Galaxy Watch **belum terbukti**. Pada perangkat tanpa dukungan, API ini tidak melakukan apa-apa.
 - Jalur utama: detektor sendiri dari akselerometer dan giroskop. Titik awal untuk double pinch: dua hentakan berjarak 100-500 ms saat pergelangan tidak berputar. Kalibrasi di jam Geri.
 - Buat alat rekam sensor sederhana di build debug untuk mengumpulkan contoh pinch dan gerakan biasa.
+- Sensor jam Geri: akselerometer dan giroskop paling cepat 100 sampel per detik. Minta periode 10.000 mikrodetik. `SENSOR_DELAY_FASTEST` membuat aplikasi crash tanpa izin HIGH_SAMPLING_RATE_SENSORS, dan izin itu tidak diperlukan.
+- Rekaman ada di jam pada `files/rekaman/*.csv` (waktu dalam ns, `a` akselerometer, `g` giroskop, `e` kejadian). Salinan di PC masuk folder `rekaman/`, yang tidak ikut Git.
 - Jangan sampai satu pinch terhitung dua kali jika kedua jalur aktif bersamaan.
 - API sistem tidak mengirim gestur saat layar mati atau ambient. Mode redup harus tetap berada di mode interaktif.
 - Getaran jam dapat mengganggu akselerometer. Abaikan sensor sesaat setelah bergetar.

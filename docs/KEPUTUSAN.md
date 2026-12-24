@@ -20,6 +20,8 @@ Disepakati dengan Geri pada 24 Desember 2026.
 | Waktu redup bisa diatur, satu pengaturan untuk semua bacaan | Permintaan Geri setelah uji 3B. Bawaannya tetap 1,5 detik. |
 | Ganti dzikir tanpa getaran | Permintaan Geri setelah uji 3B. Nama dzikir baru tetap tampil sebentar. |
 | Teks Arab, latin, dan arti bisa disembunyikan | Permintaan Geri setelah uji 3C. Angka dan tombol membesar, mode redup tidak berubah. |
+| Pinch memakai pendeteksi sendiri, API resmi ditunda | Disetujui Geri. API resmi perlu Wear OS 7, tidak mengenal single pinch, dan belum terbukti di Galaxy Watch. |
+| Target akurasi pinch: Double 95/100, Single 90/100 | Disetujui Geri sebelum Tahap 4. Rinciannya di TAHAPAN.md. |
 | Layar mati saat ditutup telapak tangan | Perilaku bawaan jam, dianggap normal oleh Geri. |
 
 ## Status pemeriksaan isi
