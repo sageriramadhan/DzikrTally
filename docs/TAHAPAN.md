@@ -58,4 +58,16 @@ Percobaan langsung 4C, 24 Desember 2026: sebagian double pinch Geri tidak terhit
 Kolom terakhir adalah simulasi. Semua data ini ikut dipakai menala, jadi angkanya cenderung terlalu bagus. Penentunya percobaan Geri berikutnya.
 
 ## Tahap 5: Penyempurnaan
-Baterai, burn-in, ukuran huruf Besar, dan pemakaian bezel.
+Baterai, burn-in, ukuran huruf Besar, dan pemakaian bezel. Dibagi 5A baterai, 5B burn-in, 5C huruf besar, 5D bezel. Berhenti setelah tiap bagian untuk diuji Geri.
+
+Hasil 5A, 24 Desember 2026, SM-L300, kecerahan jam paling tinggi, Tasbih, diketuk otomatis tiap 5-7 detik:
+
+| Keadaan | Arus rata-rata | Perkiraan per 10 menit | Pembacaan |
+|---|---|---|---|
+| Mode redup | 37 mA | 2,1% | 24 |
+| Mode redup dengan Double pinch | 48 mA | 2,7% | 14 |
+| Layar terang | 59 mA | 3,3% | 8 |
+
+- Angkanya kasar: jam memperbarui arus sekitar 30 detik sekali, dan beban uji (ketukan otomatis, pembacaan, Wi-Fi) ikut terhitung. Selisih pinch belum pasti (galat 6 mA).
+- Pembanding: level baterai turun dari 47% ke 35% selama sekitar 40 menit pengujian, atau 3% per 10 menit.
+- Tidak ada bagian yang terbukti boros, jadi kode tidak diubah.

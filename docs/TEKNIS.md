@@ -25,7 +25,7 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 
 ## Layar
 - Jaga layar menyala hanya selama sesi, dan turunkan kecerahan jendela di mode redup.
-- Ukur pemakaian baterai di jam. Belum ada angka.
+- Pemakaian baterai sudah diukur, angkanya di TAHAPAN.md bagian 5A. Arus dibaca dengan `cmd battery get -f current_now`, yang diperbarui sekitar 30 detik sekali saat layar menyala. Pakai sesi beberapa menit, dan buang nilai pertamanya.
 
 ## Tautan
 - Gestur: https://developer.android.com/training/wearables/compose/one-handed-gestures
