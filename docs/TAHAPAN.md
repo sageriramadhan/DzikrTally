@@ -31,5 +31,21 @@ Rekam contoh sensor, kalibrasi, lalu aktifkan Single dan Double. Berhenti setela
 
 Target akurasi: Double minimal 95 dari 100 dan paling banyak 1 salah hitung dalam 10 menit. Single minimal 90 dari 100 dan paling banyak 3. Jika Single tidak mencapai target, Geri yang memutuskan nasibnya. Catat hasilnya di sini.
 
+Hasil 4B, 24 Desember 2026, dari rekaman Geri di SM-L300 (dihitung oleh `PinchRecordingTest`):
+
+| Mode | Sensitivitas | Terdeteksi dari 100 | Salah hitung dalam 10 menit |
+|---|---|---|---|
+| Double | Rendah | 94 | 0 |
+| Double | Sedang | 98 | 1 |
+| Double | Tinggi | 98 | 4 |
+| Single | Rendah | 79 | 2 |
+| Single | Sedang | 87 | 6 |
+| Single | Tinggi | 92 | 8 |
+
+- Ambang ditala hanya dengan single 1 dan 3, double 1 dan 3, serta menit pertama tiap sesi biasa. Di rekaman yang disisihkan, pada Sedang: Double 48 dari 50 dengan 1 salah hitung, Single 43 dari 50 dengan 4 salah hitung (5 menit).
+- Sesi bebas (4) tidak punya tanda waktu, jadi yang dibandingkan hanya jumlahnya dengan 25.
+- Double Sedang memenuhi target. Single belum memenuhi target di sensitivitas mana pun.
+- Ini hasil dari rekaman, belum dari pemakaian langsung di jam.
+
 ## Tahap 5: Penyempurnaan
 Baterai, burn-in, ukuran huruf Besar, dan pemakaian bezel.
