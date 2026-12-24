@@ -20,4 +20,20 @@
     <string name="increase_target">Tambah target</string>
     <string name="adjust_target_with_bezel">Ubah target dengan bezel</string>
     <string name="start">Mulai</string>
+
+    <!-- Sesi -->
+    <string name="add_or_hold_to_wake">Tambah satu hitungan, tahan untuk menerangkan layar</string>
+    <string name="target_reached">Target tercapai</string>
+    <string name="progress_with_target">%1$s %2$d dari %3$d</string>
+    <string name="progress_free">%1$s %2$d</string>
+    <string name="continue_with">Lanjut %1$s</string>
+    <string name="repeat">Ulangi</string>
+    <string name="keep_counting">Teruskan</string>
+    <string name="still_counting">Masih ingin berdzikir?</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="closing_in">Keluar otomatis\n%1$d detik lagi</string>
+    <string name="session_saved">Sesi tersimpan</string>
+    <string name="resume_session">Lanjutkan</string>
+    <string name="start_over">Mulai baru</string>
 </resources>

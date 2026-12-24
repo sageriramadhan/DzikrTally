@@ -1,6 +1,7 @@
 package id.my.sageri.dzikrtally
 
 import android.app.Application
+import android.os.SystemClock
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
@@ -9,6 +10,7 @@ import id.my.sageri.dzikrtally.data.Haptics
 import id.my.sageri.dzikrtally.domain.CounterState
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.DzikirSession
+import id.my.sageri.dzikrtally.domain.SessionFlow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,10 +27,10 @@ private val Application.counterDataStore by preferencesDataStore(
 /** Sesi hidup selama proses aplikasi, jadi penulisan tidak terputus saat layar ditutup. */
 class DzikrTallyApplication : Application() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val _session = MutableStateFlow<DzikirSession?>(null)
+    private val _flow = MutableStateFlow<SessionFlow?>(null)
 
     /** Null selama data masih dibaca. */
-    val session: StateFlow<DzikirSession?> = _session
+    val flow: StateFlow<SessionFlow?> = _flow
 
     override fun onCreate() {
         super.onCreate()
@@ -39,12 +41,13 @@ class DzikrTallyApplication : Application() {
         scope.launch {
             val catalog = assets.open("dzikir.json").bufferedReader().use { it.readText() }
                 .let(DzikirCatalog::parse)
-            _session.value = DzikirSession(
+            val session = DzikirSession(
                 catalog = catalog,
                 initial = store.load(),
                 save = { pending.trySend(it) },
                 buzz = haptics::play,
             )
+            _flow.value = SessionFlow(session, now = SystemClock::elapsedRealtime, buzz = haptics::play)
             for (state in pending) store.save(state)
         }
     }

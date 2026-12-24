@@ -1,6 +1,5 @@
 package id.my.sageri.dzikrtally.ui
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,11 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerEventTimeoutCancellationException
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -46,47 +40,16 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineBreak
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDirection
-import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.Dp
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
-import androidx.wear.compose.material3.Text
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.Dzikir
-import id.my.sageri.dzikrtally.ui.theme.ArabicFont
-import id.my.sageri.dzikrtally.ui.theme.BaseTextStyle
 import kotlinx.coroutines.delay
 
 private const val RESET_HOLD_MS = 700L
 private const val MEANING_INTERVAL_MS = 5_000L
 private val NameColor = Color(0xFFC5D5CD)
-
-/**
- * Ukuran kanvas rancangan 432 px yang mengikuti lebar layar. Teks sengaja tidak mengikuti skala
- * huruf sistem karena tata letaknya tetap. Pilihan ukuran huruf menyusul di Pengaturan.
- */
-private class Canvas432(private val unit: Dp, private val density: Density) {
-    fun dp(px: Int): Dp = unit * px
-
-    fun text(size: Int, lineHeight: Int, weight: FontWeight) = with(density) {
-        TextStyle(
-            fontSize = dp(size).toSp(),
-            lineHeight = dp(lineHeight).toSp(),
-            fontWeight = weight,
-            textAlign = TextAlign.Center,
-            lineBreak = LineBreak.Heading,
-        )
-    }
-}
-
-/** Baris setinggi [height] walaupun tinggi asli hurufnya lebih besar. */
-private fun Modifier.lineBox(height: Dp) =
-    height(height).wrapContentHeight(Alignment.CenterVertically, unbounded = true)
 
 @Composable
 fun CounterScreen(
@@ -94,6 +57,8 @@ fun CounterScreen(
     dzikir: Dzikir?,
     count: Int,
     target: Int?,
+    alternating: Boolean,
+    onToggleMeaning: () -> Unit,
     onIncrement: () -> Unit,
     onDecrement: () -> Unit,
     onReset: () -> Unit,
@@ -103,7 +68,7 @@ fun CounterScreen(
     val countText = "%d".format(count)
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val c = Canvas432(maxWidth / 432, LocalDensity.current)
-        if (target != null) ProgressRing(count, target)
+        if (target != null) ProgressRing(count.toFloat() / target)
 
         // Lapisan ketuk memenuhi layar. Tombol di atasnya didahulukan.
         Box(
@@ -117,7 +82,7 @@ fun CounterScreen(
 
         when {
             dzikir == null || target == null -> FreeContent(c, count, countText)
-            dzikir.isLong -> LongContent(c, dzikir, countText, target)
+            dzikir.isLong -> LongContent(c, dzikir, countText, target, alternating, onToggleMeaning)
             else -> ShortContent(c, dzikir, countText, target)
         }
         NameButton(c, name, dzikir?.isLong == true, onOpenList)
@@ -160,23 +125,6 @@ private fun Modifier.holdToReset(onReset: () -> Unit): Modifier {
         role = Role.Button
         contentDescription = label
         onClick { reset(); true }
-    }
-}
-
-@Composable
-private fun ProgressRing(count: Int, target: Int) {
-    val track = MaterialTheme.colorScheme.surfaceContainer
-    val progress = MaterialTheme.colorScheme.primary
-    Canvas(Modifier.fillMaxSize()) {
-        val unit = size.width / 432
-        val stroke = Stroke(10 * unit, cap = StrokeCap.Round)
-        val topLeft = Offset(12 * unit, 12 * unit)
-        val arc = Size(408 * unit, 408 * unit)
-        drawArc(track, 0f, 360f, false, topLeft, arc, style = stroke)
-        if (count > 0) {
-            val sweep = 360f * (count.toFloat() / target).coerceAtMost(1f)
-            drawArc(progress, -90f, sweep, false, topLeft, arc, style = stroke)
-        }
     }
 }
 
@@ -229,10 +177,16 @@ private fun ShortContent(c: Canvas432, dzikir: Dzikir, countText: String, target
 }
 
 @Composable
-private fun LongContent(c: Canvas432, dzikir: Dzikir, countText: String, target: Int) {
+private fun LongContent(
+    c: Canvas432,
+    dzikir: Dzikir,
+    countText: String,
+    target: Int,
+    alternating: Boolean,
+    onToggleMeaning: () -> Unit,
+) {
     val text = textOf(dzikir.id)
     val colors = MaterialTheme.colorScheme
-    var alternating by remember(dzikir.id) { mutableStateOf(false) }
     var showMeaning by remember(dzikir.id) { mutableStateOf(false) }
     LaunchedEffect(dzikir.id, alternating) {
         showMeaning = alternating
@@ -246,8 +200,8 @@ private fun LongContent(c: Canvas432, dzikir: Dzikir, countText: String, target:
             Modifier.align(Alignment.TopCenter).offset(y = c.dp(68)).size(c.dp(330), c.dp(142))
                 .clickable(
                     interactionSource = null, indication = null, role = Role.Button,
-                    onClickLabel = stringResource(R.string.toggle_meaning),
-                ) { alternating = !alternating },
+                    onClickLabel = stringResource(R.string.toggle_meaning), onClick = onToggleMeaning,
+                ),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -264,26 +218,3 @@ private fun LongContent(c: Canvas432, dzikir: Dzikir, countText: String, target:
         }
     }
 }
-
-@Composable
-private fun CountText(text: String, style: TextStyle, modifier: Modifier = Modifier) =
-    Styled(text, style.copy(fontFeatureSettings = "tnum"), modifier = modifier)
-
-@Composable
-private fun Styled(
-    text: String,
-    style: TextStyle,
-    modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurface,
-) = Text(text, modifier, color, style = BaseTextStyle.merge(style))
-
-@Composable
-fun ArabicText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) = Text(
-    text, modifier, color,
-    style = BaseTextStyle.merge(style).copy(
-        fontFamily = ArabicFont,
-        textDirection = TextDirection.Rtl,
-        textAlign = TextAlign.Center,
-        lineBreak = LineBreak.Heading,
-    ),
-)

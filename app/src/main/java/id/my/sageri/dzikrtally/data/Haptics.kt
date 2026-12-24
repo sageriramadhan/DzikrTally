@@ -15,6 +15,9 @@ class Haptics(context: Context) {
         val effect = when (buzz) {
             Buzz.MULTIPLE -> VibrationEffect.createOneShot(150, 160)
             Buzz.TARGET -> VibrationEffect.createOneShot(800, 160)
+            Buzz.ASK -> VibrationEffect.createWaveform(
+                longArrayOf(0, 200, 200, 200, 200, 200), intArrayOf(0, 160, 0, 160, 0, 160), -1,
+            )
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             vibrator.vibrate(
