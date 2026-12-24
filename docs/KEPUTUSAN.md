@@ -1,0 +1,20 @@
+# Keputusan dan alasannya
+
+Disepakati dengan Geri pada 24 Desember 2026.
+
+| Keputusan | Alasan |
+|---|---|
+| Nama Dzikr Tally, ikon huruf dzal | Pilihan Geri dari tiga konsep. Ikon tidak memuat lafaz Allah. |
+| Tanpa Now Bar | Layar sudah menyala selama sesi, dan Now Bar tidak bisa menerima hitungan. |
+| Sesi berakhir lewat pertanyaan setelah 1 menit | Permintaan Geri. Juga mencegah layar menyala terus. |
+| Tutup otomatis 30 detik jika tidak dijawab | Tanpa ini layar menunggu selamanya. |
+| Target tercapai selalu bertanya | Permintaan Geri, bukan lanjut otomatis. |
+| Pinch mati secara bawaan | Permintaan Geri. Risiko salah hitung. |
+| Bacaan panjang tanpa arti di layar utama | Tidak muat di layar 40 mm tanpa huruf terlalu kecil. |
+| Hari baru pukul 00.00, bukan Maghrib | Maghrib memerlukan lokasi dan jadwal shalat. |
+| Tahlil memakai lafal pendek, target 100 | Disetujui Geri. Hadits 100 kali memakai lafal panjang, jadi ditandai target pilihan. |
+| Tasbih Gabungan = Subhanallahi wa bihamdihi, subhanallahil 'azhim | Ditentukan Geri. |
+| Pembuat ditulis Sageri Fikri Ramadhan | Disetujui Geri. |
+
+## Status pemeriksaan isi
+Teks dan target disetujui Geri sendiri, belum oleh ustadz. Terjemahan ditulis Claude dan belum diperiksa penutur asli. Sampaikan ini sebelum aplikasi dibagikan ke umum.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tentang aplikasi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;500;600&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 432px; height: {{ h }}; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; border-radius: 216px; background: #000000; color: #F1F7F4; font-family: Figtree, sans-serif; padding: 36px 40px 90px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<button aria-label="Kembali" onClick="{{ back }}" style="flex: none; width: 250px; min-height: 60px; padding: 0; border: 0; background: transparent; color: #F1F7F4; font-family: inherit; font-size: 27px; line-height: 32px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FC98B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg>
+<span>{{ title }}</span>
+</button>
+<div style="flex: none; display: flex; align-items: center; justify-content: center; gap: 14px"><svg aria-hidden="true" width="60" height="60" viewBox="0 0 432 432" style="flex: none; display: block"><circle cx="216" cy="216" r="216" fill="#0B7A55"/><g transform="translate(21.60 11.70) scale(0.90)"><path fill="#FFFFFF" transform="translate(88.1 383.1) scale(0.6006 -0.6006)" d="M168 0Q34 0 34 78Q34 99 42.5 122.5Q51 146 64 159Q89 139 121.0 129.0Q153 119 200 119Q265 119 331 140Q315 169 301.5 191.0Q288 213 277 229Q258 256 243.5 278.5Q229 301 221.0 319.0Q213 337 213 350Q213 382 238.5 411.0Q264 440 297 450Q305 424 316.0 393.0Q327 362 338.5 332.0Q350 302 358 280Q372 242 382.0 209.0Q392 176 392 149Q392 140 386.5 119.5Q381 99 373.0 77.0Q365 55 357 39Q321 21 271.0 10.5Q221 0 168 0Z"/><circle cx="222.3" cy="76" r="29" fill="#6FEBBB"/></g></svg><div style="font-size: 40px; line-height: 48px; font-weight: 600; color: #5FE0B0">Dzikr Tally</div></div>
+<div style="flex: none; font-size: 25px; line-height: 30px; font-weight: 500; color: #A9BDB4">Versi 1.0.0</div>
+<div style="flex: none; margin-top: 6px; font-size: 24px; line-height: 30px; font-weight: 500"><span style="color: #A9BDB4">Dibuat oleh</span><br>Sageri Fikri Ramadhan</div>
+<a href="https://sageri.my.id" style="flex: none; margin-top: 8px; width: 270px; height: 80px; border-radius: 40px; background: #1FC98B; color: #00251A; text-decoration: none; font-size: 28px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 7px">sageri.my.id
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L17 7M9 7h8v8"></path></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"onBack": {"editor": null}, "$preview": {"width": 432, "height": 432}}'>
+class Component extends DCLogic {
+  renderVals() { return { h: '432px', title: 'Tentang', back: this.props.onBack ?? (() => {}) }; }
+}
+</script>
+</body>
+</html>

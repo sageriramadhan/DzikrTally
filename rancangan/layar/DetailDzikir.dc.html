@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Detail dzikir</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;500;600&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 432px; height: {{ h }}; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; border-radius: 216px; background: #000000; color: #F1F7F4; font-family: Figtree, sans-serif; padding: 36px 40px 70px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<button aria-label="Kembali" onClick="{{ back }}" style="flex: none; width: 280px; min-height: 60px; padding: 0; border: 0; background: transparent; color: #F1F7F4; font-family: inherit; font-size: 27px; line-height: 32px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FC98B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg>
+<span>{{ title }}</span>
+</button>
+<div lang="ar" dir="rtl" style="flex: none; width: 344px; font-family: 'Noto Naskh Arabic', serif; font-size: 42px; line-height: 76px; font-weight: 500; text-wrap: balance">{{ arab }}</div>
+<div style="flex: none; width: 344px; font-size: 28px; line-height: 38px; font-weight: 500; text-wrap: balance">{{ latin }}</div>
+<div style="flex: none; width: 330px; font-size: 26px; line-height: 36px; color: #A9BDB4; text-wrap: balance">{{ arti }}</div>
+<div style="flex: none; margin-top: 12px; font-size: 24px; line-height: 28px; font-weight: 500; color: #5FE0B0">Target</div>
+<div style="flex: none; width: 320px; display: flex; align-items: center; justify-content: space-between">
+<button aria-label="Kurangi target" onClick="{{ less }}" style="width: 76px; height: 76px; border: 0; border-radius: 38px; background: #0D3325; color: #F1F7F4; font-family: inherit; font-size: 38px; font-weight: 600; cursor: pointer">−</button>
+<div style="font-size: 64px; line-height: 70px; font-weight: 600; font-variant-numeric: tabular-nums">{{ target }}</div>
+<button aria-label="Tambah target" onClick="{{ more }}" style="width: 76px; height: 76px; border: 0; border-radius: 38px; background: #0D3325; color: #F1F7F4; font-family: inherit; font-size: 38px; font-weight: 600; cursor: pointer">+</button>
+</div>
+<button onClick="{{ start }}" style="flex: none; margin-top: 12px; width: 240px; height: 88px; border: 0; border-radius: 44px; background: #1FC98B; color: #00251A; font-family: inherit; font-size: 32px; font-weight: 600; cursor: pointer">Mulai</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"item":{"editor":null},"h":{"editor":null},"onBack":{"editor":null},"onTarget":{"editor":null},"onStart":{"editor":null},"$preview":{"width":432,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { target: props.item ? props.item.target : 33 }; }
+  renderVals() {
+    const p = this.props, none = () => {};
+    const d = p.item ?? { name: 'Tasbih Gabungan', arab: 'سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ سُبْحَانَ اللّٰهِ الْعَظِيْمِ', latin: 'Subhanallahi wa bihamdihi, subhanallahil ‘azhim', arti: 'Mahasuci Allah dan segala puji bagi-Nya, Mahasuci Allah Yang Mahaagung' };
+    const set = (n) => { const target = Math.min(999, Math.max(1, n)); this.setState({ target }); if (p.onTarget) p.onTarget(target); };
+    return {
+      h: (p.h ?? 900) + 'px', title: d.name, arab: d.arab, latin: d.latin, arti: d.arti, target: this.state.target,
+      less: () => set(this.state.target - 1), more: () => set(this.state.target + 1), back: p.onBack ?? none, start: p.onStart ?? none
+    };
+  }
+}
+</script>
+</body>
+</html>

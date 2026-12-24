@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Mode redup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;500;600&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<button aria-label="Tambah satu hitungan, tahan untuk menerangkan layar" onClick="{{ tap }}" onPointerDown="{{ down }}" onPointerUp="{{ up }}" onPointerLeave="{{ up }}" style="width: 432px; height: 432px; box-sizing: border-box; border: 0; padding: 0; border-radius: 216px; background: #000000; color: #7C7C7C; font-family: Figtree, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer">
+<span style="font-size: 24px; line-height: 32px; font-weight: 500">{{ label }}</span>
+<span style="width: 340px; font-size: 28px; line-height: 34px; font-weight: 500; text-wrap: balance">{{ latin }}</span>
+<span style="margin-top: 12px; font-size: 120px; line-height: 116px; font-weight: 300; font-variant-numeric: tabular-nums">{{ count }}</span>
+<span style="font-size: 24px; line-height: 32px; font-weight: 500">{{ of }}</span>
+</button>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"count":{"editor":null},"label":{"editor":null},"latin":{"editor":null},"of":{"editor":null},"onTap":{"editor":null},"onWake":{"editor":null},"$preview":{"width":432,"height":432}}'>
+class Component extends DCLogic {
+  componentWillUnmount() { clearTimeout(this.t); }
+  renderVals() {
+    const p = this.props;
+    return {
+      count: p.count ?? 21, label: p.label ?? 'Tasbih', latin: p.latin ?? 'Subhanallah', of: p.of ?? 'dari 33',
+      tap: p.onTap ?? (() => {}),
+      down: () => { this.t = setTimeout(() => p.onWake && p.onWake(), 600); },
+      up: () => clearTimeout(this.t)
+    };
+  }
+}
+</script>
+</body>
+</html>

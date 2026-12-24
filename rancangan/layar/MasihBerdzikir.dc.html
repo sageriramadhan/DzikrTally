@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Masih ingin berdzikir?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;500;600&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 432px; height: 432px; box-sizing: border-box; overflow: hidden; border-radius: 216px; background: #000000; color: #F1F7F4; font-family: Figtree, sans-serif">
+<svg aria-hidden="true" width="432" height="432" viewBox="0 0 432 432" style="position: absolute; inset: 0">
+<circle cx="216" cy="216" r="204" fill="none" stroke="#262B29" stroke-width="10"></circle>
+<circle cx="216" cy="216" r="204" fill="none" stroke="#F1F7F4" stroke-width="10" stroke-linecap="round" stroke-dasharray="{{ dash }}" transform="rotate(-90 216 216)"></circle>
+</svg>
+<div style="position: absolute; left: 0; right: 0; top: 62px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+<div style="width: 280px; font-size: 36px; line-height: 42px; font-weight: 600">Masih ingin berdzikir?</div>
+<div style="font-size: 26px; line-height: 32px; font-weight: 500; color: #5FE0B0">{{ label }} {{ count }} {{ of }}</div>
+</div>
+<div style="position: absolute; left: 56px; top: 208px; width: 320px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<button onClick="{{ no }}" style="height: 96px; border: 0; border-radius: 48px; background: #262B29; color: #F1F7F4; font-family: inherit; font-size: 32px; font-weight: 600; cursor: pointer">Tidak</button>
+<button onClick="{{ yes }}" style="height: 96px; border: 0; border-radius: 48px; background: #1FC98B; color: #00251A; font-family: inherit; font-size: 32px; font-weight: 600; cursor: pointer">Ya</button>
+</div>
+<div style="position: absolute; left: 106px; top: 322px; width: 220px; text-align: center; font-size: 24px; line-height: 28px; color: #A9BDB4; font-variant-numeric: tabular-nums">Keluar otomatis<br>{{ secs }} detik lagi</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"label":{"editor":null},"of":{"editor":null},"count":{"editor":null},"secs":{"editor":null},"onYes":{"editor":null},"onNo":{"editor":null},"$preview":{"width":432,"height":432}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const none = () => {};
+    const secs = this.props.secs ?? 24;
+    return { of: this.props.of ?? 'dari 33', secs, dash: (secs / 30 * 1281.8) + ' 2000', label: this.props.label ?? 'Tasbih', count: this.props.count ?? 21, yes: this.props.onYes ?? none, no: this.props.onNo ?? none };
+  }
+}
+</script>
+</body>
+</html>

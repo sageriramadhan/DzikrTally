@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Riwayat dzikir</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;500;600&amp;family=Noto+Naskh+Arabic:wght@500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 432px; height: {{ h }}; box-sizing: border-box; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; border-radius: 216px; background: #000000; color: #F1F7F4; font-family: Figtree, sans-serif; padding: 36px 40px 90px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<button aria-label="Kembali" onClick="{{ back }}" style="flex: none; width: 250px; min-height: 60px; padding: 0; border: 0; background: transparent; color: #F1F7F4; font-family: inherit; font-size: 27px; line-height: 32px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1FC98B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M15 6l-6 6 6 6"></path></svg>
+<span>{{ title }}</span>
+</button>
+<sc-if value="{{ isDays }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+<button onClick="{{ d.open }}" style="flex: none; width: 352px; box-sizing: border-box; padding: 0 30px; border: 0; font-family: inherit; display: flex; align-items: center; justify-content: space-between; text-align: left; height: 84px; border-radius: 42px; background: #0D3325; color: #F1F7F4; font-size: 26px; font-weight: 600; cursor: pointer">
+<span>{{ d.label }}</span><span style="font-size: 30px; color: #5FE0B0; font-variant-numeric: tabular-nums">{{ d.total }}</span>
+</button>
+</sc-for>
+<div style="flex: none; width: 270px; margin-top: 8px; text-align: center; font-size: 24px; line-height: 30px; color: #A9BDB4">Terhapus otomatis setelah 14 hari</div>
+</sc-if>
+<sc-if value="{{ isDay }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; font-size: 64px; line-height: 64px; font-weight: 600; font-variant-numeric: tabular-nums">{{ total }}</div>
+<div style="flex: none; font-size: 24px; line-height: 28px; color: #A9BDB4; margin-bottom: 6px">total hitungan</div>
+<sc-for list="{{ parts }}" as="r" hint-placeholder-count="4">
+<div style="flex: none; width: 352px; box-sizing: border-box; padding: 0 30px; border: 0; font-family: inherit; display: flex; align-items: center; justify-content: space-between; text-align: left; height: 60px; font-size: 26px; font-weight: 500">
+<span>{{ r.name }}</span><span style="font-weight: 600; color: #5FE0B0; font-variant-numeric: tabular-nums">{{ r.n }}</span>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; width: 300px; margin-top: 50px; text-align: center; font-size: 32px; line-height: 40px; font-weight: 600">Belum ada riwayat</div>
+<div style="flex: none; width: 290px; text-align: center; font-size: 26px; line-height: 34px; color: #A9BDB4">Hitungan Anda akan muncul di sini.</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"h": {"editor": null}, "day": {"editor": null}, "empty": {"editor": null}, "onClose": {"editor": null}, "$preview": {"width": 432, "height": 432}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { day: props.day ?? -1 }; }
+  renderVals() {
+    const data = [
+      ['Hari ini', [['Istigfar', 100], ['Tasbih', 33], ['Tahmid', 33], ['Takbir', 33], ['Dzikir Nabi Yunus', 33]]],
+      ['Kemarin', [['Tasbih', 99], ['Tahmid', 99], ['Takbir', 99]]],
+      ['Sel, 22 Des', [['Shalawat Nabi', 100], ['Tahlil', 100]]],
+      ['Sen, 21 Des', [['Tasbih', 33], ['Tahmid', 33], ['Takbir', 33]]],
+      ['Min, 20 Des', [['Istigfar', 100]]]
+    ].map(([label, parts], i) => ({ label, parts, total: parts.reduce((a, b) => a + b[1], 0), open: () => this.setState({ day: i }) }));
+    const day = this.state.day, empty = !!this.props.empty, d = data[Math.max(0, day)];
+    return {
+      h: (this.props.h ?? 432) + 'px', days: data, isEmpty: empty, isDays: !empty && day < 0, isDay: !empty && day >= 0,
+      title: day < 0 ? 'Riwayat' : d.label, total: d.total, parts: d.parts.map(([name, n]) => ({ name, n })),
+      back: () => day >= 0 ? this.setState({ day: -1 }) : this.props.onClose && this.props.onClose()
+    };
+  }
+}
+</script>
+</body>
+</html>
