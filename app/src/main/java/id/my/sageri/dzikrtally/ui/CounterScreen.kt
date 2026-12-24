@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,12 +54,12 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.wear.compose.material3.Icon
-import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Text
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.Dzikir
 import id.my.sageri.dzikrtally.ui.theme.ArabicFont
+import id.my.sageri.dzikrtally.ui.theme.BaseTextStyle
 import kotlinx.coroutines.delay
 
 private const val RESET_HOLD_MS = 700L
@@ -82,6 +83,10 @@ private class Canvas432(private val unit: Dp, private val density: Density) {
         )
     }
 }
+
+/** Baris setinggi [height] walaupun tinggi asli hurufnya lebih besar. */
+private fun Modifier.lineBox(height: Dp) =
+    height(height).wrapContentHeight(Alignment.CenterVertically, unbounded = true)
 
 @Composable
 fun CounterScreen(
@@ -189,7 +194,7 @@ private fun NameButton(c: Canvas432, name: String, isLong: Boolean, onClick: () 
             horizontalArrangement = Arrangement.spacedBy(c.dp(4), Alignment.CenterHorizontally),
             verticalAlignment = Alignment.Bottom,
         ) {
-            Styled(name, c.text(if (isLong) 21 else 24, 28, FontWeight.Medium), NameColor)
+            Styled(name, c.text(if (isLong) 21 else 24, 28, FontWeight.Medium), color = NameColor)
             Icon(
                 painterResource(R.drawable.ic_chevron_down), null,
                 Modifier.padding(bottom = c.dp(3)).size(c.dp(20)), MaterialTheme.colorScheme.primary,
@@ -215,11 +220,11 @@ private fun ShortContent(c: Canvas432, dzikir: Dzikir, countText: String, target
     val text = textOf(dzikir.id)
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth().offset(y = c.dp(64)), horizontalAlignment = Alignment.CenterHorizontally) {
-        ArabicText(dzikir.arabic, c.text(38, 52, FontWeight.Medium), colors.secondary)
+        ArabicText(dzikir.arabic, c.text(38, 52, FontWeight.Medium), colors.secondary, Modifier.lineBox(c.dp(52)))
         Styled(stringResource(text.latin), c.text(28, 32, FontWeight.SemiBold))
-        Styled(stringResource(text.meaning), c.text(24, 30, FontWeight.Medium), colors.onSurfaceVariant)
-        CountText(countText, c.text(96, 88, FontWeight.SemiBold), Modifier.padding(top = c.dp(10)))
-        Styled(stringResource(R.string.of_target, target), c.text(24, 28, FontWeight.Medium), colors.onSurfaceVariant)
+        Styled(stringResource(text.meaning), c.text(24, 30, FontWeight.Medium), color = colors.onSurfaceVariant)
+        CountText(countText, c.text(96, 88, FontWeight.SemiBold), Modifier.padding(top = c.dp(10)).lineBox(c.dp(88)))
+        Styled(stringResource(R.string.of_target, target), c.text(24, 28, FontWeight.Medium), color = colors.onSurfaceVariant)
     }
 }
 
@@ -254,8 +259,8 @@ private fun LongContent(c: Canvas432, dzikir: Dzikir, countText: String, target:
             }
         }
         Column(Modifier.fillMaxWidth().offset(y = c.dp(214)), horizontalAlignment = Alignment.CenterHorizontally) {
-            CountText(countText, c.text(76, 68, FontWeight.SemiBold))
-            Styled(stringResource(R.string.of_target, target), c.text(24, 28, FontWeight.Medium), colors.onSurfaceVariant)
+            CountText(countText, c.text(76, 68, FontWeight.SemiBold), Modifier.lineBox(c.dp(68)))
+            Styled(stringResource(R.string.of_target, target), c.text(24, 28, FontWeight.Medium), color = colors.onSurfaceVariant)
         }
     }
 }
@@ -268,14 +273,14 @@ private fun CountText(text: String, style: TextStyle, modifier: Modifier = Modif
 private fun Styled(
     text: String,
     style: TextStyle,
-    color: Color = MaterialTheme.colorScheme.onSurface,
     modifier: Modifier = Modifier,
-) = Text(text, modifier, color, style = LocalTextStyle.current.merge(style))
+    color: Color = MaterialTheme.colorScheme.onSurface,
+) = Text(text, modifier, color, style = BaseTextStyle.merge(style))
 
 @Composable
 fun ArabicText(text: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) = Text(
     text, modifier, color,
-    style = style.copy(
+    style = BaseTextStyle.merge(style).copy(
         fontFamily = ArabicFont,
         textDirection = TextDirection.Rtl,
         textAlign = TextAlign.Center,

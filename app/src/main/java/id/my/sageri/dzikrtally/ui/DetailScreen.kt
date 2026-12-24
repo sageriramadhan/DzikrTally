@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,9 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.rotary.onRotaryScrollEvent
+import androidx.compose.ui.input.rotary.onPreRotaryScrollEvent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -48,12 +46,12 @@ import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
 import androidx.wear.compose.foundation.rotary.rotaryScrollable
 import androidx.wear.compose.material3.Icon
-import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.Dzikir
+import id.my.sageri.dzikrtally.ui.theme.BaseTextStyle
 import kotlin.math.abs
 
 @Composable
@@ -68,14 +66,24 @@ fun DetailScreen(
     val colors = MaterialTheme.colorScheme
     val scroll = rememberScrollState()
     val scrollFocus = remember { FocusRequester() }
-    val targetFocus = remember { FocusRequester() }
     // Bezel menggulir halaman, dan mengubah target hanya setelah angkanya diketuk.
     var editing by remember { mutableStateOf(false) }
-    LaunchedEffect(editing) { (if (editing) targetFocus else scrollFocus).requestFocus() }
+    var turned by remember { mutableFloatStateOf(0f) }
+    val turnPerStep = with(LocalDensity.current) { 24.dp.toPx() }
+    LaunchedEffect(Unit) { scrollFocus.requestFocus() }
 
     ScreenScaffold(scrollState = scroll) {
         Column(
             Modifier.fillMaxSize()
+                .onPreRotaryScrollEvent {
+                    if (!editing) return@onPreRotaryScrollEvent false
+                    turned += it.verticalScrollPixels
+                    if (abs(turned) >= turnPerStep) {
+                        onTarget(target + if (turned > 0) 1 else -1)
+                        turned = 0f
+                    }
+                    true
+                }
                 .rotaryScrollable(RotaryScrollableDefaults.behavior(scroll), scrollFocus)
                 .verticalScroll(scroll)
                 .padding(start = 19.dp, end = 19.dp, top = 17.dp, bottom = 33.dp),
@@ -94,10 +102,10 @@ fun DetailScreen(
             }
             ArabicText(dzikir.arabic, TextStyle(fontSize = 20.sp, lineHeight = 36.sp), colors.onSurface, Modifier.fillMaxWidth())
             Label(text.latin, 13.2.sp, 18.sp, FontWeight.Medium)
-            Label(text.meaning, 12.2.sp, 17.sp, FontWeight.Normal, colors.onSurfaceVariant)
+            Label(text.meaning, 12.2.sp, 17.sp, FontWeight.Normal, color = colors.onSurfaceVariant)
             Label(
                 if (dzikir.targetFromHadith) R.string.target else R.string.target_optional,
-                11.3.sp, 13.sp, FontWeight.Medium, colors.secondary, Modifier.padding(top = 6.dp),
+                11.3.sp, 13.sp, FontWeight.Medium, Modifier.padding(top = 6.dp), colors.secondary,
             )
             Row(
                 Modifier.width(150.dp),
@@ -105,42 +113,23 @@ fun DetailScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RoundButton("−", R.string.decrease_target) { onTarget(target - 1) }
-                TargetNumber(target, editing, targetFocus, { editing = !editing }, onTarget)
+                TargetNumber(target, editing) { editing = !editing }
                 RoundButton("+", R.string.increase_target) { onTarget(target + 1) }
             }
             Box(
                 Modifier.padding(top = 6.dp).width(113.dp).heightIn(min = 41.dp).clip(CircleShape)
                     .background(colors.primary).clickable(role = Role.Button, onClick = onStart),
                 contentAlignment = Alignment.Center,
-            ) { Label(R.string.start, 15.sp, 18.sp, FontWeight.SemiBold, colors.onPrimary) }
+            ) { Label(R.string.start, 15.sp, 18.sp, FontWeight.SemiBold, color = colors.onPrimary) }
         }
     }
 }
 
 @Composable
-private fun TargetNumber(
-    target: Int,
-    editing: Boolean,
-    focus: FocusRequester,
-    onToggle: () -> Unit,
-    onTarget: (Int) -> Unit,
-) {
-    val step = with(LocalDensity.current) { 24.dp.toPx() }
-    var turned by remember { mutableFloatStateOf(0f) }
+private fun TargetNumber(target: Int, editing: Boolean, onToggle: () -> Unit) {
     val border = if (editing) MaterialTheme.colorScheme.primary else Color.Transparent
     Box(
         Modifier
-            .onRotaryScrollEvent {
-                if (!editing) return@onRotaryScrollEvent false
-                turned += it.verticalScrollPixels
-                if (abs(turned) >= step) {
-                    onTarget(target + if (turned > 0) 1 else -1)
-                    turned = 0f
-                }
-                true
-            }
-            .focusRequester(focus)
-            .focusable()
             .clip(CircleShape)
             .border(1.5.dp, border, CircleShape)
             .clickable(onClickLabel = stringResource(R.string.adjust_target_with_bezel), onClick = onToggle)
@@ -148,7 +137,7 @@ private fun TargetNumber(
     ) {
         Text(
             "%d".format(target),
-            style = LocalTextStyle.current.merge(
+            style = BaseTextStyle.merge(
                 TextStyle(fontSize = 30.sp, lineHeight = 33.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
             ),
         )
@@ -163,7 +152,7 @@ private fun RoundButton(symbol: String, @StringRes label: Int, onClick: () -> Un
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = description },
         contentAlignment = Alignment.Center,
-    ) { Text(symbol, fontSize = 18.sp, fontWeight = FontWeight.SemiBold) }
+    ) { Text(symbol, style = BaseTextStyle.copy(fontSize = 18.sp, fontWeight = FontWeight.SemiBold)) }
 }
 
 @Composable
@@ -172,11 +161,11 @@ private fun Label(
     size: TextUnit,
     lineHeight: TextUnit,
     weight: FontWeight,
-    color: Color = MaterialTheme.colorScheme.onSurface,
     modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.onSurface,
 ) = Text(
     stringResource(text), modifier, color,
-    style = LocalTextStyle.current.merge(
+    style = BaseTextStyle.merge(
         TextStyle(
             fontSize = size, lineHeight = lineHeight, fontWeight = weight,
             textAlign = TextAlign.Center, lineBreak = LineBreak.Heading,

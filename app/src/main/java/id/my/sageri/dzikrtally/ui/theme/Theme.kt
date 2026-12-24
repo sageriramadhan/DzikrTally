@@ -3,13 +3,15 @@ package id.my.sageri.dzikrtally.ui.theme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
-import androidx.wear.compose.material3.Typography
 import id.my.sageri.dzikrtally.R
 
 // Nilai dari tabel Warna di docs/SPESIFIKASI.md.
@@ -34,13 +36,19 @@ private val Figtree = FontFamily(
         .map { variableFont(R.font.figtree, it) },
 )
 
+/**
+ * Dasar semua teks. Gaya bawaan Material memakai font sistem, dan tinggi barisnya tidak mengecil
+ * di bawah tinggi asli huruf, sehingga angka besar mendorong teks di bawahnya.
+ */
+val BaseTextStyle = TextStyle(
+    fontFamily = Figtree,
+    platformStyle = PlatformTextStyle(includeFontPadding = false),
+    lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
+)
+
 val ArabicFont = FontFamily(variableFont(R.font.noto_naskh_arabic, FontWeight.Medium))
 
 @Composable
 fun DzikrTallyTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = DzikrColorScheme,
-        typography = Typography(defaultFontFamily = Figtree),
-        content = content,
-    )
+    MaterialTheme(colorScheme = DzikrColorScheme, content = content)
 }

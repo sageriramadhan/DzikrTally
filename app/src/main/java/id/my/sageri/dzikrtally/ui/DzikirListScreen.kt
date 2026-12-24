@@ -22,6 +22,7 @@ import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.FREE_ID
+import id.my.sageri.dzikrtally.ui.theme.BaseTextStyle
 
 @Composable
 fun DzikirListScreen(
@@ -42,7 +43,7 @@ fun DzikirListScreen(
                     Modifier.fillMaxWidth().transformedHeight(this, spec),
                     transformation = SurfaceTransformation(spec),
                 ) {
-                    Text(stringResource(R.string.choose_dzikir), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.choose_dzikir), style = BaseTextStyle.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold))
                 }
             }
             items(ids, key = { it }) { id ->
@@ -59,8 +60,8 @@ fun DzikirListScreen(
                         contentColor = content,
                     ),
                 ) {
-                    Text(stringResource(nameOf(id)), Modifier.weight(1f), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                    targetOf(id)?.let { Text("%d".format(it), fontSize = 12.sp, fontWeight = FontWeight.Medium) }
+                    Text(stringResource(nameOf(id)), Modifier.weight(1f), style = BaseTextStyle.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold))
+                    targetOf(id)?.let { Text("%d".format(it), style = BaseTextStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) }
                 }
             }
         }
