@@ -4,7 +4,8 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 
 ## Perangkat
 - Galaxy Watch 7 40 mm: Exynos W1000, RAM 2 GB, 432 x 432 px, 300 mAh.
-- One UI 9 Watch (Wear OS 7) mulai dirilis global 21 Desember 2026, jadi jam bisa memakai Wear OS 6 atau 7. **Versi di jam Geri belum diketahui, tanyakan.**
+- Jam Geri (dibaca lewat adb 24 Desember 2026): SM-L300, One UI 8 Watch, Wear OS 6 (Android 16, API 36), patch keamanan 5 Juli 2026. One UI 9 Watch (Wear OS 7) mulai dirilis global 21 Desember 2026, jadi versinya bisa berubah.
+- Kepadatan layar 340 dpi: 1 dp = 2,125 px, jadi 432 px = sekitar 203 dp. Batas waktu layar jam 15 detik.
 - Tombol Home tidak bisa diblokir. Simpan hitungan setiap perubahan.
 
 ## Pinch
