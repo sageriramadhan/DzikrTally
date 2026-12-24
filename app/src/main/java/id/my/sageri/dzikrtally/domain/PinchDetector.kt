@@ -27,6 +27,7 @@ class PinchDetector(mode: PinchMode, sensitivity: PinchSensitivity) {
     private var hasGyro = false
 
     private var firstAt: Long? = null
+    private var firstPeak = 0f
     private var lastPinchAt: Long? = null
     private var blockedFrom = 0L
     private var blockedUntil = Long.MIN_VALUE
@@ -72,19 +73,21 @@ class PinchDetector(mode: PinchMode, sensitivity: PinchSensitivity) {
         val at = times[slot(index)]
         val peak = shake[slot(index)]
         firstAt?.let { if (at - it > PAIR_MAX_NS) firstAt = null }
-        if (peak < rule.peak || !isPeak(index) || at in blockedFrom..blockedUntil) return false
+        if (peak < minOf(rule.peak, rule.secondPeak) || !isPeak(index) || at in blockedFrom..blockedUntil) return false
         lastPinchAt?.let { if (at - it < rule.restNs) return false }
 
         val turn = (index - 3..index + 4).maxOf { twist[slot(it)] }
         if (turn < rule.minTwist) return false
         val first = firstAt
-        if (rule.double && first != null) {
-            if (at - first < PAIR_MIN_NS) return false
-            return confirm(at)
+        if (first != null) {
+            if (at - first >= PAIR_MIN_NS && peak >= rule.secondPeak && peak <= MAX_SHARPNESS * turn) return confirm(at)
+            // Hentakan awal yang kecil bisa hanya gerakan jari sebelum pinch yang sebenarnya.
+            if (peak <= firstPeak) return false
         }
-        if (turn > rule.maxTwist || peak > MAX_SHARPNESS * turn || !isAfterCalm(rule, index, peak)) return false
+        if (peak < rule.peak || turn > rule.maxTwist || peak > MAX_SHARPNESS * turn || !isAfterCalm(rule, index, peak)) return false
         if (!rule.double) return confirm(at)
         firstAt = at
+        firstPeak = peak
         return false
     }
 
@@ -118,10 +121,11 @@ class PinchDetector(mode: PinchMode, sensitivity: PinchSensitivity) {
 
     private fun slot(index: Long) = (index % SIZE).toInt()
 
-    /** [peak] dalam m/s2 per sampel, putaran dalam rad/s per sampel. */
+    /** [peak] dan [secondPeak] dalam m/s2 per sampel, putaran dalam rad/s per sampel. */
     private class Rule(
         val double: Boolean,
         val peak: Float,
+        val secondPeak: Float,
         val overMean: Float,
         val overBusiest: Float,
         val minTwist: Float,
@@ -136,7 +140,7 @@ class PinchDetector(mode: PinchMode, sensitivity: PinchSensitivity) {
         private const val MAX_SHARPNESS = 40f
         private const val MAX_GAP_NS = 50_000_000L
         private const val PAIR_MIN_NS = 120_000_000L
-        private const val PAIR_MAX_NS = 450_000_000L
+        private const val PAIR_MAX_NS = 340_000_000L
         private const val BEFORE_TOUCH_NS = 100_000_000L
         private const val AFTER_TOUCH_NS = 300_000_000L
 
@@ -150,8 +154,8 @@ class PinchDetector(mode: PinchMode, sensitivity: PinchSensitivity) {
             }
             return when (mode) {
                 PinchMode.OFF -> null
-                PinchMode.SINGLE -> Rule(false, pick(2.5f, 1.8f, 1.3f), 4f, 6f, 0.08f, 1.1f, 600_000_000L)
-                PinchMode.DOUBLE -> Rule(true, pick(3.9f, 3f, 2.4f), 5f, 2f, 0.1f, Float.MAX_VALUE, 700_000_000L)
+                PinchMode.SINGLE -> Rule(false, pick(2.5f, 1.8f, 1.3f), 0f, 4f, 6f, 0.08f, 1.1f, 600_000_000L)
+                PinchMode.DOUBLE -> Rule(true, pick(2.3f, 1.6f, 1.4f), pick(3f, 2.3f, 1.8f), 8f, 2f, 0.1f, Float.MAX_VALUE, 600_000_000L)
             }
         }
     }

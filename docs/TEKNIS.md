@@ -17,6 +17,7 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 - Rekaman ada di jam pada `files/rekaman/*.csv` (waktu dalam ns, `a` akselerometer, `g` giroskop, `e` kejadian). Salinan di PC masuk folder `rekaman/`, yang tidak ikut Git.
 - Sensor pinch menyala hanya di penghitung, mode redup, dan "Masih ingin berdzikir?", dan hanya jika pinch dinyalakan. Diperiksa di jam lewat `dumpsys sensorservice`.
 - Getaran dan sentuhan layar mematikan pendeteksi sesaat (sampai 300 ms sesudahnya), supaya tidak terbaca sebagai pinch.
+- Gestur double pinch bawaan Samsung (`setting_gesture_quick_action_on`) ikut mengenali pinch saat Dzikr Tally terbuka dan bergetar halus sekitar 120 ms. Getaran itu dari sistem, muncul sesudah pinch selesai, dan tidak bisa dimatikan dari aplikasi.
 - Jangan sampai satu pinch terhitung dua kali jika kedua jalur aktif bersamaan.
 - API sistem tidak mengirim gestur saat layar mati atau ambient. Mode redup harus tetap berada di mode interaktif.
 - Getaran jam dapat mengganggu akselerometer. Abaikan sensor sesaat setelah bergetar.

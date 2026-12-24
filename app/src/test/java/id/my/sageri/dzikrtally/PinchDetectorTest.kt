@@ -83,5 +83,16 @@ class PinchDetectorTest {
     }
 
     @Test
+    fun `double pinch yang lembut dikenali di Sedang, tidak di Rendah`() {
+        val soft = listOf(Hit(1_500, force = 2f), Hit(1_720, force = 2.7f))
+        assertEquals(1, run(PinchMode.DOUBLE, soft))
+        assertEquals(0, run(PinchMode.DOUBLE, soft, PinchSensitivity.LOW))
+    }
+
+    @Test
+    fun `double pinch cepat tiap 900 ms dihitung semua`() =
+        assertEquals(4, run(PinchMode.DOUBLE, (0..3).flatMap { listOf(Hit(1_000 + it * 900), Hit(1_200 + it * 900)) }, lengthMs = 5_000))
+
+    @Test
     fun `mode mati tidak menghitung`() = assertEquals(0, run(PinchMode.OFF, listOf(Hit(1_500), Hit(1_750))))
 }

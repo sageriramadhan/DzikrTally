@@ -47,5 +47,15 @@ Hasil 4B, 24 Desember 2026, dari rekaman Geri di SM-L300 (dihitung oleh `PinchRe
 - Double Sedang memenuhi target. Single belum memenuhi target di sensitivitas mana pun.
 - Ini hasil dari rekaman, belum dari pemakaian langsung di jam.
 
+Percobaan langsung 4C, 24 Desember 2026: sebagian double pinch Geri tidak terhitung. Sinyalnya diputar ulang dari log Samsung (31 double pinch yang dikenali jam): hanya 21 yang lolos aturan 4B, karena pinch saat dipakai lebih lembut (hentakan 2-3) daripada saat direkam. Ambang Double diturunkan, dengan syarat jarak antarhentakan paling lama 340 ms.
+
+| Double, aturan baru | Rekaman, dari 100 | Salah hitung dalam 10 menit | Pinch langsung, dari 31 |
+|---|---|---|---|
+| Rendah | 99 | 0 | 24 |
+| Sedang | 99 (1 kelebihan) | 0 | 30 |
+| Tinggi | 99 (1 kelebihan) | 3 | 30 |
+
+Kolom terakhir adalah simulasi. Semua data ini ikut dipakai menala, jadi angkanya cenderung terlalu bagus. Penentunya percobaan Geri berikutnya.
+
 ## Tahap 5: Penyempurnaan
 Baterai, burn-in, ukuran huruf Besar, dan pemakaian bezel.
