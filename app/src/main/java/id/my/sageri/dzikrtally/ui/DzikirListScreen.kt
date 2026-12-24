@@ -54,7 +54,7 @@ fun DzikirListScreen(
     val colors = MaterialTheme.colorScheme
     val detailLabel = stringResource(R.string.open_detail)
     ScreenScaffold(scrollState = listState) { padding ->
-        TransformingLazyColumn(state = listState, contentPadding = padding) {
+        TransformingLazyColumn(state = listState, contentPadding = roomForLastRow(padding)) {
             item {
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally)) {
                     TopIcon(R.drawable.ic_history, R.string.history, onHistory)

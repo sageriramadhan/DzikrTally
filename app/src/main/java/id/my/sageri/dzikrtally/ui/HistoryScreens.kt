@@ -3,8 +3,9 @@ package id.my.sageri.dzikrtally.ui
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -16,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -103,8 +105,6 @@ fun HistoryDayScreen(day: Long, history: History, order: List<String>, today: ()
                 CountText(counts.getValue(id).toString(), rowStyle, color = colors.secondary)
             }
         }
-        // Baris terakhir naik sedikit supaya awalnya tidak terpotong lengkung layar.
-        item { Spacer(Modifier.height(14.dp)) }
     }
 }
 
@@ -112,11 +112,23 @@ fun HistoryDayScreen(day: Long, history: History, order: List<String>, today: ()
 internal fun BackList(title: String, onBack: () -> Unit, content: TransformingLazyColumnScope.() -> Unit) =
     ScrollList({ BackHeader(title, onBack, Modifier.fillMaxWidth()) }, content)
 
+/** Ruang di bawah daftar supaya tombol terakhir bisa naik sampai tidak terpotong lengkung layar. */
+@Composable
+internal fun roomForLastRow(padding: PaddingValues): PaddingValues {
+    val direction = LocalLayoutDirection.current
+    return PaddingValues(
+        start = padding.calculateStartPadding(direction),
+        top = padding.calculateTopPadding(),
+        end = padding.calculateEndPadding(direction),
+        bottom = maxOf(padding.calculateBottomPadding(), LocalConfiguration.current.screenHeightDp.dp * 0.21f),
+    )
+}
+
 @Composable
 internal fun ScrollList(header: @Composable () -> Unit, content: TransformingLazyColumnScope.() -> Unit) {
     val state = rememberTransformingLazyColumnState()
     ScreenScaffold(scrollState = state) { padding ->
-        TransformingLazyColumn(state = state, contentPadding = padding) {
+        TransformingLazyColumn(state = state, contentPadding = roomForLastRow(padding)) {
             item { header() }
             content()
         }
