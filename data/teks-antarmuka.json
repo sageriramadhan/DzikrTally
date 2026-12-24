@@ -1,0 +1,960 @@
+{
+  "keterangan": "Terjemahan ditulis Claude, belum diperiksa penutur asli. null berarti tidak ditampilkan di bahasa itu.",
+  "bagian": {
+    "Nama dzikir": [
+      {
+        "kunci": "name_bebas",
+        "id": "Dzikir bebas",
+        "en": "Free dhikr",
+        "ms": "Zikir bebas",
+        "ar": "ذكر حر"
+      },
+      {
+        "kunci": "name_istigfar",
+        "id": "Istigfar",
+        "en": "Istighfar",
+        "ms": "Istighfar",
+        "ar": "الاستغفار"
+      },
+      {
+        "kunci": "name_tasbih",
+        "id": "Tasbih",
+        "en": "Tasbih",
+        "ms": "Tasbih",
+        "ar": "التسبيح"
+      },
+      {
+        "kunci": "name_tahmid",
+        "id": "Tahmid",
+        "en": "Tahmid",
+        "ms": "Tahmid",
+        "ar": "التحميد"
+      },
+      {
+        "kunci": "name_takbir",
+        "id": "Takbir",
+        "en": "Takbir",
+        "ms": "Takbir",
+        "ar": "التكبير"
+      },
+      {
+        "kunci": "name_tahlil",
+        "id": "Tahlil",
+        "en": "Tahlil",
+        "ms": "Tahlil",
+        "ar": "التهليل"
+      },
+      {
+        "kunci": "name_hauqalah",
+        "id": "Hauqalah",
+        "en": "Hawqala",
+        "ms": "Hauqalah",
+        "ar": "الحوقلة"
+      },
+      {
+        "kunci": "name_tasbih_gabungan",
+        "id": "Tasbih Gabungan",
+        "en": "Combined Tasbih",
+        "ms": "Tasbih Gabungan",
+        "ar": "التسبيح مع الحمد"
+      },
+      {
+        "kunci": "name_shalawat",
+        "id": "Shalawat Nabi",
+        "en": "Salawat",
+        "ms": "Selawat Nabi",
+        "ar": "الصلاة على النبي"
+      },
+      {
+        "kunci": "name_nabi_yunus",
+        "id": "Dzikir Nabi Yunus",
+        "en": "Dhikr of Yunus",
+        "ms": "Zikir Nabi Yunus",
+        "ar": "دعاء ذي النون"
+      },
+      {
+        "kunci": "name_hasbalah",
+        "id": "Hasbalah",
+        "en": "Hasbala",
+        "ms": "Hasbalah",
+        "ar": "الحسبلة"
+      }
+    ],
+    "Bacaan latin": [
+      {
+        "kunci": "latin_istigfar",
+        "id": "Astaghfirullahal ‘azhim",
+        "en": "Astaghfirullah al-‘Azim",
+        "ms": "Astaghfirullahal ‘azhim",
+        "ar": null
+      },
+      {
+        "kunci": "latin_tasbih",
+        "id": "Subhanallah",
+        "en": "Subhan Allah",
+        "ms": "Subhanallah",
+        "ar": null
+      },
+      {
+        "kunci": "latin_tahmid",
+        "id": "Alhamdulillah",
+        "en": "Alhamdulillah",
+        "ms": "Alhamdulillah",
+        "ar": null
+      },
+      {
+        "kunci": "latin_takbir",
+        "id": "Allahu Akbar",
+        "en": "Allahu Akbar",
+        "ms": "Allahu Akbar",
+        "ar": null
+      },
+      {
+        "kunci": "latin_tahlil",
+        "id": "La ilaha illallah",
+        "en": "La ilaha illa Allah",
+        "ms": "La ilaha illallah",
+        "ar": null
+      },
+      {
+        "kunci": "latin_hauqalah",
+        "id": "La haula wa la quwwata illa billah",
+        "en": "La hawla wa la quwwata illa billah",
+        "ms": "La haula wa la quwwata illa billah",
+        "ar": null
+      },
+      {
+        "kunci": "latin_tasbih_gabungan",
+        "id": "Subhanallahi wa bihamdihi, subhanallahil ‘azhim",
+        "en": "Subhan Allahi wa bihamdihi, Subhan Allahil-‘Azim",
+        "ms": "Subhanallahi wa bihamdihi, subhanallahil ‘azhim",
+        "ar": null
+      },
+      {
+        "kunci": "latin_shalawat",
+        "id": "Allahumma shalli ‘ala sayyidina Muhammad",
+        "en": "Allahumma salli ‘ala sayyidina Muhammad",
+        "ms": "Allahumma shalli ‘ala sayyidina Muhammad",
+        "ar": null
+      },
+      {
+        "kunci": "latin_nabi_yunus",
+        "id": "La ilaha illa anta subhanaka inni kuntu minazh zhalimin",
+        "en": "La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin",
+        "ms": "La ilaha illa anta subhanaka inni kuntu minazh zhalimin",
+        "ar": null
+      },
+      {
+        "kunci": "latin_hasbalah",
+        "id": "Hasbunallah wa ni‘mal wakil",
+        "en": "Hasbunallahu wa ni‘mal-wakil",
+        "ms": "Hasbunallah wa ni‘mal wakil",
+        "ar": null
+      }
+    ],
+    "Arti": [
+      {
+        "kunci": "meaning_istigfar",
+        "id": "Aku memohon ampun kepada Allah Yang Mahaagung",
+        "en": "I seek forgiveness from Allah, the Magnificent",
+        "ms": "Aku memohon ampun kepada Allah Yang Maha Agung",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_tasbih",
+        "id": "Mahasuci Allah",
+        "en": "Glory be to Allah",
+        "ms": "Maha Suci Allah",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_tahmid",
+        "id": "Segala puji bagi Allah",
+        "en": "All praise is due to Allah",
+        "ms": "Segala puji bagi Allah",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_takbir",
+        "id": "Allah Mahabesar",
+        "en": "Allah is the Greatest",
+        "ms": "Allah Maha Besar",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_tahlil",
+        "id": "Tiada tuhan selain Allah",
+        "en": "There is no god but Allah",
+        "ms": "Tiada tuhan melainkan Allah",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_hauqalah",
+        "id": "Tiada daya dan kekuatan kecuali dengan pertolongan Allah",
+        "en": "There is no power and no strength except through Allah",
+        "ms": "Tiada daya dan kekuatan melainkan dengan pertolongan Allah",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_tasbih_gabungan",
+        "id": "Mahasuci Allah dan segala puji bagi-Nya, Mahasuci Allah Yang Mahaagung",
+        "en": "Glory and praise be to Allah, glory be to Allah, the Magnificent",
+        "ms": "Maha Suci Allah dan segala puji bagi-Nya, Maha Suci Allah Yang Maha Agung",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_shalawat",
+        "id": "Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad",
+        "en": "O Allah, send blessings upon our master Muhammad",
+        "ms": "Ya Allah, limpahkanlah rahmat ke atas junjungan kami Nabi Muhammad",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_nabi_yunus",
+        "id": "Tiada tuhan selain Engkau, Mahasuci Engkau, sungguh aku termasuk orang yang zalim",
+        "en": "There is no god but You. Glory be to You; I was indeed among the wrongdoers",
+        "ms": "Tiada tuhan melainkan Engkau, Maha Suci Engkau, sesungguhnya aku termasuk orang yang zalim",
+        "ar": null
+      },
+      {
+        "kunci": "meaning_hasbalah",
+        "id": "Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung",
+        "en": "Allah is sufficient for us, and He is the best Protector",
+        "ms": "Cukuplah Allah bagi kami dan Dia sebaik-baik Pelindung",
+        "ar": null
+      }
+    ],
+    "Penghitung, Daftar, dan Detail": [
+      {
+        "kunci": "of_target",
+        "id": "dari %1$d",
+        "en": "of %1$d",
+        "ms": "dari %1$d",
+        "ar": "من %1$d"
+      },
+      {
+        "kunci": "choose_dzikir",
+        "id": "Pilih dzikir",
+        "en": "Choose dhikr",
+        "ms": "Pilih zikir",
+        "ar": "اختر الذكر"
+      },
+      {
+        "kunci": "target",
+        "id": "Target",
+        "en": "Target",
+        "ms": "Sasaran",
+        "ar": "الهدف"
+      },
+      {
+        "kunci": "target_optional",
+        "id": "Target pilihan",
+        "en": "Suggested target",
+        "ms": "Sasaran pilihan",
+        "ar": "هدف مقترح"
+      },
+      {
+        "kunci": "start",
+        "id": "Mulai",
+        "en": "Start",
+        "ms": "Mula",
+        "ar": "ابدأ"
+      }
+    ],
+    "Sesi": [
+      {
+        "kunci": "target_reached",
+        "id": "Target tercapai",
+        "en": "Target reached",
+        "ms": "Sasaran tercapai",
+        "ar": "اكتمل الهدف"
+      },
+      {
+        "kunci": "progress_with_target",
+        "id": "%1$s %2$d dari %3$d",
+        "en": "%1$s %2$d of %3$d",
+        "ms": "%1$s %2$d dari %3$d",
+        "ar": "%1$s %2$d من %3$d"
+      },
+      {
+        "kunci": "progress_free",
+        "id": "%1$s %2$d",
+        "en": "%1$s %2$d",
+        "ms": "%1$s %2$d",
+        "ar": "%1$s %2$d"
+      },
+      {
+        "kunci": "continue_with",
+        "id": "Lanjut %1$s",
+        "en": "Next: %1$s",
+        "ms": "Terus ke %1$s",
+        "ar": "التالي: %1$s"
+      },
+      {
+        "kunci": "repeat",
+        "id": "Ulangi",
+        "en": "Repeat",
+        "ms": "Ulang",
+        "ar": "إعادة"
+      },
+      {
+        "kunci": "keep_counting",
+        "id": "Teruskan",
+        "en": "Keep going",
+        "ms": "Teruskan",
+        "ar": "متابعة"
+      },
+      {
+        "kunci": "still_counting",
+        "id": "Masih ingin berdzikir?",
+        "en": "Still making dhikr?",
+        "ms": "Masih mahu berzikir?",
+        "ar": "هل تواصل الذكر؟"
+      },
+      {
+        "kunci": "yes",
+        "id": "Ya",
+        "en": "Yes",
+        "ms": "Ya",
+        "ar": "نعم"
+      },
+      {
+        "kunci": "no",
+        "id": "Tidak",
+        "en": "No",
+        "ms": "Tidak",
+        "ar": "لا"
+      },
+      {
+        "kunci": "closing_in",
+        "id": "Keluar otomatis\n%1$d detik lagi",
+        "en": "Closing in\n%1$d s",
+        "ms": "Keluar automatik\n%1$d saat lagi",
+        "ar": "إغلاق تلقائي\nخلال %1$d ث"
+      },
+      {
+        "kunci": "session_saved",
+        "id": "Sesi tersimpan",
+        "en": "Session saved",
+        "ms": "Sesi disimpan",
+        "ar": "تم حفظ الجلسة"
+      },
+      {
+        "kunci": "resume_session",
+        "id": "Lanjutkan",
+        "en": "Resume",
+        "ms": "Sambung",
+        "ar": "استئناف"
+      },
+      {
+        "kunci": "start_over",
+        "id": "Mulai baru",
+        "en": "Start over",
+        "ms": "Mula semula",
+        "ar": "بدء من جديد"
+      }
+    ],
+    "Sambutan dan Panduan": [
+      {
+        "kunci": "choose_language",
+        "id": "Pilih bahasa",
+        "en": "Choose language",
+        "ms": "Pilih bahasa",
+        "ar": "اختر اللغة"
+      },
+      {
+        "kunci": "welcome_greeting",
+        "id": "Assalamu‘alaikum",
+        "en": "Assalamu alaikum",
+        "ms": "Assalamualaikum",
+        "ar": "السلام عليكم"
+      },
+      {
+        "kunci": "welcome_title",
+        "id": "Selamat datang di Dzikr Tally",
+        "en": "Welcome to Dzikr Tally",
+        "ms": "Selamat datang ke Dzikr Tally",
+        "ar": "مرحبًا بك في Dzikr Tally"
+      },
+      {
+        "kunci": "welcome_start",
+        "id": "Mulai",
+        "en": "Start",
+        "ms": "Mula",
+        "ar": "ابدأ"
+      },
+      {
+        "kunci": "glance_title",
+        "id": "Sekilas pandang",
+        "en": "At a glance",
+        "ms": "Sepintas lalu",
+        "ar": "نظرة سريعة"
+      },
+      {
+        "kunci": "glance_1",
+        "id": "Hitung dzikir langsung dari pergelangan tangan",
+        "en": "Count your dhikr right on your wrist",
+        "ms": "Kira zikir terus dari pergelangan tangan",
+        "ar": "عُدّ أذكارك من معصمك مباشرة"
+      },
+      {
+        "kunci": "glance_2",
+        "id": "10 bacaan lengkap: Arab, latin, dan arti",
+        "en": "10 dhikr with Arabic, reading and meaning",
+        "ms": "10 bacaan zikir: Arab, rumi dan makna",
+        "ar": "عشرة أذكار جاهزة للتسبيح"
+      },
+      {
+        "kunci": "glance_3",
+        "id": "Riwayat 14 hari terakhir",
+        "en": "Last 14 days of history",
+        "ms": "Sejarah 14 hari lepas",
+        "ar": "سجل آخر 14 يومًا"
+      },
+      {
+        "kunci": "welcome_next",
+        "id": "Lanjut",
+        "en": "Next",
+        "ms": "Seterusnya",
+        "ar": "التالي"
+      },
+      {
+        "kunci": "howto_title",
+        "id": "Cara pakai",
+        "en": "How to use",
+        "ms": "Cara guna",
+        "ar": "طريقة الاستخدام"
+      },
+      {
+        "kunci": "howto_1",
+        "id": "Ketuk layar untuk menambah hitungan",
+        "en": "Tap the screen to add a count",
+        "ms": "Ketik skrin untuk menambah kiraan",
+        "ar": "اضغط على الشاشة لزيادة العدد"
+      },
+      {
+        "kunci": "howto_2",
+        "id": "Ketuk nama dzikir untuk mengganti bacaan",
+        "en": "Tap the dhikr name to change it",
+        "ms": "Ketik nama zikir untuk menukar bacaan",
+        "ar": "اضغط على اسم الذكر لتغييره"
+      },
+      {
+        "kunci": "howto_wake",
+        "id": "Geser ke atas saat layar redup",
+        "en": "Swipe up when the screen dims",
+        "ms": "Leret ke atas apabila skrin malap",
+        "ar": "اسحب لأعلى عند خفوت الشاشة"
+      },
+      {
+        "kunci": "howto_pinch",
+        "id": "Pinch ada di Pengaturan",
+        "en": "Pinch is in Settings",
+        "ms": "Pinch ada di Tetapan",
+        "ar": "حركة القرص في الإعدادات"
+      },
+      {
+        "kunci": "welcome_go",
+        "id": "Berdzikir",
+        "en": "Begin",
+        "ms": "Berzikir",
+        "ar": "ابدأ الذكر"
+      }
+    ],
+    "Riwayat": [
+      {
+        "kunci": "history",
+        "id": "Riwayat",
+        "en": "History",
+        "ms": "Sejarah",
+        "ar": "السجل"
+      },
+      {
+        "kunci": "today",
+        "id": "Hari ini",
+        "en": "Today",
+        "ms": "Hari ini",
+        "ar": "اليوم"
+      },
+      {
+        "kunci": "yesterday",
+        "id": "Kemarin",
+        "en": "Yesterday",
+        "ms": "Semalam",
+        "ar": "أمس"
+      },
+      {
+        "kunci": "total_count",
+        "id": "total hitungan",
+        "en": "total count",
+        "ms": "jumlah kiraan",
+        "ar": "إجمالي العدد"
+      },
+      {
+        "kunci": "history_expiry",
+        "id": "Terhapus otomatis setelah 14 hari",
+        "en": "Deleted automatically after 14 days",
+        "ms": "Dipadam automatik selepas 14 hari",
+        "ar": "يُحذف تلقائيًا بعد 14 يومًا"
+      },
+      {
+        "kunci": "history_empty",
+        "id": "Belum ada riwayat",
+        "en": "No history yet",
+        "ms": "Belum ada sejarah",
+        "ar": "لا يوجد سجل بعد"
+      },
+      {
+        "kunci": "history_empty_hint",
+        "id": "Hitungan Anda akan muncul di sini.",
+        "en": "Your counts will appear here.",
+        "ms": "Kiraan anda akan muncul di sini.",
+        "ar": "ستظهر أعدادك هنا."
+      }
+    ],
+    "Pengaturan: menu": [
+      {
+        "kunci": "settings",
+        "id": "Pengaturan",
+        "en": "Settings",
+        "ms": "Tetapan",
+        "ar": "الإعدادات"
+      },
+      {
+        "kunci": "settings_dzikir",
+        "id": "Dzikir",
+        "en": "Dhikr",
+        "ms": "Zikir",
+        "ar": "الذكر"
+      },
+      {
+        "kunci": "settings_dzikir_hint",
+        "id": "Getaran dan sesi",
+        "en": "Vibration and session",
+        "ms": "Getaran dan sesi",
+        "ar": "الاهتزاز والجلسة"
+      },
+      {
+        "kunci": "settings_dzikir_hint_pinch",
+        "id": "Pinch dan getaran",
+        "en": "Pinch and vibration",
+        "ms": "Pinch dan getaran",
+        "ar": "القرص والاهتزاز"
+      },
+      {
+        "kunci": "settings_display",
+        "id": "Tampilan",
+        "en": "Display",
+        "ms": "Paparan",
+        "ar": "العرض"
+      },
+      {
+        "kunci": "settings_display_hint",
+        "id": "Warna dan huruf",
+        "en": "Color and text",
+        "ms": "Warna dan huruf",
+        "ar": "اللون والخط"
+      },
+      {
+        "kunci": "settings_language",
+        "id": "Bahasa",
+        "en": "Language",
+        "ms": "Bahasa",
+        "ar": "اللغة"
+      },
+      {
+        "kunci": "settings_guide",
+        "id": "Panduan",
+        "en": "Guide",
+        "ms": "Panduan",
+        "ar": "الدليل"
+      },
+      {
+        "kunci": "settings_guide_hint",
+        "id": "Lihat cara pakai",
+        "en": "See how to use",
+        "ms": "Lihat cara guna",
+        "ar": "عرض طريقة الاستخدام"
+      },
+      {
+        "kunci": "settings_about",
+        "id": "Tentang aplikasi",
+        "en": "About the app",
+        "ms": "Perihal aplikasi",
+        "ar": "حول التطبيق"
+      }
+    ],
+    "Pengaturan: Dzikir": [
+      {
+        "kunci": "pinch",
+        "id": "Pinch",
+        "en": "Pinch",
+        "ms": "Pinch",
+        "ar": "القرص"
+      },
+      {
+        "kunci": "pinch_single",
+        "id": "Single",
+        "en": "Single",
+        "ms": "Sekali",
+        "ar": "مرة واحدة"
+      },
+      {
+        "kunci": "pinch_double",
+        "id": "Double",
+        "en": "Double",
+        "ms": "Dua kali",
+        "ar": "مرتان"
+      },
+      {
+        "kunci": "pinch_sensitivity",
+        "id": "Sensitivitas pinch",
+        "en": "Pinch sensitivity",
+        "ms": "Kepekaan pinch",
+        "ar": "حساسية القرص"
+      },
+      {
+        "kunci": "level_low",
+        "id": "Rendah",
+        "en": "Low",
+        "ms": "Rendah",
+        "ar": "منخفضة"
+      },
+      {
+        "kunci": "level_medium",
+        "id": "Sedang",
+        "en": "Medium",
+        "ms": "Sederhana",
+        "ar": "متوسطة"
+      },
+      {
+        "kunci": "level_high",
+        "id": "Tinggi",
+        "en": "High",
+        "ms": "Tinggi",
+        "ar": "عالية"
+      },
+      {
+        "kunci": "vibration",
+        "id": "Tingkat getaran",
+        "en": "Vibration strength",
+        "ms": "Tahap getaran",
+        "ar": "قوة الاهتزاز"
+      },
+      {
+        "kunci": "vibration_light",
+        "id": "Lembut",
+        "en": "Light",
+        "ms": "Lembut",
+        "ar": "خفيف"
+      },
+      {
+        "kunci": "vibration_medium",
+        "id": "Sedang",
+        "en": "Medium",
+        "ms": "Sederhana",
+        "ar": "متوسط"
+      },
+      {
+        "kunci": "vibration_strong",
+        "id": "Kuat",
+        "en": "Strong",
+        "ms": "Kuat",
+        "ar": "قوي"
+      },
+      {
+        "kunci": "vibrate_every",
+        "id": "Getar pada hitungan",
+        "en": "Vibrate at count",
+        "ms": "Getar pada kiraan",
+        "ar": "الاهتزاز عند العدد"
+      },
+      {
+        "kunci": "custom",
+        "id": "Custom",
+        "en": "Custom",
+        "ms": "Tersuai",
+        "ar": "مخصص"
+      },
+      {
+        "kunci": "vibrate_every_title",
+        "id": "Getar tiap",
+        "en": "Vibrate every",
+        "ms": "Getar setiap",
+        "ar": "اهتزاز كل"
+      },
+      {
+        "kunci": "or_turn_bezel",
+        "id": "atau putar bezel",
+        "en": "or turn the bezel",
+        "ms": "atau putar bezel",
+        "ar": "أو أدِر الإطار"
+      },
+      {
+        "kunci": "save",
+        "id": "Simpan",
+        "en": "Save",
+        "ms": "Simpan",
+        "ar": "حفظ"
+      },
+      {
+        "kunci": "change_cue",
+        "id": "Tanda ganti bacaan",
+        "en": "Dhikr change cue",
+        "ms": "Tanda tukar bacaan",
+        "ar": "تنبيه تغيير الذكر"
+      },
+      {
+        "kunci": "off",
+        "id": "Mati",
+        "en": "Off",
+        "ms": "Mati",
+        "ar": "إيقاف"
+      },
+      {
+        "kunci": "on",
+        "id": "Nyala",
+        "en": "On",
+        "ms": "Hidup",
+        "ar": "تشغيل"
+      },
+      {
+        "kunci": "idle_limit",
+        "id": "Batas tanpa aktivitas",
+        "en": "Inactivity limit",
+        "ms": "Had tanpa aktiviti",
+        "ar": "مهلة عدم النشاط"
+      },
+      {
+        "kunci": "idle_30s",
+        "id": "30 detik",
+        "en": "30 seconds",
+        "ms": "30 saat",
+        "ar": "30 ثانية"
+      },
+      {
+        "kunci": "idle_1m",
+        "id": "1 menit",
+        "en": "1 minute",
+        "ms": "1 minit",
+        "ar": "دقيقة واحدة"
+      }
+    ],
+    "Pengaturan: Tampilan": [
+      {
+        "kunci": "color",
+        "id": "Warna",
+        "en": "Color",
+        "ms": "Warna",
+        "ar": "اللون"
+      },
+      {
+        "kunci": "color_emerald",
+        "id": "Hijau zamrud",
+        "en": "Emerald green",
+        "ms": "Hijau zamrud",
+        "ar": "أخضر زمردي"
+      },
+      {
+        "kunci": "color_blue",
+        "id": "Biru",
+        "en": "Blue",
+        "ms": "Biru",
+        "ar": "أزرق"
+      },
+      {
+        "kunci": "color_purple",
+        "id": "Ungu",
+        "en": "Purple",
+        "ms": "Ungu",
+        "ar": "بنفسجي"
+      },
+      {
+        "kunci": "color_gold",
+        "id": "Emas",
+        "en": "Gold",
+        "ms": "Emas",
+        "ar": "ذهبي"
+      },
+      {
+        "kunci": "color_white",
+        "id": "Putih",
+        "en": "White",
+        "ms": "Putih",
+        "ar": "أبيض"
+      },
+      {
+        "kunci": "size_arabic",
+        "id": "Ukuran Arab",
+        "en": "Arabic size",
+        "ms": "Saiz Arab",
+        "ar": "حجم النص العربي"
+      },
+      {
+        "kunci": "size_latin",
+        "id": "Ukuran latin",
+        "en": "Transliteration size",
+        "ms": "Saiz rumi",
+        "ar": null
+      },
+      {
+        "kunci": "size_meaning",
+        "id": "Ukuran arti",
+        "en": "Meaning size",
+        "ms": "Saiz makna",
+        "ar": null
+      },
+      {
+        "kunci": "size_small",
+        "id": "Kecil",
+        "en": "Small",
+        "ms": "Kecil",
+        "ar": "صغير"
+      },
+      {
+        "kunci": "size_medium",
+        "id": "Sedang",
+        "en": "Medium",
+        "ms": "Sederhana",
+        "ar": "متوسط"
+      },
+      {
+        "kunci": "size_large",
+        "id": "Besar",
+        "en": "Large",
+        "ms": "Besar",
+        "ar": "كبير"
+      }
+    ],
+    "Tentang": [
+      {
+        "kunci": "about",
+        "id": "Tentang",
+        "en": "About",
+        "ms": "Perihal",
+        "ar": "حول"
+      },
+      {
+        "kunci": "version",
+        "id": "Versi %1$s",
+        "en": "Version %1$s",
+        "ms": "Versi %1$s",
+        "ar": "الإصدار %1$s"
+      },
+      {
+        "kunci": "made_by",
+        "id": "Dibuat oleh",
+        "en": "Made by",
+        "ms": "Dibuat oleh",
+        "ar": "من إعداد"
+      },
+      {
+        "kunci": "opened_on_phone",
+        "id": "Dibuka di ponsel",
+        "en": "Opened on phone",
+        "ms": "Dibuka di telefon",
+        "ar": "تم الفتح على الهاتف"
+      },
+      {
+        "kunci": "phone_unavailable",
+        "id": "Ponsel tidak terhubung",
+        "en": "Phone not connected",
+        "ms": "Telefon tidak bersambung",
+        "ar": "الهاتف غير متصل"
+      }
+    ],
+    "Label pembaca layar": [
+      {
+        "kunci": "add_count",
+        "id": "Tambah satu hitungan",
+        "en": "Add one count",
+        "ms": "Tambah satu kiraan",
+        "ar": "إضافة عدّة واحدة"
+      },
+      {
+        "kunci": "subtract_count",
+        "id": "Kurangi satu hitungan",
+        "en": "Subtract one count",
+        "ms": "Tolak satu kiraan",
+        "ar": "إنقاص عدّة واحدة"
+      },
+      {
+        "kunci": "hold_to_reset",
+        "id": "Tahan untuk reset",
+        "en": "Hold to reset",
+        "ms": "Tahan untuk set semula",
+        "ar": "اضغط مطولًا لإعادة الضبط"
+      },
+      {
+        "kunci": "choose_reading",
+        "id": "Pilih bacaan dzikir",
+        "en": "Choose a dhikr",
+        "ms": "Pilih bacaan zikir",
+        "ar": "اختيار الذكر"
+      },
+      {
+        "kunci": "toggle_meaning",
+        "id": "Tampilkan atau sembunyikan arti",
+        "en": "Show or hide the meaning",
+        "ms": "Tunjuk atau sembunyi makna",
+        "ar": null
+      },
+      {
+        "kunci": "add_or_hold_to_wake",
+        "id": "Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar",
+        "en": "Add one count, hold or swipe up to brighten the screen",
+        "ms": "Tambah satu kiraan, tahan atau leret ke atas untuk mencerahkan skrin",
+        "ar": "إضافة عدّة واحدة، اضغط مطولًا أو اسحب لأعلى لإضاءة الشاشة"
+      },
+      {
+        "kunci": "open_detail",
+        "id": "Buka detail",
+        "en": "Open details",
+        "ms": "Buka butiran",
+        "ar": "فتح التفاصيل"
+      },
+      {
+        "kunci": "back",
+        "id": "Kembali",
+        "en": "Back",
+        "ms": "Kembali",
+        "ar": "رجوع"
+      },
+      {
+        "kunci": "decrease_target",
+        "id": "Kurangi target",
+        "en": "Decrease target",
+        "ms": "Kurangkan sasaran",
+        "ar": "تقليل الهدف"
+      },
+      {
+        "kunci": "increase_target",
+        "id": "Tambah target",
+        "en": "Increase target",
+        "ms": "Tambah sasaran",
+        "ar": "زيادة الهدف"
+      },
+      {
+        "kunci": "adjust_target_with_bezel",
+        "id": "Ubah target dengan bezel",
+        "en": "Adjust target with the bezel",
+        "ms": "Ubah sasaran dengan bezel",
+        "ar": "تغيير الهدف بالإطار"
+      },
+      {
+        "kunci": "decrease",
+        "id": "Kurangi",
+        "en": "Decrease",
+        "ms": "Kurangkan",
+        "ar": "تقليل"
+      },
+      {
+        "kunci": "increase",
+        "id": "Tambah",
+        "en": "Increase",
+        "ms": "Tambah",
+        "ar": "زيادة"
+      }
+    ]
+  }
+}

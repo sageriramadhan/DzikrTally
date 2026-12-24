@@ -1,0 +1,204 @@
+# Teks antarmuka dalam empat bahasa
+
+Untuk disetujui Geri sebelum Tahap 3 ditulis. Sumbernya `data/teks-antarmuka.json`.
+
+Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia untuk nama, latin, dan arti sama persis dengan `data/dzikir.json`, dan teks sambutan sama dengan `data/sambutan-12-bahasa.json`.
+
+- `…` adalah tempat angka atau nama yang diisi aplikasi.
+- `/` menandai ganti baris.
+- Tanda hubung berarti tidak ditampilkan di bahasa itu.
+- Nama hari dan tanggal di Riwayat mengikuti format bahasa dari sistem, jadi tidak ada di tabel.
+- Teks Arab dzikir sama di semua bahasa.
+
+## Nama dzikir
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 1 | Dzikir bebas | Free dhikr | Zikir bebas | ذكر حر |
+| 2 | Istigfar | Istighfar | Istighfar | الاستغفار |
+| 3 | Tasbih | Tasbih | Tasbih | التسبيح |
+| 4 | Tahmid | Tahmid | Tahmid | التحميد |
+| 5 | Takbir | Takbir | Takbir | التكبير |
+| 6 | Tahlil | Tahlil | Tahlil | التهليل |
+| 7 | Hauqalah | Hawqala | Hauqalah | الحوقلة |
+| 8 | Tasbih Gabungan | Combined Tasbih | Tasbih Gabungan | التسبيح مع الحمد |
+| 9 | Shalawat Nabi | Salawat | Selawat Nabi | الصلاة على النبي |
+| 10 | Dzikir Nabi Yunus | Dhikr of Yunus | Zikir Nabi Yunus | دعاء ذي النون |
+| 11 | Hasbalah | Hasbala | Hasbalah | الحسبلة |
+
+## Bacaan latin
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 12 | Astaghfirullahal ‘azhim | Astaghfirullah al-‘Azim | Astaghfirullahal ‘azhim | - |
+| 13 | Subhanallah | Subhan Allah | Subhanallah | - |
+| 14 | Alhamdulillah | Alhamdulillah | Alhamdulillah | - |
+| 15 | Allahu Akbar | Allahu Akbar | Allahu Akbar | - |
+| 16 | La ilaha illallah | La ilaha illa Allah | La ilaha illallah | - |
+| 17 | La haula wa la quwwata illa billah | La hawla wa la quwwata illa billah | La haula wa la quwwata illa billah | - |
+| 18 | Subhanallahi wa bihamdihi, subhanallahil ‘azhim | Subhan Allahi wa bihamdihi, Subhan Allahil-‘Azim | Subhanallahi wa bihamdihi, subhanallahil ‘azhim | - |
+| 19 | Allahumma shalli ‘ala sayyidina Muhammad | Allahumma salli ‘ala sayyidina Muhammad | Allahumma shalli ‘ala sayyidina Muhammad | - |
+| 20 | La ilaha illa anta subhanaka inni kuntu minazh zhalimin | La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin | La ilaha illa anta subhanaka inni kuntu minazh zhalimin | - |
+| 21 | Hasbunallah wa ni‘mal wakil | Hasbunallahu wa ni‘mal-wakil | Hasbunallah wa ni‘mal wakil | - |
+
+## Arti
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 22 | Aku memohon ampun kepada Allah Yang Mahaagung | I seek forgiveness from Allah, the Magnificent | Aku memohon ampun kepada Allah Yang Maha Agung | - |
+| 23 | Mahasuci Allah | Glory be to Allah | Maha Suci Allah | - |
+| 24 | Segala puji bagi Allah | All praise is due to Allah | Segala puji bagi Allah | - |
+| 25 | Allah Mahabesar | Allah is the Greatest | Allah Maha Besar | - |
+| 26 | Tiada tuhan selain Allah | There is no god but Allah | Tiada tuhan melainkan Allah | - |
+| 27 | Tiada daya dan kekuatan kecuali dengan pertolongan Allah | There is no power and no strength except through Allah | Tiada daya dan kekuatan melainkan dengan pertolongan Allah | - |
+| 28 | Mahasuci Allah dan segala puji bagi-Nya, Mahasuci Allah Yang Mahaagung | Glory and praise be to Allah, glory be to Allah, the Magnificent | Maha Suci Allah dan segala puji bagi-Nya, Maha Suci Allah Yang Maha Agung | - |
+| 29 | Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad | O Allah, send blessings upon our master Muhammad | Ya Allah, limpahkanlah rahmat ke atas junjungan kami Nabi Muhammad | - |
+| 30 | Tiada tuhan selain Engkau, Mahasuci Engkau, sungguh aku termasuk orang yang zalim | There is no god but You. Glory be to You; I was indeed among the wrongdoers | Tiada tuhan melainkan Engkau, Maha Suci Engkau, sesungguhnya aku termasuk orang yang zalim | - |
+| 31 | Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung | Allah is sufficient for us, and He is the best Protector | Cukuplah Allah bagi kami dan Dia sebaik-baik Pelindung | - |
+
+## Penghitung, Daftar, dan Detail
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 32 | dari … | of … | dari … | من … |
+| 33 | Pilih dzikir | Choose dhikr | Pilih zikir | اختر الذكر |
+| 34 | Target | Target | Sasaran | الهدف |
+| 35 | Target pilihan | Suggested target | Sasaran pilihan | هدف مقترح |
+| 36 | Mulai | Start | Mula | ابدأ |
+
+## Sesi
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 37 | Target tercapai | Target reached | Sasaran tercapai | اكتمل الهدف |
+| 38 | … … dari … | … … of … | … … dari … | … … من … |
+| 39 | … … | … … | … … | … … |
+| 40 | Lanjut … | Next: … | Terus ke … | التالي: … |
+| 41 | Ulangi | Repeat | Ulang | إعادة |
+| 42 | Teruskan | Keep going | Teruskan | متابعة |
+| 43 | Masih ingin berdzikir? | Still making dhikr? | Masih mahu berzikir? | هل تواصل الذكر؟ |
+| 44 | Ya | Yes | Ya | نعم |
+| 45 | Tidak | No | Tidak | لا |
+| 46 | Keluar otomatis / … detik lagi | Closing in / … s | Keluar automatik / … saat lagi | إغلاق تلقائي / خلال … ث |
+| 47 | Sesi tersimpan | Session saved | Sesi disimpan | تم حفظ الجلسة |
+| 48 | Lanjutkan | Resume | Sambung | استئناف |
+| 49 | Mulai baru | Start over | Mula semula | بدء من جديد |
+
+## Sambutan dan Panduan
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 50 | Pilih bahasa | Choose language | Pilih bahasa | اختر اللغة |
+| 51 | Assalamu‘alaikum | Assalamu alaikum | Assalamualaikum | السلام عليكم |
+| 52 | Selamat datang di Dzikr Tally | Welcome to Dzikr Tally | Selamat datang ke Dzikr Tally | مرحبًا بك في Dzikr Tally |
+| 53 | Mulai | Start | Mula | ابدأ |
+| 54 | Sekilas pandang | At a glance | Sepintas lalu | نظرة سريعة |
+| 55 | Hitung dzikir langsung dari pergelangan tangan | Count your dhikr right on your wrist | Kira zikir terus dari pergelangan tangan | عُدّ أذكارك من معصمك مباشرة |
+| 56 | 10 bacaan lengkap: Arab, latin, dan arti | 10 dhikr with Arabic, reading and meaning | 10 bacaan zikir: Arab, rumi dan makna | عشرة أذكار جاهزة للتسبيح |
+| 57 | Riwayat 14 hari terakhir | Last 14 days of history | Sejarah 14 hari lepas | سجل آخر 14 يومًا |
+| 58 | Lanjut | Next | Seterusnya | التالي |
+| 59 | Cara pakai | How to use | Cara guna | طريقة الاستخدام |
+| 60 | Ketuk layar untuk menambah hitungan | Tap the screen to add a count | Ketik skrin untuk menambah kiraan | اضغط على الشاشة لزيادة العدد |
+| 61 | Ketuk nama dzikir untuk mengganti bacaan | Tap the dhikr name to change it | Ketik nama zikir untuk menukar bacaan | اضغط على اسم الذكر لتغييره |
+| 62 | Geser ke atas saat layar redup | Swipe up when the screen dims | Leret ke atas apabila skrin malap | اسحب لأعلى عند خفوت الشاشة |
+| 63 | Pinch ada di Pengaturan | Pinch is in Settings | Pinch ada di Tetapan | حركة القرص في الإعدادات |
+| 64 | Berdzikir | Begin | Berzikir | ابدأ الذكر |
+
+## Riwayat
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 65 | Riwayat | History | Sejarah | السجل |
+| 66 | Hari ini | Today | Hari ini | اليوم |
+| 67 | Kemarin | Yesterday | Semalam | أمس |
+| 68 | total hitungan | total count | jumlah kiraan | إجمالي العدد |
+| 69 | Terhapus otomatis setelah 14 hari | Deleted automatically after 14 days | Dipadam automatik selepas 14 hari | يُحذف تلقائيًا بعد 14 يومًا |
+| 70 | Belum ada riwayat | No history yet | Belum ada sejarah | لا يوجد سجل بعد |
+| 71 | Hitungan Anda akan muncul di sini. | Your counts will appear here. | Kiraan anda akan muncul di sini. | ستظهر أعدادك هنا. |
+
+## Pengaturan: menu
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 72 | Pengaturan | Settings | Tetapan | الإعدادات |
+| 73 | Dzikir | Dhikr | Zikir | الذكر |
+| 74 | Getaran dan sesi | Vibration and session | Getaran dan sesi | الاهتزاز والجلسة |
+| 75 | Pinch dan getaran | Pinch and vibration | Pinch dan getaran | القرص والاهتزاز |
+| 76 | Tampilan | Display | Paparan | العرض |
+| 77 | Warna dan huruf | Color and text | Warna dan huruf | اللون والخط |
+| 78 | Bahasa | Language | Bahasa | اللغة |
+| 79 | Panduan | Guide | Panduan | الدليل |
+| 80 | Lihat cara pakai | See how to use | Lihat cara guna | عرض طريقة الاستخدام |
+| 81 | Tentang aplikasi | About the app | Perihal aplikasi | حول التطبيق |
+
+## Pengaturan: Dzikir
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 82 | Pinch | Pinch | Pinch | القرص |
+| 83 | Single | Single | Sekali | مرة واحدة |
+| 84 | Double | Double | Dua kali | مرتان |
+| 85 | Sensitivitas pinch | Pinch sensitivity | Kepekaan pinch | حساسية القرص |
+| 86 | Rendah | Low | Rendah | منخفضة |
+| 87 | Sedang | Medium | Sederhana | متوسطة |
+| 88 | Tinggi | High | Tinggi | عالية |
+| 89 | Tingkat getaran | Vibration strength | Tahap getaran | قوة الاهتزاز |
+| 90 | Lembut | Light | Lembut | خفيف |
+| 91 | Sedang | Medium | Sederhana | متوسط |
+| 92 | Kuat | Strong | Kuat | قوي |
+| 93 | Getar pada hitungan | Vibrate at count | Getar pada kiraan | الاهتزاز عند العدد |
+| 94 | Custom | Custom | Tersuai | مخصص |
+| 95 | Getar tiap | Vibrate every | Getar setiap | اهتزاز كل |
+| 96 | atau putar bezel | or turn the bezel | atau putar bezel | أو أدِر الإطار |
+| 97 | Simpan | Save | Simpan | حفظ |
+| 98 | Tanda ganti bacaan | Dhikr change cue | Tanda tukar bacaan | تنبيه تغيير الذكر |
+| 99 | Mati | Off | Mati | إيقاف |
+| 100 | Nyala | On | Hidup | تشغيل |
+| 101 | Batas tanpa aktivitas | Inactivity limit | Had tanpa aktiviti | مهلة عدم النشاط |
+| 102 | 30 detik | 30 seconds | 30 saat | 30 ثانية |
+| 103 | 1 menit | 1 minute | 1 minit | دقيقة واحدة |
+
+## Pengaturan: Tampilan
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 104 | Warna | Color | Warna | اللون |
+| 105 | Hijau zamrud | Emerald green | Hijau zamrud | أخضر زمردي |
+| 106 | Biru | Blue | Biru | أزرق |
+| 107 | Ungu | Purple | Ungu | بنفسجي |
+| 108 | Emas | Gold | Emas | ذهبي |
+| 109 | Putih | White | Putih | أبيض |
+| 110 | Ukuran Arab | Arabic size | Saiz Arab | حجم النص العربي |
+| 111 | Ukuran latin | Transliteration size | Saiz rumi | - |
+| 112 | Ukuran arti | Meaning size | Saiz makna | - |
+| 113 | Kecil | Small | Kecil | صغير |
+| 114 | Sedang | Medium | Sederhana | متوسط |
+| 115 | Besar | Large | Besar | كبير |
+
+## Tentang
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 116 | Tentang | About | Perihal | حول |
+| 117 | Versi … | Version … | Versi … | الإصدار … |
+| 118 | Dibuat oleh | Made by | Dibuat oleh | من إعداد |
+| 119 | Dibuka di ponsel | Opened on phone | Dibuka di telefon | تم الفتح على الهاتف |
+| 120 | Ponsel tidak terhubung | Phone not connected | Telefon tidak bersambung | الهاتف غير متصل |
+
+## Label pembaca layar
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 121 | Tambah satu hitungan | Add one count | Tambah satu kiraan | إضافة عدّة واحدة |
+| 122 | Kurangi satu hitungan | Subtract one count | Tolak satu kiraan | إنقاص عدّة واحدة |
+| 123 | Tahan untuk reset | Hold to reset | Tahan untuk set semula | اضغط مطولًا لإعادة الضبط |
+| 124 | Pilih bacaan dzikir | Choose a dhikr | Pilih bacaan zikir | اختيار الذكر |
+| 125 | Tampilkan atau sembunyikan arti | Show or hide the meaning | Tunjuk atau sembunyi makna | - |
+| 126 | Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar | Add one count, hold or swipe up to brighten the screen | Tambah satu kiraan, tahan atau leret ke atas untuk mencerahkan skrin | إضافة عدّة واحدة، اضغط مطولًا أو اسحب لأعلى لإضاءة الشاشة |
+| 127 | Buka detail | Open details | Buka butiran | فتح التفاصيل |
+| 128 | Kembali | Back | Kembali | رجوع |
+| 129 | Kurangi target | Decrease target | Kurangkan sasaran | تقليل الهدف |
+| 130 | Tambah target | Increase target | Tambah sasaran | زيادة الهدف |
+| 131 | Ubah target dengan bezel | Adjust target with the bezel | Ubah sasaran dengan bezel | تغيير الهدف بالإطار |
+| 132 | Kurangi | Decrease | Kurangkan | تقليل |
+| 133 | Tambah | Increase | Tambah | زيادة |
