@@ -14,6 +14,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
@@ -45,6 +46,10 @@ internal class Canvas432(private val unit: Dp, private val density: Density) {
         )
     }
 }
+
+/** Untuk tombol dengan lebar tetap, supaya ikut melebar bersama ukuran huruf jam. */
+@Composable
+internal fun widthScale(): Float = LocalDensity.current.fontScale.coerceAtLeast(1f)
 
 /** Baris setinggi [height] walaupun tinggi asli hurufnya lebih besar. */
 internal fun Modifier.lineBox(height: Dp) =

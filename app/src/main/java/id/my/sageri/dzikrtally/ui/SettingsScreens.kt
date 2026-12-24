@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -32,7 +31,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -59,7 +57,6 @@ import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.domain.TextScale
 import id.my.sageri.dzikrtally.domain.Vibration
 import id.my.sageri.dzikrtally.ui.theme.schemeOf
-import kotlin.math.abs
 
 private const val DEFAULT_CUSTOM = 40
 private val optionStyle = TextStyle(fontSize = 13.2.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold)
@@ -184,8 +181,7 @@ fun SettingOptionsScreen(
 @Composable
 fun CustomMultipleScreen(current: Int, onBack: () -> Unit, onSave: (Int) -> Unit) {
     var value by rememberSaveable { mutableIntStateOf(if (current in Settings.MULTIPLES) DEFAULT_CUSTOM else current) }
-    var turned by remember { mutableFloatStateOf(0f) }
-    val turnPerStep = with(LocalDensity.current) { 24.dp.toPx() }
+    val bezel = rememberBezelSteps()
     val focus = remember { FocusRequester() }
     val colors = MaterialTheme.colorScheme
     fun change(by: Int) {
@@ -195,11 +191,7 @@ fun CustomMultipleScreen(current: Int, onBack: () -> Unit, onSave: (Int) -> Unit
     Column(
         Modifier.fillMaxSize().background(colors.background)
             .onRotaryScrollEvent {
-                turned += it.verticalScrollPixels
-                if (abs(turned) >= turnPerStep) {
-                    change(if (turned > 0) 1 else -1)
-                    turned = 0f
-                }
+                change(bezel.turn(it.verticalScrollPixels))
                 true
             }
             .focusRequester(focus).focusable()
@@ -213,7 +205,7 @@ fun CustomMultipleScreen(current: Int, onBack: () -> Unit, onSave: (Int) -> Unit
             RoundButton("−", R.string.decrease, 40.dp) { change(-1) }
             Button(
                 onClick = { onSave(value) },
-                modifier = Modifier.size(62.dp, 40.dp),
+                modifier = Modifier.size(62.dp * widthScale(), 40.dp),
                 contentPadding = PaddingValues(0.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
             ) {

@@ -33,7 +33,7 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 - Hanya nama dzikir, latin, angka, dan "dari [target]", abu-abu redup di atas hitam, dengan kecerahan jendela diturunkan.
 - Layar tetap menyala. Ketukan dan pinch tetap menghitung tanpa menerangkan layar.
 - Geser ke atas, atau tekan lama sekitar 600 ms, untuk menerangkan layar. Keduanya tidak menambah hitungan.
-- Geser posisi teks beberapa piksel secara berkala untuk mencegah burn-in.
+- Posisi teks bergeser beberapa piksel tiap 20 detik, bergiliran di 8 posisi, untuk mencegah burn-in. Posisinya mengikuti waktu, jadi tidak mengulang dari awal setiap kali layar meredup.
 
 ## 3. Target tercapai
 - Muncul saat hitungan tepat sama dengan target. Getar panjang, layar terang.

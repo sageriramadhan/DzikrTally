@@ -71,3 +71,10 @@ Hasil 5A, 24 Desember 2026, SM-L300, kecerahan jam paling tinggi, Tasbih, diketu
 - Angkanya kasar: jam memperbarui arus sekitar 30 detik sekali, dan beban uji (ketukan otomatis, pembacaan, Wi-Fi) ikut terhitung. Selisih pinch belum pasti (galat 6 mA).
 - Pembanding: level baterai turun dari 47% ke 35% selama sekitar 40 menit pengujian, atau 3% per 10 menit.
 - Tidak ada bagian yang terbukti boros, jadi kode tidak diubah.
+
+5B-5D dikerjakan sekaligus atas permintaan Geri, 24 Desember 2026. Semua hasil berikut dari uji otomatis di SM-L300. Geri belum mencobanya.
+- 5B: posisi teks redup mengikuti waktu. Dari 8 posisi yang direkam, tidak ada piksel yang menyala di semuanya, dan teks terjauh berjarak 198 px dari pusat (tepi layar 216 px).
+- 5C: diuji dengan ukuran Besar dan skala huruf jam 1,3. Yang diperbaiki: jarak nama dan target di Daftar, lebar tombol Simpan, ikon tombol situs di Tentang yang hilang, dan baris terakhir rincian Riwayat yang terpotong lengkung layar.
+- 5D: satu kejadian bezel mengubah angka paling banyak satu langkah, dan sisa putaran dibuang saat berbalik arah. Daftar, Riwayat, Pengaturan, dan Detail bergulir. Bezel tidak melakukan apa pun di penghitung.
+- Belum teruji: putaran bezel dengan jari, terutama putaran cepat. Uji otomatis mengirim kejadian putaran lewat adb.
+- Belum teruji: penghitung dan layar Target tercapai saat huruf jam diperbesar, untuk empat bahasa. Jam terputus (baterai 13%) saat putaran uji itu berjalan.

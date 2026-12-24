@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -83,7 +84,7 @@ fun DzikirListScreen(
                     ),
                 ) {
                     Text(stringResource(nameOf(id)), Modifier.weight(1f), style = BaseTextStyle.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold))
-                    targetOf(id)?.let { Text(it.toString(), style = BaseTextStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) }
+                    targetOf(id)?.let { Text(it.toString(), Modifier.padding(start = 6.dp), style = BaseTextStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) }
                 }
             }
         }

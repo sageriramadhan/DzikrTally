@@ -184,7 +184,7 @@ private fun MainContent(flow: SessionFlow, settingsState: StateFlow<Settings>, o
                 DetailScreen(
                     dzikir = item,
                     target = session.target(item.id, state) ?: item.defaultTarget,
-                    onTarget = { session.setTarget(item.id, it) },
+                    onChangeTarget = { by -> session.target(item.id)?.let { session.setTarget(item.id, it + by) } },
                     onBack = { nav.popBackStack() },
                     onStart = { flow.startFromDetail(item.id); backToCounter() },
                 )

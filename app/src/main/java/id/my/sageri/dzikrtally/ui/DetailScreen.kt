@@ -20,7 +20,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -51,15 +50,15 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import id.my.sageri.dzikrtally.R
+import id.my.sageri.dzikrtally.domain.BezelSteps
 import id.my.sageri.dzikrtally.domain.Dzikir
 import id.my.sageri.dzikrtally.ui.theme.BaseTextStyle
-import kotlin.math.abs
 
 @Composable
 fun DetailScreen(
     dzikir: Dzikir,
     target: Int,
-    onTarget: (Int) -> Unit,
+    onChangeTarget: (Int) -> Unit,
     onBack: () -> Unit,
     onStart: () -> Unit,
 ) {
@@ -70,8 +69,7 @@ fun DetailScreen(
     val scrollFocus = remember { FocusRequester() }
     // Bezel menggulir halaman, dan mengubah target hanya setelah angkanya diketuk.
     var editing by remember { mutableStateOf(false) }
-    var turned by remember { mutableFloatStateOf(0f) }
-    val turnPerStep = with(LocalDensity.current) { 24.dp.toPx() }
+    val bezel = rememberBezelSteps()
     LaunchedEffect(Unit) { scrollFocus.requestFocus() }
 
     ScreenScaffold(scrollState = scroll) {
@@ -79,11 +77,8 @@ fun DetailScreen(
             Modifier.fillMaxSize()
                 .onPreRotaryScrollEvent {
                     if (!editing) return@onPreRotaryScrollEvent false
-                    turned += it.verticalScrollPixels
-                    if (abs(turned) >= turnPerStep) {
-                        onTarget(target + if (turned > 0) 1 else -1)
-                        turned = 0f
-                    }
+                    val step = bezel.turn(it.verticalScrollPixels)
+                    if (step != 0) onChangeTarget(step)
                     true
                 }
                 .rotaryScrollable(RotaryScrollableDefaults.behavior(scroll), scrollFocus)
@@ -107,9 +102,9 @@ fun DetailScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                RoundButton("−", R.string.decrease_target) { onTarget(target - 1) }
+                RoundButton("−", R.string.decrease_target) { onChangeTarget(-1) }
                 TargetNumber(target, editing) { editing = !editing }
-                RoundButton("+", R.string.increase_target) { onTarget(target + 1) }
+                RoundButton("+", R.string.increase_target) { onChangeTarget(1) }
             }
             Box(
                 Modifier.padding(top = 6.dp).width(113.dp).heightIn(min = 41.dp).clip(CircleShape)
@@ -118,6 +113,13 @@ fun DetailScreen(
             ) { Label(R.string.start, 15.sp, 18.sp, FontWeight.SemiBold, color = colors.onPrimary) }
         }
     }
+}
+
+/** Satu ketukan putaran bezel jauh di atas 24 dp, jadi selalu berarti satu langkah. */
+@Composable
+internal fun rememberBezelSteps(): BezelSteps {
+    val perStep = with(LocalDensity.current) { 24.dp.toPx() }
+    return remember(perStep) { BezelSteps(perStep) }
 }
 
 /** Judul layar yang juga menjadi tombol kembali. */

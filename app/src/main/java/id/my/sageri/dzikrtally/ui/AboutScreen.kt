@@ -110,7 +110,7 @@ fun AboutScreen(onBack: () -> Unit) {
                             sending = false
                         }
                     },
-                    modifier = Modifier.width(127.dp).heightIn(min = 38.dp),
+                    modifier = Modifier.width(127.dp * widthScale()).heightIn(min = 38.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = colors.primary, contentColor = colors.onPrimary),
                 ) {
                     Row(

@@ -3,6 +3,8 @@ package id.my.sageri.dzikrtally.ui
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -101,6 +103,8 @@ fun HistoryDayScreen(day: Long, history: History, order: List<String>, today: ()
                 CountText(counts.getValue(id).toString(), rowStyle, color = colors.secondary)
             }
         }
+        // Baris terakhir naik sedikit supaya awalnya tidak terpotong lengkung layar.
+        item { Spacer(Modifier.height(14.dp)) }
     }
 }
 

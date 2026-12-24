@@ -1,5 +1,6 @@
 package id.my.sageri.dzikrtally.ui
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,7 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -44,17 +45,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.MaterialTheme
 import id.my.sageri.dzikrtally.R
+import id.my.sageri.dzikrtally.domain.BurnIn
 import kotlinx.coroutines.delay
 
 private const val WAKE_HOLD_MS = 600L
 private val WakeSwipeDistance = 32.dp
-private const val SHIFT_INTERVAL_MS = 20_000L
 private const val ASK_SECONDS = 30f
 private val DimColor = Color(0xFF7C7C7C)
 private val NeutralSurface = Color(0xFF262B29)
-
-/** Geseran teks dalam px kanvas 432, bergantian supaya piksel yang sama tidak menyala terus. */
-private val burnInShifts = listOf(0 to 0, 6 to -4, -4 to 6, -8 to -6, 4 to 8, 8 to 2, -6 to 0, 0 to -8)
 
 private enum class DimGesture { TAP, WAKE }
 
@@ -87,11 +85,11 @@ private suspend fun AwaitPointerEventScope.awaitDimGesture(swipeDistance: Float)
 
 @Composable
 fun DimScreen(name: String, latin: String?, count: Int, target: Int?, onTap: () -> Unit, onWake: () -> Unit) {
-    var step by remember { mutableIntStateOf(0) }
+    var shift by remember { mutableStateOf(BurnIn.shiftAt(SystemClock.elapsedRealtime())) }
     LaunchedEffect(Unit) {
         while (true) {
-            delay(SHIFT_INTERVAL_MS)
-            step = (step + 1) % burnInShifts.size
+            delay(BurnIn.untilNext(SystemClock.elapsedRealtime()))
+            shift = BurnIn.shiftAt(SystemClock.elapsedRealtime())
         }
     }
     val tap by rememberUpdatedState(onTap)
@@ -117,7 +115,7 @@ fun DimScreen(name: String, latin: String?, count: Int, target: Int?, onTap: () 
         contentAlignment = Alignment.Center,
     ) {
         val c = Canvas432(maxWidth / 432, LocalDensity.current)
-        val (x, y) = burnInShifts[step]
+        val (x, y) = shift
         Column(Modifier.offset(c.dp(x), c.dp(y)), horizontalAlignment = Alignment.CenterHorizontally) {
             Styled(name, c.text(24, 32, FontWeight.Medium), color = DimColor)
             latin?.let { Styled(it, c.text(28, 34, FontWeight.Medium), Modifier.width(c.dp(340)), DimColor) }
