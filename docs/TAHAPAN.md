@@ -77,4 +77,4 @@ Hasil 5A, 24 Desember 2026, SM-L300, kecerahan jam paling tinggi, Tasbih, diketu
 - 5C: diuji dengan ukuran Besar dan skala huruf jam 1,3. Yang diperbaiki: jarak nama dan target di Daftar, lebar tombol Simpan, ikon tombol situs di Tentang yang hilang, dan baris terakhir rincian Riwayat yang terpotong lengkung layar.
 - 5D: satu kejadian bezel mengubah angka paling banyak satu langkah, dan sisa putaran dibuang saat berbalik arah. Daftar, Riwayat, Pengaturan, dan Detail bergulir. Bezel tidak melakukan apa pun di penghitung.
 - Belum teruji: putaran bezel dengan jari, terutama putaran cepat. Uji otomatis mengirim kejadian putaran lewat adb.
-- Belum teruji: penghitung dan layar Target tercapai saat huruf jam diperbesar, untuk empat bahasa. Jam terputus (baterai 13%) saat putaran uji itu berjalan.
+- Saat huruf jam diperbesar, ukuran huruf penghitung tetap. Hanya jarak antarbaris bacaan panjang yang bergeser beberapa piksel, tanpa ada yang terpotong. Layar Lanjutkan sesi dan Target tercapai juga muat (bahasa Indonesia).
