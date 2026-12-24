@@ -23,6 +23,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Dzikr Tally"
-include(":mobile")
-include(":wear")
+include(":app")
  
