@@ -10,6 +10,7 @@ import id.my.sageri.dzikrtally.domain.Buzz
 import id.my.sageri.dzikrtally.domain.CounterState
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.DzikirSession
+import id.my.sageri.dzikrtally.domain.Language
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.domain.TextScale
 import id.my.sageri.dzikrtally.domain.Vibration
@@ -71,6 +72,16 @@ class SettingsTest {
     }
 
     @Test
+    fun `bahasa awal mengikuti jam dan yang belum didukung memakai Inggris`() {
+        assertEquals(
+            listOf(Language.ID, Language.ID, Language.MS, Language.AR, Language.EN, Language.EN),
+            listOf("id", "in", "ms", "ar", "en", "ja").map(Language::of),
+        )
+        val fromWatch = Settings(language = Language.MS)
+        assertEquals(fromWatch, withStore { it.load(fromWatch) })
+    }
+
+    @Test
     fun `berkas kosong memberi nilai bawaan`() {
         assertEquals(Settings(), withStore { it.load() })
     }
@@ -78,7 +89,7 @@ class SettingsTest {
     @Test
     fun `pengaturan bertahan setelah dibuka ulang`() {
         val changed = Settings(
-            Vibration.STRONG, 40, false, 30, 10_000, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
+            Language.AR, true, Vibration.STRONG, 40, false, 30, 10_000, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
         )
         withStore { it.save(changed) }
         assertEquals(changed, withStore { it.load() })

@@ -6,7 +6,31 @@ enum class Accent { EMERALD, BLUE, PURPLE, GOLD, WHITE }
 
 enum class TextScale { SMALL, MEDIUM, LARGE }
 
+/** Angka tetap 0-9 di semua bahasa, sama seperti di penghitung. */
+enum class Language(val tag: String, val nativeName: String) {
+    ID("id", "Bahasa Indonesia"),
+    EN("en", "English"),
+    MS("ms", "Bahasa Melayu"),
+    AR("ar-u-nu-latn", "العربية");
+
+    /** Latin dan arti disembunyikan di bahasa Arab. */
+    val showsReading get() = this != AR
+
+    companion object {
+        /** [code] dari sistem jam. Kode lama "in" sama dengan "id". */
+        fun of(code: String) = when (code) {
+            "id", "in" -> ID
+            "ms" -> MS
+            "ar" -> AR
+            else -> EN
+        }
+    }
+}
+
 data class Settings(
+    val language: Language = Language.ID,
+    /** Sambutan sudah selesai dan tidak ditampilkan lagi. */
+    val welcomed: Boolean = false,
     val vibration: Vibration = Vibration.MEDIUM,
     /** Getar di setiap kelipatan angka ini. */
     val multiple: Int = 33,

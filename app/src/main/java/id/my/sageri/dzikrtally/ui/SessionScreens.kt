@@ -97,7 +97,7 @@ fun DimScreen(name: String, latin: String?, count: Int, target: Int?, onTap: () 
     val tap by rememberUpdatedState(onTap)
     val wake by rememberUpdatedState(onWake)
     val label = stringResource(R.string.add_or_hold_to_wake)
-    val countText = "%d".format(count)
+    val countText = count.toString()
     BoxWithConstraints(
         Modifier.fillMaxSize().background(Color.Black)
             .pointerInput(Unit) {
@@ -156,8 +156,8 @@ fun TargetReachedScreen(
             verticalArrangement = Arrangement.spacedBy(c.dp(4)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Styled(stringResource(R.string.target_reached), c.text(34, 40, FontWeight.SemiBold))
-            Styled(progressText(name, count, target), c.text(26, 32, FontWeight.Medium), color = MaterialTheme.colorScheme.secondary)
+            Styled(stringResource(R.string.target_reached), c.text(34, 40, FontWeight.SemiBold), Modifier.lineBox(c.dp(40)))
+            Styled(progressText(name, count, target), c.text(26, 32, FontWeight.Medium), Modifier.lineBox(c.dp(32)), color = MaterialTheme.colorScheme.secondary)
         }
         Column(
             Modifier.align(Alignment.TopCenter).offset(y = c.dp(162)),
@@ -167,7 +167,8 @@ fun TargetReachedScreen(
             Pill(c, next, 320, 88, if (next.length > 18) 25 else 30, true, onNext)
             Row(horizontalArrangement = Arrangement.spacedBy(c.dp(12))) {
                 Pill(c, stringResource(R.string.repeat), 154, 88, 27, false, onRepeat)
-                Pill(c, stringResource(R.string.keep_counting), 154, 88, 27, false, onKeepCounting)
+                val keep = stringResource(R.string.keep_counting)
+                Pill(c, keep, 154, 88, if (keep.length > 9) 24 else 27, false, onKeepCounting)
             }
         }
     }
@@ -239,7 +240,7 @@ private fun SessionPage(content: @Composable BoxScope.(Canvas432) -> Unit) {
 }
 
 @Composable
-private fun Pill(
+internal fun Pill(
     c: Canvas432,
     text: String,
     width: Int,

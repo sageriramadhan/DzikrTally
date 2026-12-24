@@ -1,14 +1,14 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name" translatable="false">Dzikr Tally</string>
 
     <!-- Penghitung -->
-    <string name="of_target">dari %1$d</string>
+    <string name="of_target" tools:ignore="PluralsCandidate">dari %1$d</string>
     <string name="minus_one" translatable="false">−1</string>
     <string name="add_count">Tambah satu hitungan</string>
     <string name="subtract_count">Kurangi satu hitungan</string>
     <string name="hold_to_reset">Tahan untuk reset</string>
     <string name="choose_reading">Pilih bacaan dzikir</string>
-    <string name="toggle_meaning">Tampilkan atau sembunyikan arti</string>
+    <string name="toggle_meaning" tools:ignore="MissingTranslation">Tampilkan atau sembunyikan arti</string>
 
     <!-- Daftar dan Detail -->
     <string name="choose_dzikir">Pilih dzikir</string>
@@ -60,8 +60,8 @@
     <string name="color_gold">Emas</string>
     <string name="color_white">Putih</string>
     <string name="size_arabic">Ukuran Arab</string>
-    <string name="size_latin">Ukuran latin</string>
-    <string name="size_meaning">Ukuran arti</string>
+    <string name="size_latin" tools:ignore="MissingTranslation">Ukuran latin</string>
+    <string name="size_meaning" tools:ignore="MissingTranslation">Ukuran arti</string>
     <string name="size_small">Kecil</string>
     <string name="size_medium">Sedang</string>
     <string name="size_large">Besar</string>
@@ -71,16 +71,46 @@
     <!-- Sesi -->
     <string name="add_or_hold_to_wake">Tambah satu hitungan, tahan atau geser ke atas untuk menerangkan layar</string>
     <string name="target_reached">Target tercapai</string>
-    <string name="progress_with_target">%1$s %2$d dari %3$d</string>
-    <string name="progress_free">%1$s %2$d</string>
+    <string name="progress_with_target" tools:ignore="PluralsCandidate">%1$s %2$d dari %3$d</string>
+    <string name="progress_free" tools:ignore="PluralsCandidate">%1$s %2$d</string>
     <string name="continue_with">Lanjut %1$s</string>
     <string name="repeat">Ulangi</string>
     <string name="keep_counting">Teruskan</string>
     <string name="still_counting">Masih ingin berdzikir?</string>
     <string name="yes">Ya</string>
     <string name="no">Tidak</string>
-    <string name="closing_in">Keluar otomatis\n%1$d detik lagi</string>
+    <string name="closing_in" tools:ignore="PluralsCandidate">Keluar otomatis\n%1$d detik lagi</string>
     <string name="session_saved">Sesi tersimpan</string>
     <string name="resume_session">Lanjutkan</string>
     <string name="start_over">Mulai baru</string>
+
+    <!-- Sambutan dan Panduan. Dua baris pertama tampil sebelum bahasa dipilih. -->
+    <string name="choose_language_id" translatable="false">Pilih bahasa</string>
+    <string name="choose_language_en" translatable="false">Choose language</string>
+    <string name="welcome_greeting">Assalamu‘alaikum</string>
+    <string name="welcome_title">Selamat datang di Dzikr Tally</string>
+    <string name="welcome_start">Mulai</string>
+    <string name="glance_title">Sekilas pandang</string>
+    <string name="glance_1">Hitung dzikir langsung dari pergelangan tangan</string>
+    <string name="glance_2">10 bacaan lengkap: Arab, latin, dan arti</string>
+    <string name="glance_3">Riwayat 14 hari terakhir</string>
+    <string name="welcome_next">Lanjut</string>
+    <string name="howto_title">Cara pakai</string>
+    <string name="howto_1">Ketuk layar untuk menambah hitungan</string>
+    <string name="howto_2">Ketuk nama dzikir untuk mengganti bacaan</string>
+    <string name="howto_wake">Geser ke atas saat layar redup</string>
+    <string name="welcome_go">Berdzikir</string>
+
+    <!-- Bahasa, Panduan, dan Tentang -->
+    <string name="site" translatable="false">sageri.my.id</string>
+    <string name="author" translatable="false">Sageri Fikri Ramadhan</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_guide">Panduan</string>
+    <string name="settings_guide_hint">Lihat cara pakai</string>
+    <string name="settings_about">Tentang aplikasi</string>
+    <string name="about">Tentang</string>
+    <string name="version">Versi %1$s</string>
+    <string name="made_by">Dibuat oleh</string>
+    <string name="opened_on_phone">Dibuka di ponsel</string>
+    <string name="phone_unavailable">Ponsel tidak terhubung</string>
 </resources>

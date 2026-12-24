@@ -12,9 +12,11 @@ import id.my.sageri.dzikrtally.domain.Buzz
 import id.my.sageri.dzikrtally.domain.CounterState
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.DzikirSession
+import id.my.sageri.dzikrtally.domain.Language
 import id.my.sageri.dzikrtally.domain.SessionFlow
 import id.my.sageri.dzikrtally.domain.Settings
 import java.time.LocalDate
+import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -66,7 +68,7 @@ class DzikrTallyApplication : Application() {
         scope.launch {
             val catalog = assets.open("dzikir.json").bufferedReader().use { it.readText() }
                 .let(DzikirCatalog::parse)
-            _settings.value = settingsStore.load()
+            _settings.value = settingsStore.load(Settings(language = Language.of(Locale.getDefault().language)))
             val session = DzikirSession(
                 catalog = catalog,
                 initial = store.load(),

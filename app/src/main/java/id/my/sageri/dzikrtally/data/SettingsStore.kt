@@ -12,10 +12,11 @@ import kotlinx.coroutines.flow.first
 class SettingsStore(private val dataStore: DataStore<Preferences>) {
 
     /** Nilai yang tidak dikenal kembali ke bawaan. */
-    suspend fun load(): Settings {
+    suspend fun load(default: Settings = Settings()): Settings {
         val prefs = dataStore.data.first()
-        val default = Settings()
         return Settings(
+            language = prefs[LANGUAGE].toEnum(default.language),
+            welcomed = prefs[WELCOMED] ?: default.welcomed,
             vibration = prefs[VIBRATION].toEnum(default.vibration),
             multiple = prefs[MULTIPLE]?.takeIf { it in Settings.MULTIPLE_RANGE } ?: default.multiple,
             changeCue = prefs[CHANGE_CUE] ?: default.changeCue,
@@ -30,6 +31,8 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
 
     suspend fun save(settings: Settings) {
         dataStore.edit { prefs ->
+            prefs[LANGUAGE] = settings.language.name
+            prefs[WELCOMED] = settings.welcomed
             prefs[VIBRATION] = settings.vibration.name
             prefs[MULTIPLE] = settings.multiple
             prefs[CHANGE_CUE] = settings.changeCue
@@ -46,6 +49,8 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         enumValues<E>().find { it.name == this } ?: default
 
     private companion object {
+        val LANGUAGE = stringPreferencesKey("language")
+        val WELCOMED = booleanPreferencesKey("welcomed")
         val VIBRATION = stringPreferencesKey("vibration")
         val MULTIPLE = intPreferencesKey("multiple")
         val CHANGE_CUE = booleanPreferencesKey("change_cue")

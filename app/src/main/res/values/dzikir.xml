@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Isi harus sama dengan data/dzikir.json, dijaga oleh DzikirContentTest. -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="name_bebas">Dzikir bebas</string>
     <string name="name_istigfar">Istigfar</string>
-    <string name="latin_istigfar">Astaghfirullahal ‘azhim</string>
-    <string name="meaning_istigfar">Aku memohon ampun kepada Allah Yang Mahaagung</string>
+    <string name="latin_istigfar" tools:ignore="MissingTranslation">Astaghfirullahal ‘azhim</string>
+    <string name="meaning_istigfar" tools:ignore="MissingTranslation">Aku memohon ampun kepada Allah Yang Mahaagung</string>
     <string name="name_tasbih">Tasbih</string>
-    <string name="latin_tasbih">Subhanallah</string>
-    <string name="meaning_tasbih">Mahasuci Allah</string>
+    <string name="latin_tasbih" tools:ignore="MissingTranslation">Subhanallah</string>
+    <string name="meaning_tasbih" tools:ignore="MissingTranslation">Mahasuci Allah</string>
     <string name="name_tahmid">Tahmid</string>
-    <string name="latin_tahmid">Alhamdulillah</string>
-    <string name="meaning_tahmid">Segala puji bagi Allah</string>
+    <string name="latin_tahmid" tools:ignore="MissingTranslation">Alhamdulillah</string>
+    <string name="meaning_tahmid" tools:ignore="MissingTranslation">Segala puji bagi Allah</string>
     <string name="name_takbir">Takbir</string>
-    <string name="latin_takbir">Allahu Akbar</string>
-    <string name="meaning_takbir">Allah Mahabesar</string>
+    <string name="latin_takbir" tools:ignore="MissingTranslation">Allahu Akbar</string>
+    <string name="meaning_takbir" tools:ignore="MissingTranslation">Allah Mahabesar</string>
     <string name="name_tahlil">Tahlil</string>
-    <string name="latin_tahlil">La ilaha illallah</string>
-    <string name="meaning_tahlil">Tiada tuhan selain Allah</string>
+    <string name="latin_tahlil" tools:ignore="MissingTranslation">La ilaha illallah</string>
+    <string name="meaning_tahlil" tools:ignore="MissingTranslation">Tiada tuhan selain Allah</string>
     <string name="name_hauqalah">Hauqalah</string>
-    <string name="latin_hauqalah">La haula wa la quwwata illa billah</string>
-    <string name="meaning_hauqalah">Tiada daya dan kekuatan kecuali dengan pertolongan Allah</string>
+    <string name="latin_hauqalah" tools:ignore="MissingTranslation">La haula wa la quwwata illa billah</string>
+    <string name="meaning_hauqalah" tools:ignore="MissingTranslation">Tiada daya dan kekuatan kecuali dengan pertolongan Allah</string>
     <string name="name_tasbih_gabungan">Tasbih Gabungan</string>
-    <string name="latin_tasbih_gabungan">Subhanallahi wa bihamdihi, subhanallahil ‘azhim</string>
-    <string name="meaning_tasbih_gabungan">Mahasuci Allah dan segala puji bagi-Nya, Mahasuci Allah Yang Mahaagung</string>
+    <string name="latin_tasbih_gabungan" tools:ignore="MissingTranslation">Subhanallahi wa bihamdihi, subhanallahil ‘azhim</string>
+    <string name="meaning_tasbih_gabungan" tools:ignore="MissingTranslation">Mahasuci Allah dan segala puji bagi-Nya, Mahasuci Allah Yang Mahaagung</string>
     <string name="name_shalawat">Shalawat Nabi</string>
-    <string name="latin_shalawat">Allahumma shalli ‘ala sayyidina Muhammad</string>
-    <string name="meaning_shalawat">Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad</string>
+    <string name="latin_shalawat" tools:ignore="MissingTranslation">Allahumma shalli ‘ala sayyidina Muhammad</string>
+    <string name="meaning_shalawat" tools:ignore="MissingTranslation">Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad</string>
     <string name="name_nabi_yunus">Dzikir Nabi Yunus</string>
-    <string name="latin_nabi_yunus">La ilaha illa anta subhanaka inni kuntu minazh zhalimin</string>
-    <string name="meaning_nabi_yunus">Tiada tuhan selain Engkau, Mahasuci Engkau, sungguh aku termasuk orang yang zalim</string>
+    <string name="latin_nabi_yunus" tools:ignore="MissingTranslation">La ilaha illa anta subhanaka inni kuntu minazh zhalimin</string>
+    <string name="meaning_nabi_yunus" tools:ignore="MissingTranslation">Tiada tuhan selain Engkau, Mahasuci Engkau, sungguh aku termasuk orang yang zalim</string>
     <string name="name_hasbalah">Hasbalah</string>
-    <string name="latin_hasbalah">Hasbunallah wa ni‘mal wakil</string>
-    <string name="meaning_hasbalah">Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung</string>
+    <string name="latin_hasbalah" tools:ignore="MissingTranslation">Hasbunallah wa ni‘mal wakil</string>
+    <string name="meaning_hasbalah" tools:ignore="MissingTranslation">Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung</string>
 </resources>

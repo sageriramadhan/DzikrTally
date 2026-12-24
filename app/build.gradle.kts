@@ -34,6 +34,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     useLibrary("wear-sdk")
+    bundle {
+        // Bahasa diganti di dalam aplikasi, jadi semua bahasa harus ikut terpasang dari Play Store.
+        language { enableSplit = false }
+    }
     buildFeatures {
         compose = true
     }
@@ -50,6 +54,7 @@ dependencies {
     implementation(libs.androidx.wear.compose.material3)
     implementation(libs.androidx.wear.compose.navigation)
     implementation(libs.androidx.wear.compose.ui.tooling)
+    implementation(libs.androidx.wear.remote.interactions)
     implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.compose.ui.tooling)

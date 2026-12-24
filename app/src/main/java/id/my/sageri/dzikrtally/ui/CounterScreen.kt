@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Constraints
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
@@ -70,7 +71,7 @@ fun CounterScreen(
     onOpenList: () -> Unit,
 ) {
     val addLabel = stringResource(R.string.add_count)
-    val countText = "%d".format(count)
+    val countText = count.toString()
     BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         val c = Canvas432(maxWidth / 432, LocalDensity.current)
         if (target != null) ProgressRing(count.toFloat() / target)
@@ -103,7 +104,10 @@ fun CounterScreen(
                     .semantics { contentDescription = subtractLabel },
                 contentAlignment = Alignment.Center,
             ) {
-                Styled(stringResource(R.string.minus_one), c.text(32, 40, FontWeight.SemiBold))
+                Styled(
+                    stringResource(R.string.minus_one),
+                    c.text(32, 40, FontWeight.SemiBold).copy(textDirection = TextDirection.Ltr),
+                )
             }
             Box(shape.holdToReset(onReset), contentAlignment = Alignment.Center) {
                 Icon(painterResource(R.drawable.ic_reset), null, Modifier.size(c.dp(38)), MaterialTheme.colorScheme.onSurface)
@@ -173,22 +177,27 @@ private fun ShortContent(c: Canvas432, dzikir: Dzikir, countText: String, target
     val text = textOf(dzikir.id)
     val colors = MaterialTheme.colorScheme
     val scale = LocalReadingScale.current
-    val arabicLine = scaled(52, scale.arabic)
-    val latinLine = scaled(32, scale.latin)
-    val meaningLine = scaled(30, scale.meaning)
+    val reading = LocalShowsReading.current
+    // Tanpa latin dan arti, teks Arab dan angka mendapat tempatnya.
+    val arabicSize = if (reading) 38 else 50
+    val arabicLine = scaled(if (reading) 52 else 68, scale.arabic)
+    val latinLine = if (reading) scaled(32, scale.latin) else 0
+    val meaningLine = if (reading) scaled(30, scale.meaning) else 0
     // Tinggi bacaan dan angka selalu sama supaya tidak menyentuh tombol. Bacaan besar mengecilkan angka.
     val spare = 212 - arabicLine - latinLine - meaningLine
-    val countLine = (spare - 10).coerceAtMost(88)
+    val countLine = (spare - 10).coerceAtMost(if (reading) 88 else 112)
     Column(Modifier.fillMaxWidth().offset(y = c.dp(64)), horizontalAlignment = Alignment.CenterHorizontally) {
         ArabicText(
-            dzikir.arabic, c.text(scaled(38, scale.arabic), arabicLine, FontWeight.Medium), colors.secondary,
+            dzikir.arabic, c.text(scaled(arabicSize, scale.arabic), arabicLine, FontWeight.Medium), colors.secondary,
             Modifier.lineBox(c.dp(arabicLine)),
         )
-        Styled(stringResource(text.latin), c.text(scaled(28, scale.latin), latinLine, FontWeight.SemiBold))
-        Styled(
-            stringResource(text.meaning), c.text(scaled(24, scale.meaning), meaningLine, FontWeight.Medium),
-            color = colors.onSurfaceVariant,
-        )
+        if (reading) {
+            Styled(stringResource(text.latin), c.text(scaled(28, scale.latin), latinLine, FontWeight.SemiBold))
+            Styled(
+                stringResource(text.meaning), c.text(scaled(24, scale.meaning), meaningLine, FontWeight.Medium),
+                color = colors.onSurfaceVariant,
+            )
+        }
         CountText(
             countText, c.text(countLine * 96 / 88, countLine, FontWeight.SemiBold),
             Modifier.padding(top = c.dp(spare - countLine)).lineBox(c.dp(countLine)),
@@ -202,10 +211,18 @@ private val growthSteps = listOf(1f, 0.75f, 0.5f, 0.25f, 0f)
 
 private class LongStyles(val arabic: TextStyle, val latin: TextStyle, val meaning: TextStyle)
 
-private fun longStyles(c: Canvas432, scale: ReadingScale) = LongStyles(
-    arabic = c.text(scaled(29, scale.arabic), scaled(43, scale.arabic), FontWeight.Medium),
+private fun longStyles(c: Canvas432, scale: ReadingScale, reading: Boolean) = LongStyles(
+    arabic = c.text(
+        scaled(if (reading) 29 else 38, scale.arabic), scaled(if (reading) 43 else 56, scale.arabic), FontWeight.Medium,
+    ),
     latin = c.text(scaled(23, scale.latin), scaled(27, scale.latin), FontWeight.SemiBold),
     meaning = c.text(scaled(25, scale.meaning), scaled(32, scale.meaning), FontWeight.Medium),
+)
+
+@Composable
+private fun Modifier.toggleMeaning(onClick: () -> Unit) = clickable(
+    interactionSource = null, indication = null, role = Role.Button,
+    onClickLabel = stringResource(R.string.toggle_meaning), onClick = onClick,
 )
 
 private fun scaled(size: Int, scale: Float) = (size * scale).roundToInt()
@@ -224,16 +241,20 @@ private fun LongContent(
     val meaning = stringResource(text.meaning)
     val latin = stringResource(text.latin)
     val wanted = LocalReadingScale.current
+    val reading = LocalShowsReading.current
+    val arabicWidth = if (reading) 280 else 310
     // Ukuran Besar mendapat tempat tambahan dari angka.
-    val extra = if (maxOf(wanted.arabic, wanted.latin, wanted.meaning) > 1f) 24 else 0
+    val extra = if (reading && maxOf(wanted.arabic, wanted.latin, wanted.meaning) > 1f) 24 else 0
     val area = 142 + extra
     val measurer = rememberTextMeasurer()
-    val styles = remember(dzikir.id, latin, meaning, wanted, c.dp(1)) {
+    val styles = remember(dzikir.id, latin, meaning, wanted, reading, c.dp(1)) {
         fun height(content: String, style: TextStyle, width: Int) =
             measurer.measure(content, style, constraints = Constraints(maxWidth = c.px(width))).size.height
-        growthSteps.map { longStyles(c, wanted.limitGrowth(it)) }.let { sizes ->
+        growthSteps.map { longStyles(c, wanted.limitGrowth(it), reading) }.let { sizes ->
             sizes.firstOrNull {
-                height(dzikir.arabic, arabicStyle(it.arabic), 280) + height(latin, BaseTextStyle.merge(it.latin), 330) <= c.px(area) &&
+                val arabic = height(dzikir.arabic, arabicStyle(it.arabic), arabicWidth)
+                if (!reading) arabic <= c.px(area)
+                else arabic + height(latin, BaseTextStyle.merge(it.latin), 330) <= c.px(area) &&
                     height(meaning, BaseTextStyle.merge(it.meaning), 310) <= c.px(area)
             } ?: sizes.last()
         }
@@ -249,18 +270,15 @@ private fun LongContent(
     Box(Modifier.fillMaxSize()) {
         Column(
             Modifier.align(Alignment.TopCenter).offset(y = c.dp(68)).size(c.dp(330), c.dp(area))
-                .clickable(
-                    interactionSource = null, indication = null, role = Role.Button,
-                    onClickLabel = stringResource(R.string.toggle_meaning), onClick = onToggleMeaning,
-                ),
+                .then(if (reading) Modifier.toggleMeaning(onToggleMeaning) else Modifier),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (showMeaning) {
                 Styled(meaning, styles.meaning, modifier = Modifier.width(c.dp(310)))
             } else {
-                ArabicText(dzikir.arabic, styles.arabic, colors.secondary, Modifier.width(c.dp(280)))
-                Styled(latin, styles.latin)
+                ArabicText(dzikir.arabic, styles.arabic, colors.secondary, Modifier.width(c.dp(arabicWidth)))
+                if (reading) Styled(latin, styles.latin)
             }
         }
         Column(Modifier.fillMaxWidth().offset(y = c.dp(214 + extra)), horizontalAlignment = Alignment.CenterHorizontally) {

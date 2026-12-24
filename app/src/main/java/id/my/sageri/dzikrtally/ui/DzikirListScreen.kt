@@ -83,7 +83,7 @@ fun DzikirListScreen(
                     ),
                 ) {
                     Text(stringResource(nameOf(id)), Modifier.weight(1f), style = BaseTextStyle.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold))
-                    targetOf(id)?.let { Text("%d".format(it), style = BaseTextStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) }
+                    targetOf(id)?.let { Text(it.toString(), style = BaseTextStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) }
                 }
             }
         }

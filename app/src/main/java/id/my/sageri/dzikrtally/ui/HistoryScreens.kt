@@ -70,7 +70,7 @@ fun HistoryScreen(history: History, today: () -> Long, onBack: () -> Unit, onDay
                     ),
                 ) {
                     Styled(dayLabel(day, now), rowStyle, Modifier.weight(1f))
-                    CountText("%d".format(kept.total(day)), rowStyle.copy(fontSize = 14.sp), color = colors.secondary)
+                    CountText(kept.total(day).toString(), rowStyle.copy(fontSize = 14.sp), color = colors.secondary)
                 }
             }
             item { Note(stringResource(R.string.history_expiry)) }
@@ -86,7 +86,7 @@ fun HistoryDayScreen(day: Long, history: History, order: List<String>, today: ()
     BackList(dayLabel(day, currentDay(today)), onBack) {
         item {
             CountText(
-                "%d".format(history.total(day)),
+                history.total(day).toString(),
                 TextStyle(fontSize = 30.sp, lineHeight = 30.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center),
                 Modifier.fillMaxWidth(),
             )
@@ -98,18 +98,22 @@ fun HistoryDayScreen(day: Long, history: History, order: List<String>, today: ()
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Styled(stringResource(nameOf(id)), rowStyle.copy(fontWeight = FontWeight.Medium), Modifier.weight(1f))
-                CountText("%d".format(counts.getValue(id)), rowStyle, color = colors.secondary)
+                CountText(counts.getValue(id).toString(), rowStyle, color = colors.secondary)
             }
         }
     }
 }
 
 @Composable
-internal fun BackList(title: String, onBack: () -> Unit, content: TransformingLazyColumnScope.() -> Unit) {
+internal fun BackList(title: String, onBack: () -> Unit, content: TransformingLazyColumnScope.() -> Unit) =
+    ScrollList({ BackHeader(title, onBack, Modifier.fillMaxWidth()) }, content)
+
+@Composable
+internal fun ScrollList(header: @Composable () -> Unit, content: TransformingLazyColumnScope.() -> Unit) {
     val state = rememberTransformingLazyColumnState()
     ScreenScaffold(scrollState = state) { padding ->
         TransformingLazyColumn(state = state, contentPadding = padding) {
-            item { BackHeader(title, onBack, Modifier.fillMaxWidth()) }
+            item { header() }
             content()
         }
     }

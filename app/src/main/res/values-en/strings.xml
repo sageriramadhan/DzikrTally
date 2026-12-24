@@ -1,0 +1,140 @@
+<!-- Dibuat dari data/teks-antarmuka.json. Belum diperiksa penutur asli. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Nama dzikir -->
+    <string name="name_bebas">Free dhikr</string>
+    <string name="name_istigfar">Istighfar</string>
+    <string name="name_tasbih">Tasbih</string>
+    <string name="name_tahmid">Tahmid</string>
+    <string name="name_takbir">Takbir</string>
+    <string name="name_tahlil">Tahlil</string>
+    <string name="name_hauqalah">Hawqala</string>
+    <string name="name_tasbih_gabungan">Combined Tasbih</string>
+    <string name="name_shalawat">Salawat</string>
+    <string name="name_nabi_yunus">Dhikr of Yunus</string>
+    <string name="name_hasbalah">Hasbala</string>
+    <!-- Bacaan latin -->
+    <string name="latin_istigfar">Astaghfirullah al-‘Azim</string>
+    <string name="latin_tasbih">Subhan Allah</string>
+    <string name="latin_tahmid">Alhamdulillah</string>
+    <string name="latin_takbir">Allahu Akbar</string>
+    <string name="latin_tahlil">La ilaha illa Allah</string>
+    <string name="latin_hauqalah">La hawla wa la quwwata illa billah</string>
+    <string name="latin_tasbih_gabungan">Subhan Allahi wa bihamdihi, Subhan Allahil-‘Azim</string>
+    <string name="latin_shalawat">Allahumma salli ‘ala sayyidina Muhammad</string>
+    <string name="latin_nabi_yunus">La ilaha illa anta, subhanaka, inni kuntu minaz-zalimin</string>
+    <string name="latin_hasbalah">Hasbunallahu wa ni‘mal-wakil</string>
+    <!-- Arti -->
+    <string name="meaning_istigfar">I seek forgiveness from Allah, the Magnificent</string>
+    <string name="meaning_tasbih">Glory be to Allah</string>
+    <string name="meaning_tahmid">All praise is due to Allah</string>
+    <string name="meaning_takbir">Allah is the Greatest</string>
+    <string name="meaning_tahlil">There is no god but Allah</string>
+    <string name="meaning_hauqalah">There is no power and no strength except through Allah</string>
+    <string name="meaning_tasbih_gabungan">Glory and praise be to Allah, glory be to Allah, the Magnificent</string>
+    <string name="meaning_shalawat">O Allah, send blessings upon our master Muhammad</string>
+    <string name="meaning_nabi_yunus">There is no god but You. Glory be to You; I was indeed among the wrongdoers</string>
+    <string name="meaning_hasbalah">Allah is sufficient for us, and He is the best Protector</string>
+    <!-- Penghitung, Daftar, dan Detail -->
+    <string name="of_target" tools:ignore="PluralsCandidate">of %1$d</string>
+    <string name="choose_dzikir">Choose dhikr</string>
+    <string name="target">Target</string>
+    <string name="target_optional">Suggested target</string>
+    <string name="start">Start</string>
+    <!-- Sesi -->
+    <string name="target_reached">Target reached</string>
+    <string name="progress_with_target" tools:ignore="PluralsCandidate">%1$s %2$d of %3$d</string>
+    <string name="progress_free" tools:ignore="PluralsCandidate">%1$s %2$d</string>
+    <string name="continue_with">Next: %1$s</string>
+    <string name="repeat">Repeat</string>
+    <string name="keep_counting">Keep going</string>
+    <string name="still_counting">Still making dhikr?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="closing_in" tools:ignore="PluralsCandidate">Closing in\n%1$d s</string>
+    <string name="session_saved">Session saved</string>
+    <string name="resume_session">Resume</string>
+    <string name="start_over">Start over</string>
+    <!-- Sambutan dan Panduan -->
+    <string name="welcome_greeting">Assalamu alaikum</string>
+    <string name="welcome_title">Welcome to Dzikr Tally</string>
+    <string name="welcome_start">Start</string>
+    <string name="glance_title">At a glance</string>
+    <string name="glance_1">Count your dhikr right on your wrist</string>
+    <string name="glance_2">10 dhikr with Arabic, reading and meaning</string>
+    <string name="glance_3">Last 14 days of history</string>
+    <string name="welcome_next">Next</string>
+    <string name="howto_title">How to use</string>
+    <string name="howto_1">Tap the screen to add a count</string>
+    <string name="howto_2">Tap the dhikr name to change it</string>
+    <string name="howto_wake">Swipe up when the screen dims</string>
+    <string name="welcome_go">Begin</string>
+    <!-- Riwayat -->
+    <string name="history">History</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="total_count">total count</string>
+    <string name="history_expiry">Deleted automatically after 14 days</string>
+    <string name="history_empty">No history yet</string>
+    <string name="history_empty_hint">Your counts will appear here.</string>
+    <!-- Pengaturan: menu -->
+    <string name="settings">Settings</string>
+    <string name="settings_dzikir">Dhikr</string>
+    <string name="settings_dzikir_hint">Vibration and session</string>
+    <string name="settings_display">Display</string>
+    <string name="settings_display_hint">Color and text</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_guide">Guide</string>
+    <string name="settings_guide_hint">See how to use</string>
+    <string name="settings_about">About the app</string>
+    <!-- Pengaturan: Dzikir -->
+    <string name="vibration">Vibration strength</string>
+    <string name="vibration_light">Light</string>
+    <string name="vibration_medium">Medium</string>
+    <string name="vibration_strong">Strong</string>
+    <string name="vibrate_every">Vibrate at count</string>
+    <string name="custom">Custom</string>
+    <string name="vibrate_every_title">Vibrate every</string>
+    <string name="or_turn_bezel">or turn the bezel</string>
+    <string name="save">Save</string>
+    <string name="change_cue">Dhikr change cue</string>
+    <string name="off">Off</string>
+    <string name="on">On</string>
+    <string name="dim_after">Dim after</string>
+    <string name="seconds_value">%1$s seconds</string>
+    <string name="idle_limit">Inactivity limit</string>
+    <string name="idle_30s">30 seconds</string>
+    <string name="idle_1m">1 minute</string>
+    <!-- Pengaturan: Tampilan -->
+    <string name="color">Color</string>
+    <string name="color_emerald">Emerald green</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_gold">Gold</string>
+    <string name="color_white">White</string>
+    <string name="size_arabic">Arabic size</string>
+    <string name="size_latin">Transliteration size</string>
+    <string name="size_meaning">Meaning size</string>
+    <string name="size_small">Small</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_large">Large</string>
+    <!-- Tentang -->
+    <string name="about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="made_by">Made by</string>
+    <string name="opened_on_phone">Opened on phone</string>
+    <string name="phone_unavailable">Phone not connected</string>
+    <!-- Label pembaca layar -->
+    <string name="add_count">Add one count</string>
+    <string name="subtract_count">Subtract one count</string>
+    <string name="hold_to_reset">Hold to reset</string>
+    <string name="choose_reading">Choose a dhikr</string>
+    <string name="toggle_meaning">Show or hide the meaning</string>
+    <string name="add_or_hold_to_wake">Add one count, hold or swipe up to brighten the screen</string>
+    <string name="open_detail">Open details</string>
+    <string name="back">Back</string>
+    <string name="decrease_target">Decrease target</string>
+    <string name="increase_target">Increase target</string>
+    <string name="adjust_target_with_bezel">Adjust target with the bezel</string>
+    <string name="decrease">Decrease</string>
+    <string name="increase">Increase</string>
+</resources>

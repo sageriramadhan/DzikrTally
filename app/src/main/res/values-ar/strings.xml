@@ -1,0 +1,115 @@
+<!-- Dibuat dari data/teks-antarmuka.json. Belum diperiksa penutur asli. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Nama dzikir -->
+    <string name="name_bebas">ذكر حر</string>
+    <string name="name_istigfar">الاستغفار</string>
+    <string name="name_tasbih">التسبيح</string>
+    <string name="name_tahmid">التحميد</string>
+    <string name="name_takbir">التكبير</string>
+    <string name="name_tahlil">التهليل</string>
+    <string name="name_hauqalah">الحوقلة</string>
+    <string name="name_tasbih_gabungan">التسبيح مع الحمد</string>
+    <string name="name_shalawat">الصلاة على النبي</string>
+    <string name="name_nabi_yunus">دعاء ذي النون</string>
+    <string name="name_hasbalah">الحسبلة</string>
+    <!-- Penghitung, Daftar, dan Detail -->
+    <string name="of_target" tools:ignore="PluralsCandidate">من %1$d</string>
+    <string name="choose_dzikir">اختر الذكر</string>
+    <string name="target">الهدف</string>
+    <string name="target_optional">هدف مقترح</string>
+    <string name="start">ابدأ</string>
+    <!-- Sesi -->
+    <string name="target_reached">اكتمل الهدف</string>
+    <string name="progress_with_target" tools:ignore="PluralsCandidate">%1$s %2$d من %3$d</string>
+    <string name="progress_free" tools:ignore="PluralsCandidate">%1$s %2$d</string>
+    <string name="continue_with">التالي: %1$s</string>
+    <string name="repeat">إعادة</string>
+    <string name="keep_counting">متابعة</string>
+    <string name="still_counting">هل تواصل الذكر؟</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="closing_in" tools:ignore="PluralsCandidate">إغلاق تلقائي\nخلال %1$d ث</string>
+    <string name="session_saved">تم حفظ الجلسة</string>
+    <string name="resume_session">استئناف</string>
+    <string name="start_over">بدء من جديد</string>
+    <!-- Sambutan dan Panduan -->
+    <string name="welcome_greeting">السلام عليكم</string>
+    <string name="welcome_title">مرحبًا بك في Dzikr Tally</string>
+    <string name="welcome_start">ابدأ</string>
+    <string name="glance_title">نظرة سريعة</string>
+    <string name="glance_1">عُدّ أذكارك من معصمك مباشرة</string>
+    <string name="glance_2">عشرة أذكار جاهزة للتسبيح</string>
+    <string name="glance_3">سجل آخر 14 يومًا</string>
+    <string name="welcome_next">التالي</string>
+    <string name="howto_title">طريقة الاستخدام</string>
+    <string name="howto_1">اضغط على الشاشة لزيادة العدد</string>
+    <string name="howto_2">اضغط على اسم الذكر لتغييره</string>
+    <string name="howto_wake">اسحب لأعلى عند خفوت الشاشة</string>
+    <string name="welcome_go">ابدأ الذكر</string>
+    <!-- Riwayat -->
+    <string name="history">السجل</string>
+    <string name="today">اليوم</string>
+    <string name="yesterday">أمس</string>
+    <string name="total_count">إجمالي العدد</string>
+    <string name="history_expiry">يُحذف تلقائيًا بعد 14 يومًا</string>
+    <string name="history_empty">لا يوجد سجل بعد</string>
+    <string name="history_empty_hint">ستظهر أعدادك هنا.</string>
+    <!-- Pengaturan: menu -->
+    <string name="settings">الإعدادات</string>
+    <string name="settings_dzikir">الذكر</string>
+    <string name="settings_dzikir_hint">الاهتزاز والجلسة</string>
+    <string name="settings_display">العرض</string>
+    <string name="settings_display_hint">اللون والخط</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_guide">الدليل</string>
+    <string name="settings_guide_hint">عرض طريقة الاستخدام</string>
+    <string name="settings_about">حول التطبيق</string>
+    <!-- Pengaturan: Dzikir -->
+    <string name="vibration">قوة الاهتزاز</string>
+    <string name="vibration_light">خفيف</string>
+    <string name="vibration_medium">متوسط</string>
+    <string name="vibration_strong">قوي</string>
+    <string name="vibrate_every">الاهتزاز عند العدد</string>
+    <string name="custom">مخصص</string>
+    <string name="vibrate_every_title">اهتزاز كل</string>
+    <string name="or_turn_bezel">أو أدِر الإطار</string>
+    <string name="save">حفظ</string>
+    <string name="change_cue">تنبيه تغيير الذكر</string>
+    <string name="off">إيقاف</string>
+    <string name="on">تشغيل</string>
+    <string name="dim_after">مهلة التعتيم</string>
+    <string name="seconds_value">%1$s ثانية</string>
+    <string name="idle_limit">مهلة عدم النشاط</string>
+    <string name="idle_30s">30 ثانية</string>
+    <string name="idle_1m">دقيقة واحدة</string>
+    <!-- Pengaturan: Tampilan -->
+    <string name="color">اللون</string>
+    <string name="color_emerald">أخضر زمردي</string>
+    <string name="color_blue">أزرق</string>
+    <string name="color_purple">بنفسجي</string>
+    <string name="color_gold">ذهبي</string>
+    <string name="color_white">أبيض</string>
+    <string name="size_arabic">حجم النص العربي</string>
+    <string name="size_small">صغير</string>
+    <string name="size_medium">متوسط</string>
+    <string name="size_large">كبير</string>
+    <!-- Tentang -->
+    <string name="about">حول</string>
+    <string name="version">الإصدار %1$s</string>
+    <string name="made_by">من إعداد</string>
+    <string name="opened_on_phone">تم الفتح على الهاتف</string>
+    <string name="phone_unavailable">الهاتف غير متصل</string>
+    <!-- Label pembaca layar -->
+    <string name="add_count">إضافة عدّة واحدة</string>
+    <string name="subtract_count">إنقاص عدّة واحدة</string>
+    <string name="hold_to_reset">اضغط مطولًا لإعادة الضبط</string>
+    <string name="choose_reading">اختيار الذكر</string>
+    <string name="add_or_hold_to_wake">إضافة عدّة واحدة، اضغط مطولًا أو اسحب لأعلى لإضاءة الشاشة</string>
+    <string name="open_detail">فتح التفاصيل</string>
+    <string name="back">رجوع</string>
+    <string name="decrease_target">تقليل الهدف</string>
+    <string name="increase_target">زيادة الهدف</string>
+    <string name="adjust_target_with_bezel">تغيير الهدف بالإطار</string>
+    <string name="decrease">تقليل</string>
+    <string name="increase">زيادة</string>
+</resources>

@@ -60,6 +60,9 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 
 ## 7. Sambutan (hanya saat pertama dibuka)
 Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 butir terisi 11, 22, lalu 33.
+- Bahasa yang disorot mengikuti bahasa jam. Jika belum didukung, Inggris.
+- Cara pakai: ketuk untuk menghitung, ketuk nama untuk mengganti bacaan, geser ke atas saat layar redup. Teks pinch baru muncul setelah pinch tersedia.
+- Sambutan dianggap selesai setelah tombol terakhir ditekan. Pertanyaan lanjut sesi muncul sesudahnya.
 
 ## 8. Riwayat
 - Total per hari, lalu rincian per dzikir. Ada tampilan untuk riwayat kosong.
@@ -90,12 +93,14 @@ Tanda ganti bacaan: nama dzikir baru tampil selama 1 detik, tanpa getaran. Ketuk
 
 Ukuran Besar mengecilkan angka supaya bacaan tidak menyentuh tombol. Bacaan panjang yang tetap tidak muat dikecilkan bertahap, paling kecil sampai ukuran Sedang. Mode redup tidak mengikuti ukuran ini.
 
-Tombol situs membuka https://sageri.my.id di ponsel, karena jam umumnya tidak punya browser.
+Tombol situs membuka https://sageri.my.id di ponsel, karena jam umumnya tidak punya browser. Hasilnya tertulis di bawah tombol: "Dibuka di ponsel" atau "Ponsel tidak terhubung".
 
 ## Bahasa
 - Versi pertama: Indonesia, Inggris, Melayu, Arab. Delapan lainnya (Thai, Tagalog, Vietnam, Mandarin sederhana, Jepang, Korea, Spanyol, Portugis Brasil) menyusul setelah diperiksa, jadi jangan bisa dipilih dulu.
 - Ejaan latin: Indonesia untuk bahasa Indonesia dan Melayu; ejaan internasional (misalnya "Subhan Allah") untuk bahasa lain.
-- Bahasa Arab: tata letak kanan ke kiri, latin dan arti disembunyikan.
+- Bahasa Arab: tata letak kanan ke kiri, latin dan arti disembunyikan, termasuk pengaturan ukurannya. Teks Arab dibuat lebih besar. Angka tetap 0-9.
+- Bahasa bisa diganti di Pengaturan tanpa membuka ulang aplikasi. Bahasa jam tidak ikut berubah.
+- Sumber semua teks: `data/teks-antarmuka.json`. Unit test menjaga isi aplikasi tetap sama dengan berkas itu.
 
 ## Layar awal
 Pertama kali: Dzikir bebas. Berikutnya: dzikir terakhir yang dipakai.

@@ -94,8 +94,10 @@ fun DetailScreen(
         ) {
             BackHeader(stringResource(text.name), onBack, Modifier.width(132.dp))
             ArabicText(dzikir.arabic, TextStyle(fontSize = 20.sp * scale.arabic, lineHeight = 36.sp * scale.arabic), colors.onSurface, Modifier.fillMaxWidth())
-            Label(text.latin, 13.2.sp * scale.latin, 18.sp * scale.latin, FontWeight.Medium)
-            Label(text.meaning, 12.2.sp * scale.meaning, 17.sp * scale.meaning, FontWeight.Normal, color = colors.onSurfaceVariant)
+            if (LocalShowsReading.current) {
+                Label(text.latin, 13.2.sp * scale.latin, 18.sp * scale.latin, FontWeight.Medium)
+                Label(text.meaning, 12.2.sp * scale.meaning, 17.sp * scale.meaning, FontWeight.Normal, color = colors.onSurfaceVariant)
+            }
             Label(
                 if (dzikir.targetFromHadith) R.string.target else R.string.target_optional,
                 11.3.sp, 13.sp, FontWeight.Medium, Modifier.padding(top = 6.dp), colors.secondary,
@@ -141,7 +143,7 @@ private fun TargetNumber(target: Int, editing: Boolean, onToggle: () -> Unit) {
             .padding(horizontal = 6.dp),
     ) {
         Text(
-            "%d".format(target),
+            target.toString(),
             style = BaseTextStyle.merge(
                 TextStyle(fontSize = 30.sp, lineHeight = 33.sp, fontWeight = FontWeight.SemiBold, fontFeatureSettings = "tnum"),
             ),

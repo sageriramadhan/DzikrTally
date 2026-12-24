@@ -31,6 +31,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -51,6 +52,7 @@ import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.Accent
+import id.my.sageri.dzikrtally.domain.Language
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.domain.TextScale
 import id.my.sageri.dzikrtally.domain.Vibration
@@ -81,11 +83,30 @@ enum class Setting(@StringRes val title: Int, val group: SettingsGroup) {
 private class Option(val label: String, val selected: Boolean, val result: Settings?, val swatch: Color? = null)
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onGroup: (SettingsGroup) -> Unit) {
+fun SettingsScreen(
+    language: Language,
+    onBack: () -> Unit,
+    onGroup: (SettingsGroup) -> Unit,
+    onLanguage: () -> Unit,
+    onGuide: () -> Unit,
+    onAbout: () -> Unit,
+) {
     val spec = rememberTransformationSpec()
     BackList(stringResource(R.string.settings), onBack) {
         items(SettingsGroup.entries) { group ->
             SettingRow(stringResource(group.title), stringResource(group.hint), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec)) { onGroup(group) }
+        }
+        item {
+            SettingRow(stringResource(R.string.settings_language), language.nativeName, Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onLanguage)
+        }
+        item {
+            SettingRow(stringResource(R.string.settings_guide), stringResource(R.string.settings_guide_hint), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onGuide)
+        }
+        item {
+            SettingRow(
+                stringResource(R.string.settings_about), "${stringResource(R.string.app_name)} ${appVersion()}",
+                Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onAbout,
+            )
         }
     }
 }
@@ -99,9 +120,10 @@ fun SettingsGroupScreen(
     onOpen: (Setting) -> Unit,
 ) {
     val spec = rememberTransformationSpec()
+    val reading = LocalShowsReading.current
     BackList(stringResource(group.title), onBack) {
         if (group == SettingsGroup.DISPLAY) item { ReadingPreview(previewArabic) }
-        items(Setting.entries.filter { it.group == group }) { setting ->
+        items(Setting.entries.filter { it.group == group && (reading || it != Setting.LATIN && it != Setting.MEANING) }) { setting ->
             SettingRow(stringResource(setting.title), valueOf(setting, settings), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec)) { onOpen(setting) }
         }
     }
@@ -171,7 +193,7 @@ fun CustomMultipleScreen(current: Int, onBack: () -> Unit, onSave: (Int) -> Unit
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         BackHeader(stringResource(R.string.vibrate_every_title), onBack, Modifier.width(118.dp))
-        CountText("%d".format(value), TextStyle(fontSize = 49.sp, lineHeight = 52.sp, fontWeight = FontWeight.SemiBold))
+        CountText(value.toString(), TextStyle(fontSize = 49.sp, lineHeight = 52.sp, fontWeight = FontWeight.SemiBold))
         Row(horizontalArrangement = Arrangement.spacedBy(7.5.dp)) {
             RoundButton("−", R.string.decrease, 40.dp) { change(-1) }
             Button(
@@ -205,6 +227,7 @@ private fun ReadingPreview(arabic: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         ArabicText(arabic, TextStyle(fontSize = 18.8.sp * scale.arabic, lineHeight = 26.4.sp * scale.arabic), colors.secondary)
+        if (!LocalShowsReading.current) return@Column
         Styled(
             stringResource(text.latin),
             TextStyle(fontSize = 13.2.sp * scale.latin, lineHeight = 15.8.sp * scale.latin, fontWeight = FontWeight.SemiBold),
@@ -244,7 +267,7 @@ private fun SettingRow(
 
 @Composable
 private fun valueOf(setting: Setting, settings: Settings): String =
-    if (setting == Setting.MULTIPLE) "%d".format(settings.multiple)
+    if (setting == Setting.MULTIPLE) settings.multiple.toString()
     else optionsOf(setting, settings).first { it.selected }.label
 
 @Composable
@@ -258,13 +281,14 @@ private fun optionsOf(setting: Setting, s: Settings): List<Option> = when (setti
         }
         Option(stringResource(label), it == s.vibration, s.copy(vibration = it))
     }
-    Setting.MULTIPLE -> Settings.MULTIPLES.map { Option("%d".format(it), it == s.multiple, s.copy(multiple = it)) } +
+    Setting.MULTIPLE -> Settings.MULTIPLES.map { Option(it.toString(), it == s.multiple, s.copy(multiple = it)) } +
         Option(stringResource(R.string.custom), s.multiple !in Settings.MULTIPLES, null)
     Setting.CHANGE_CUE -> listOf(false to R.string.off, true to R.string.on).map { (on, label) ->
         Option(stringResource(label), on == s.changeCue, s.copy(changeCue = on))
     }
     Setting.DIM -> Settings.DIM_CHOICES_MS.map {
-        val seconds = if (it % 1_000 == 0) "%d".format(it / 1_000) else "%.1f".format(it / 1_000f)
+        val locale = LocalConfiguration.current.locales[0]
+        val seconds = if (it % 1_000 == 0) (it / 1_000).toString() else "%.1f".format(locale, it / 1_000f)
         Option(stringResource(R.string.seconds_value, seconds), it == s.dimMs, s.copy(dimMs = it))
     }
     Setting.IDLE -> listOf(30 to R.string.idle_30s, 60 to R.string.idle_1m).map { (seconds, label) ->

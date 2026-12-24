@@ -1,0 +1,140 @@
+<!-- Dibuat dari data/teks-antarmuka.json. Belum diperiksa penutur asli. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Nama dzikir -->
+    <string name="name_bebas">Zikir bebas</string>
+    <string name="name_istigfar">Istighfar</string>
+    <string name="name_tasbih">Tasbih</string>
+    <string name="name_tahmid">Tahmid</string>
+    <string name="name_takbir">Takbir</string>
+    <string name="name_tahlil">Tahlil</string>
+    <string name="name_hauqalah">Hauqalah</string>
+    <string name="name_tasbih_gabungan">Tasbih Gabungan</string>
+    <string name="name_shalawat">Selawat Nabi</string>
+    <string name="name_nabi_yunus">Zikir Nabi Yunus</string>
+    <string name="name_hasbalah">Hasbalah</string>
+    <!-- Bacaan latin -->
+    <string name="latin_istigfar">Astaghfirullahal ‘azhim</string>
+    <string name="latin_tasbih">Subhanallah</string>
+    <string name="latin_tahmid">Alhamdulillah</string>
+    <string name="latin_takbir">Allahu Akbar</string>
+    <string name="latin_tahlil">La ilaha illallah</string>
+    <string name="latin_hauqalah">La haula wa la quwwata illa billah</string>
+    <string name="latin_tasbih_gabungan">Subhanallahi wa bihamdihi, subhanallahil ‘azhim</string>
+    <string name="latin_shalawat">Allahumma shalli ‘ala sayyidina Muhammad</string>
+    <string name="latin_nabi_yunus">La ilaha illa anta subhanaka inni kuntu minazh zhalimin</string>
+    <string name="latin_hasbalah">Hasbunallah wa ni‘mal wakil</string>
+    <!-- Arti -->
+    <string name="meaning_istigfar">Aku memohon ampun kepada Allah Yang Maha Agung</string>
+    <string name="meaning_tasbih">Maha Suci Allah</string>
+    <string name="meaning_tahmid">Segala puji bagi Allah</string>
+    <string name="meaning_takbir">Allah Maha Besar</string>
+    <string name="meaning_tahlil">Tiada tuhan melainkan Allah</string>
+    <string name="meaning_hauqalah">Tiada daya dan kekuatan melainkan dengan pertolongan Allah</string>
+    <string name="meaning_tasbih_gabungan">Maha Suci Allah dan segala puji bagi-Nya, Maha Suci Allah Yang Maha Agung</string>
+    <string name="meaning_shalawat">Ya Allah, limpahkanlah rahmat ke atas junjungan kami Nabi Muhammad</string>
+    <string name="meaning_nabi_yunus">Tiada tuhan melainkan Engkau, Maha Suci Engkau, sesungguhnya aku termasuk orang yang zalim</string>
+    <string name="meaning_hasbalah">Cukuplah Allah bagi kami dan Dia sebaik-baik Pelindung</string>
+    <!-- Penghitung, Daftar, dan Detail -->
+    <string name="of_target" tools:ignore="PluralsCandidate">dari %1$d</string>
+    <string name="choose_dzikir">Pilih zikir</string>
+    <string name="target">Sasaran</string>
+    <string name="target_optional">Sasaran pilihan</string>
+    <string name="start">Mula</string>
+    <!-- Sesi -->
+    <string name="target_reached">Sasaran tercapai</string>
+    <string name="progress_with_target" tools:ignore="PluralsCandidate">%1$s %2$d dari %3$d</string>
+    <string name="progress_free" tools:ignore="PluralsCandidate">%1$s %2$d</string>
+    <string name="continue_with">Terus ke %1$s</string>
+    <string name="repeat">Ulang</string>
+    <string name="keep_counting">Teruskan</string>
+    <string name="still_counting">Masih mahu berzikir?</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="closing_in" tools:ignore="PluralsCandidate">Keluar automatik\n%1$d saat lagi</string>
+    <string name="session_saved">Sesi disimpan</string>
+    <string name="resume_session">Sambung</string>
+    <string name="start_over">Mula semula</string>
+    <!-- Sambutan dan Panduan -->
+    <string name="welcome_greeting">Assalamualaikum</string>
+    <string name="welcome_title">Selamat datang ke Dzikr Tally</string>
+    <string name="welcome_start">Mula</string>
+    <string name="glance_title">Sepintas lalu</string>
+    <string name="glance_1">Kira zikir terus dari pergelangan tangan</string>
+    <string name="glance_2">10 bacaan zikir: Arab, rumi dan makna</string>
+    <string name="glance_3">Sejarah 14 hari lepas</string>
+    <string name="welcome_next">Seterusnya</string>
+    <string name="howto_title">Cara guna</string>
+    <string name="howto_1">Ketik skrin untuk menambah kiraan</string>
+    <string name="howto_2">Ketik nama zikir untuk menukar bacaan</string>
+    <string name="howto_wake">Leret ke atas apabila skrin malap</string>
+    <string name="welcome_go">Berzikir</string>
+    <!-- Riwayat -->
+    <string name="history">Sejarah</string>
+    <string name="today">Hari ini</string>
+    <string name="yesterday">Semalam</string>
+    <string name="total_count">jumlah kiraan</string>
+    <string name="history_expiry">Dipadam automatik selepas 14 hari</string>
+    <string name="history_empty">Belum ada sejarah</string>
+    <string name="history_empty_hint">Kiraan anda akan muncul di sini.</string>
+    <!-- Pengaturan: menu -->
+    <string name="settings">Tetapan</string>
+    <string name="settings_dzikir">Zikir</string>
+    <string name="settings_dzikir_hint">Getaran dan sesi</string>
+    <string name="settings_display">Paparan</string>
+    <string name="settings_display_hint">Warna dan huruf</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_guide">Panduan</string>
+    <string name="settings_guide_hint">Lihat cara guna</string>
+    <string name="settings_about">Perihal aplikasi</string>
+    <!-- Pengaturan: Dzikir -->
+    <string name="vibration">Tahap getaran</string>
+    <string name="vibration_light">Lembut</string>
+    <string name="vibration_medium">Sederhana</string>
+    <string name="vibration_strong">Kuat</string>
+    <string name="vibrate_every">Getar pada kiraan</string>
+    <string name="custom">Tersuai</string>
+    <string name="vibrate_every_title">Getar setiap</string>
+    <string name="or_turn_bezel">atau putar bezel</string>
+    <string name="save">Simpan</string>
+    <string name="change_cue">Tanda tukar bacaan</string>
+    <string name="off">Mati</string>
+    <string name="on">Hidup</string>
+    <string name="dim_after">Masa malap</string>
+    <string name="seconds_value">%1$s saat</string>
+    <string name="idle_limit">Had tanpa aktiviti</string>
+    <string name="idle_30s">30 saat</string>
+    <string name="idle_1m">1 minit</string>
+    <!-- Pengaturan: Tampilan -->
+    <string name="color">Warna</string>
+    <string name="color_emerald">Hijau zamrud</string>
+    <string name="color_blue">Biru</string>
+    <string name="color_purple">Ungu</string>
+    <string name="color_gold">Emas</string>
+    <string name="color_white">Putih</string>
+    <string name="size_arabic">Saiz Arab</string>
+    <string name="size_latin">Saiz rumi</string>
+    <string name="size_meaning">Saiz makna</string>
+    <string name="size_small">Kecil</string>
+    <string name="size_medium">Sederhana</string>
+    <string name="size_large">Besar</string>
+    <!-- Tentang -->
+    <string name="about">Perihal</string>
+    <string name="version">Versi %1$s</string>
+    <string name="made_by">Dibuat oleh</string>
+    <string name="opened_on_phone">Dibuka di telefon</string>
+    <string name="phone_unavailable">Telefon tidak bersambung</string>
+    <!-- Label pembaca layar -->
+    <string name="add_count">Tambah satu kiraan</string>
+    <string name="subtract_count">Tolak satu kiraan</string>
+    <string name="hold_to_reset">Tahan untuk set semula</string>
+    <string name="choose_reading">Pilih bacaan zikir</string>
+    <string name="toggle_meaning">Tunjuk atau sembunyi makna</string>
+    <string name="add_or_hold_to_wake">Tambah satu kiraan, tahan atau leret ke atas untuk mencerahkan skrin</string>
+    <string name="open_detail">Buka butiran</string>
+    <string name="back">Kembali</string>
+    <string name="decrease_target">Kurangkan sasaran</string>
+    <string name="increase_target">Tambah sasaran</string>
+    <string name="adjust_target_with_bezel">Ubah sasaran dengan bezel</string>
+    <string name="decrease">Kurangkan</string>
+    <string name="increase">Tambah</string>
+</resources>
