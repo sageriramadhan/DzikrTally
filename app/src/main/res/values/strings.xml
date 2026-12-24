@@ -1,3 +1,23 @@
 <resources>
     <string name="app_name" translatable="false">Dzikr Tally</string>
+
+    <!-- Penghitung -->
+    <string name="of_target">dari %1$d</string>
+    <string name="minus_one" translatable="false">−1</string>
+    <string name="add_count">Tambah satu hitungan</string>
+    <string name="subtract_count">Kurangi satu hitungan</string>
+    <string name="hold_to_reset">Tahan untuk reset</string>
+    <string name="choose_reading">Pilih bacaan dzikir</string>
+    <string name="toggle_meaning">Tampilkan atau sembunyikan arti</string>
+
+    <!-- Daftar dan Detail -->
+    <string name="choose_dzikir">Pilih dzikir</string>
+    <string name="open_detail">Buka detail</string>
+    <string name="back">Kembali</string>
+    <string name="target">Target</string>
+    <string name="target_optional">Target pilihan</string>
+    <string name="decrease_target">Kurangi target</string>
+    <string name="increase_target">Tambah target</string>
+    <string name="adjust_target_with_bezel">Ubah target dengan bezel</string>
+    <string name="start">Mulai</string>
 </resources>

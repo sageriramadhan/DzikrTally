@@ -1,0 +1,128 @@
+{
+  "keterangan": "Disetujui pemilik aplikasi 24/12/2026, belum diperiksa ustadz. Jangan mengubah teks Arab. target_berdasar_hadits=false ditampilkan sebagai 'Target pilihan'.",
+  "urutan_tampil": [
+    "bebas",
+    "istigfar",
+    "tasbih",
+    "tahmid",
+    "takbir",
+    "tahlil",
+    "hauqalah",
+    "tasbih_gabungan",
+    "shalawat",
+    "nabi_yunus",
+    "hasbalah"
+  ],
+  "dzikir": [
+    {
+      "id": "istigfar",
+      "nama_id": "Istigfar",
+      "arab": "أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ",
+      "latin_id": "Astaghfirullahal ‘azhim",
+      "arti_id": "Aku memohon ampun kepada Allah Yang Mahaagung",
+      "target_awal": 100,
+      "target_berdasar_hadits": false,
+      "sumber": "HR. Muslim 2702 (100 kali sehari, lafal tidak ditentukan)",
+      "bacaan_panjang": true
+    },
+    {
+      "id": "tasbih",
+      "nama_id": "Tasbih",
+      "arab": "سُبْحَانَ اللّٰهِ",
+      "latin_id": "Subhanallah",
+      "arti_id": "Mahasuci Allah",
+      "target_awal": 33,
+      "target_berdasar_hadits": true,
+      "sumber": "HR. Muslim 597",
+      "bacaan_panjang": false
+    },
+    {
+      "id": "tahmid",
+      "nama_id": "Tahmid",
+      "arab": "الْحَمْدُ لِلّٰهِ",
+      "latin_id": "Alhamdulillah",
+      "arti_id": "Segala puji bagi Allah",
+      "target_awal": 33,
+      "target_berdasar_hadits": true,
+      "sumber": "HR. Muslim 597",
+      "bacaan_panjang": false
+    },
+    {
+      "id": "takbir",
+      "nama_id": "Takbir",
+      "arab": "اللّٰهُ أَكْبَرُ",
+      "latin_id": "Allahu Akbar",
+      "arti_id": "Allah Mahabesar",
+      "target_awal": 33,
+      "target_berdasar_hadits": true,
+      "sumber": "HR. Muslim 597",
+      "bacaan_panjang": false
+    },
+    {
+      "id": "tahlil",
+      "nama_id": "Tahlil",
+      "arab": "لَا إِلٰهَ إِلَّا اللّٰهُ",
+      "latin_id": "La ilaha illallah",
+      "arti_id": "Tiada tuhan selain Allah",
+      "target_awal": 100,
+      "target_berdasar_hadits": false,
+      "sumber": "HR. Bukhari 3293 (100 kali untuk lafal panjang); HR. Tirmidzi 3383",
+      "bacaan_panjang": false
+    },
+    {
+      "id": "hauqalah",
+      "nama_id": "Hauqalah",
+      "arab": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
+      "latin_id": "La haula wa la quwwata illa billah",
+      "arti_id": "Tiada daya dan kekuatan kecuali dengan pertolongan Allah",
+      "target_awal": 33,
+      "target_berdasar_hadits": false,
+      "sumber": "HR. Bukhari 6409",
+      "bacaan_panjang": true
+    },
+    {
+      "id": "tasbih_gabungan",
+      "nama_id": "Tasbih Gabungan",
+      "arab": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ سُبْحَانَ اللّٰهِ الْعَظِيْمِ",
+      "latin_id": "Subhanallahi wa bihamdihi, subhanallahil ‘azhim",
+      "arti_id": "Mahasuci Allah dan segala puji bagi-Nya, Mahasuci Allah Yang Mahaagung",
+      "target_awal": 33,
+      "target_berdasar_hadits": false,
+      "sumber": "HR. Bukhari 7563",
+      "bacaan_panjang": true
+    },
+    {
+      "id": "shalawat",
+      "nama_id": "Shalawat Nabi",
+      "arab": "اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ",
+      "latin_id": "Allahumma shalli ‘ala sayyidina Muhammad",
+      "arti_id": "Ya Allah, limpahkanlah rahmat kepada junjungan kami Nabi Muhammad",
+      "target_awal": 100,
+      "target_berdasar_hadits": false,
+      "sumber": "HR. Muslim 408",
+      "bacaan_panjang": true
+    },
+    {
+      "id": "nabi_yunus",
+      "nama_id": "Dzikir Nabi Yunus",
+      "arab": "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّيْ كُنْتُ مِنَ الظَّالِمِيْنَ",
+      "latin_id": "La ilaha illa anta subhanaka inni kuntu minazh zhalimin",
+      "arti_id": "Tiada tuhan selain Engkau, Mahasuci Engkau, sungguh aku termasuk orang yang zalim",
+      "target_awal": 33,
+      "target_berdasar_hadits": false,
+      "sumber": "QS Al-Anbiya: 87; HR. Tirmidzi 3505",
+      "bacaan_panjang": true
+    },
+    {
+      "id": "hasbalah",
+      "nama_id": "Hasbalah",
+      "arab": "حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ",
+      "latin_id": "Hasbunallah wa ni‘mal wakil",
+      "arti_id": "Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung",
+      "target_awal": 33,
+      "target_berdasar_hadits": false,
+      "sumber": "QS Ali Imran: 173; HR. Bukhari 4563",
+      "bacaan_panjang": true
+    }
+  ]
+}

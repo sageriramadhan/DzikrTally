@@ -2,8 +2,15 @@ package id.my.sageri.dzikrtally.ui.theme
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
 import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.Typography
+import id.my.sageri.dzikrtally.R
 
 // Nilai dari tabel Warna di docs/SPESIFIKASI.md.
 private val DzikrColorScheme = ColorScheme(
@@ -18,7 +25,22 @@ private val DzikrColorScheme = ColorScheme(
     onBackground = Color(0xFFF1F7F4),
 )
 
+@OptIn(ExperimentalTextApi::class)
+private fun variableFont(resId: Int, weight: FontWeight) =
+    Font(resId, weight, variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)))
+
+private val Figtree = FontFamily(
+    listOf(FontWeight.Light, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold)
+        .map { variableFont(R.font.figtree, it) },
+)
+
+val ArabicFont = FontFamily(variableFont(R.font.noto_naskh_arabic, FontWeight.Medium))
+
 @Composable
 fun DzikrTallyTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = DzikrColorScheme, content = content)
+    MaterialTheme(
+        colorScheme = DzikrColorScheme,
+        typography = Typography(defaultFontFamily = Figtree),
+        content = content,
+    )
 }
