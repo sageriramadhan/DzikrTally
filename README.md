@@ -19,13 +19,15 @@ Hitung dzikir dari pergelangan tangan. Tanpa ponsel, akun, atau internet.
 
 **[English](#english)** · **[Bahasa Indonesia](#bahasa-indonesia)**
 
+📲 **[How to install](INSTALL.md#english)** · **[Cara memasang](INSTALL.md#bahasa-indonesia)**
+
 </div>
 
 ---
 
 ## English
 
-**Contents:** [Download](#download) · [Features](#features) · [Privacy](#privacy) · [Requirements](#requirements) · [Build](#build-from-source) · [Tech stack](#tech-stack) · [Contributing](#contributing) · [Limitations](#known-limitations) · [License](#license)
+**Contents:** [Download](#download) · [Install guide](INSTALL.md#english) · [Features](#features) · [Privacy](#privacy) · [Requirements](#requirements) · [Build](#build-from-source) · [Tech stack](#tech-stack) · [Contributing](#contributing) · [Limitations](#known-limitations) · [License](#license)
 
 Dzikr Tally is a standalone digital tasbih for Wear OS. Count your dzikr right from your wrist, without a phone, an account, or internet.
 
@@ -124,7 +126,7 @@ The [Figtree](lisensi/Figtree-OFL.txt) and [Noto Naskh Arabic](lisensi/NotoNaskh
 
 ## Bahasa Indonesia
 
-**Isi:** [Unduh](#unduh) · [Fitur](#fitur) · [Privasi](#privasi) · [Yang diperlukan](#yang-diperlukan) · [Build](#build-dari-kode-sumber) · [Teknologi](#teknologi) · [Berkontribusi](#berkontribusi) · [Keterbatasan](#keterbatasan-saat-ini) · [Lisensi](#lisensi)
+**Isi:** [Unduh](#unduh) · [Panduan pemasangan](INSTALL.md#bahasa-indonesia) · [Fitur](#fitur) · [Privasi](#privasi) · [Yang diperlukan](#yang-diperlukan) · [Build](#build-dari-kode-sumber) · [Teknologi](#teknologi) · [Berkontribusi](#berkontribusi) · [Keterbatasan](#keterbatasan-saat-ini) · [Lisensi](#lisensi)
 
 Dzikr Tally adalah tasbih digital mandiri untuk Wear OS. Hitung dzikir langsung dari pergelangan tangan, tanpa ponsel, akun, atau internet.
 
