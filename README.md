@@ -71,6 +71,10 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 | `docs/` | Specification, decisions, and technical notes (Indonesian) |
 | `buku-panduan/` | User guide (PDF, Indonesian) |
 
+## Contributing
+
+**Please do not change the dzikr texts.** The Arabic text, transliteration, meaning, and targets in `data/dzikir.json` must stay as they are. If something looks wrong, [open an issue](https://github.com/sageriramadhan/DzikrTally/issues) with a source instead of editing it.
+
 ## Known limitations
 
 - **The dzikr texts and targets have not been reviewed by a religious scholar yet.** If you find a mistake, please [open an issue](https://github.com/sageriramadhan/DzikrTally/issues).
