@@ -43,7 +43,7 @@ Aplikasi ini masih versi beta. Tentunya Aplikasi ini memiliki [keterbatasannya](
 
 ### Fitur
 
-- **Ketuk di mana saja untuk menghitung.** Seluruh layar adalah dapat digunakan untuk Dzikir.
+- **Ketuk di mana saja untuk menghitung.** Seluruh layar dapat digunakan untuk Dzikir.
 - **_Haptic Feedback._** Jam bergetar di setiap kelipatan yang Anda pilih, misalnya 33, dan saat target tercapai.
 - **_Interactive Product Tour._** Saat pertama dibuka, tur singkat mengajak Anda mencoba setiap fitur secara langsung.
 - **Sepuluh dzikir dan penghitung bebas.** Teks Arab, latin, dan arti, dengan target 1 sampai 999 untuk setiap dzikir.
