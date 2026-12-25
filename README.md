@@ -1,2 +1,95 @@
-# DzikrTally
-Dzikt Tally is an Application for Wear OS for Moeslim to count Dzikr, Supported in 4 Language (Indo, Malay, Arab, English)
+<div align="center">
+
+<img src="ikon/play-store-512.png" width="112" alt="Dzikr Tally icon">
+
+# Dzikr Tally
+
+**A standalone digital tasbih for Wear OS.**<br>
+Count your dzikr from your wrist. No phone, no account, no internet.
+
+![Wear OS 3+](https://img.shields.io/badge/Wear%20OS-3%2B-0B7A53)
+![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF)
+![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-1FC98B)
+
+<img src="buku-panduan/gambar/hitung.png" width="190" alt="Counter screen showing 12 of 33">
+<img src="buku-panduan/gambar/redup.png" width="190" alt="Dimmed counter screen">
+<img src="buku-panduan/gambar/target.png" width="190" alt="Target reached screen">
+
+[Features](#features) · [Requirements](#requirements) · [Build](#build-from-source) · [User guide (PDF, Indonesian)](buku-panduan/Panduan-Dzikr-Tally-A5.pdf) · [Bahasa Indonesia](#bahasa-indonesia)
+
+</div>
+
+## Features
+
+- **Tap anywhere to count.** The whole screen is the button, so you don't have to look for it.
+- **Keeps counting while dimmed.** The screen dims to save battery, and taps still count.
+- **Haptic cues.** The watch vibrates at every multiple you choose, such as 33, and when you reach your target.
+- **Ten dzikr plus a free counter.** Arabic text, transliteration, and meaning, with a target from 1 to 999 for each.
+- **Pinch to count (optional).** Add a count with a single or double pinch, without touching the screen.
+- **Sessions and history.** Resume an interrupted session, and look back over the last 14 days.
+- **Make it yours.** Five color themes, and a separate text size for the Arabic, transliteration, and meaning.
+- **Four languages.** Indonesian, English, Malay, and Arabic, with a right-to-left layout for Arabic.
+
+## Privacy
+
+Everything stays on your watch. There are no accounts, servers, ads, or analytics, and the app only asks for the vibration permission. The motion sensors run only while the counter is open and pinch is turned on.
+
+## Requirements
+
+- A watch with Wear OS 3 (API 30) or later
+- An accelerometer and a gyroscope, for pinch counting only
+
+Version 1.0.0 has been tested on a Galaxy Watch7 40 mm running Wear OS 6. Other watches have not been tested yet.
+
+## Build from source
+
+Open the project in Android Studio, or use the command line. These commands are for Windows PowerShell:
+
+```powershell
+git clone https://github.com/sageriramadhan/DzikrTally.git
+cd DzikrTally
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"   # adjust if needed
+
+.\gradlew.bat testDebugUnitTest   # run the unit tests
+.\gradlew.bat assembleDebug       # build the APK
+.\gradlew.bat installDebug        # install on a watch connected through adb
+```
+
+You also need the Android SDK. Android Studio sets its path for you. Without it, set `ANDROID_HOME`.
+
+## Tech stack
+
+- Kotlin, with Compose for Wear OS and Material 3
+- DataStore and kotlinx.serialization for storage on the watch
+- Counting and session logic kept apart from the UI, so it can be tested without a watch
+- [Remotion](https://www.remotion.dev) for the demo video
+- Built with help from Claude Code
+
+## Project structure
+
+| Folder | Contents |
+|---|---|
+| `app/` | The Wear OS app |
+| `data/` | Dzikr texts and interface strings |
+| `docs/` | Specification, decisions, and technical notes (Indonesian) |
+| `rancangan/` | Screen designs and prototype |
+| `buku-panduan/` | User guide and its source |
+| `video-demo/` | Demo video project |
+
+## Known limitations
+
+- **The dzikr texts and targets have not been reviewed by a religious scholar yet.** If you find a mistake, please [open an issue](https://github.com/sageriramadhan/DzikrTally/issues).
+- Pinch detection can miss or add a count. When the exact number matters, tap the screen.
+- The translations have not been checked by native speakers.
+
+## Bahasa Indonesia
+
+Dzikr Tally adalah tasbih digital untuk jam Wear OS, tanpa ponsel, akun, atau internet. Ketuk layar di mana saja untuk menghitung, dan jam akan bergetar pada kelipatan yang Anda pilih. Tersedia sepuluh bacaan dengan teks Arab, latin, dan arti, ditambah Dzikir bebas.
+
+Cara pakai lengkapnya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-A5.pdf). Bacaan dan target belum diperiksa ustadz. Jika menemukan kesalahan, silakan [laporkan di sini](https://github.com/sageriramadhan/DzikrTally/issues).
+
+## Credits
+
+Made by [Sageri Fikri Ramadhan](https://sageri.my.id).
+
+The [Figtree](lisensi/Figtree-OFL.txt) and [Noto Naskh Arabic](lisensi/NotoNaskhArabic-OFL.txt) fonts are used under the SIL Open Font License.
