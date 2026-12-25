@@ -1,0 +1,373 @@
+# Cara memasang Dzikr Tally / How to install Dzikr Tally
+
+**[Bahasa Indonesia](#bahasa-indonesia)** · **[English](#english)** · [README](README.md)
+
+---
+
+## Bahasa Indonesia
+
+Panduan ini untuk Anda yang belum pernah memasang aplikasi di luar Play Store. Pemasangan pertama biasanya yang paling lama. Setelah itu, memperbarui aplikasi jauh lebih singkat.
+
+> [!NOTE]
+> Animasi di halaman ini adalah simulasi. Alamat, port, dan kodenya hanya contoh, jadi angka di jam Anda pasti berbeda. Nama menu mengikuti Galaxy Watch7 dan bisa sedikit berbeda di jam lain.
+
+**Isi:** [Yang disiapkan](#yang-disiapkan) · [1. Mode pengembang](#1-aktifkan-mode-pengembang-di-jam) · [2. Pilih cara](#2-pilih-cara-memasang) · [Komputer](#cara-a-dengan-komputer-windows-atau-mac) · [Ponsel](#cara-b-dengan-ponsel-android-tanpa-komputer) · [Setelah terpasang](#setelah-terpasang) · [Jika ada kendala](#jika-ada-kendala)
+
+### Yang disiapkan
+
+- Jam dengan **Wear OS 3 atau lebih baru**, misalnya Galaxy Watch4 ke atas atau Pixel Watch. Apple Watch, Galaxy Fit, dan Galaxy Watch lama dengan Tizen tidak didukung.
+- Komputer Windows atau Mac. Jika tidak ada, ponsel Android juga bisa.
+- Jam dan komputer (atau ponsel) tersambung ke **Wi-Fi yang sama**. Wi-Fi kantor, kampus, atau hotel sering memblokir sambungan ini, jadi lebih mudah di rumah.
+- Baterai jam yang cukup.
+
+### 1. Aktifkan mode pengembang di jam
+
+Langkah ini memunculkan menu tersembunyi yang diperlukan untuk memasang aplikasi.
+
+![Simulasi mengaktifkan mode pengembang di jam](docs/gambar/pasang/1-mode-pengembang-id.gif)
+
+1. Di jam, buka **Pengaturan → Tentang jam → Informasi perangkat lunak**.
+2. Ketuk **Vrsi prgkt lunak** (versi perangkat lunak) **lima kali** dengan cepat, sampai muncul pesan "Mode pengembang diaktifkan."
+3. Kembali ke **Pengaturan**. Sekarang ada menu **Opsi pengembang**.
+
+**Pixel Watch:** buka **Pengaturan → Sistem → Tentang → Versi**, lalu ketuk **Nomor build** tujuh kali.
+
+### 2. Pilih cara memasang
+
+| | Cara A: Komputer | Cara B: Ponsel Android |
+|---|---|---|
+| Alat | `adb`, alat resmi Google | Aplikasi pihak ketiga dari Play Store |
+| Sudah kami uji | Ya, di Windows | Belum |
+| Saran | **Pilih ini jika ada komputer** | Jika tidak ada komputer |
+
+---
+
+### Cara A: Dengan komputer (Windows atau Mac)
+
+#### A1. Unduh dua berkas
+
+1. **Aplikasinya:** buka [halaman rilis Dzikr Tally](https://github.com/sageriramadhan/DzikrTally/releases). Di rilis paling atas, buka **Assets**, lalu unduh berkas berakhiran `.apk`, misalnya `DzikrTally-1.1.0Beta.apk`.
+2. **Alat pemasang dari Google** (SDK Platform-Tools): [untuk Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) atau [untuk Mac](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip). Tautan ini berasal dari [situs resmi Android](https://developer.android.com/tools/releases/platform-tools).
+
+#### A2. Satukan di satu folder
+
+1. Ekstrak berkas ZIP tadi.
+   - **Windows:** klik kanan berkas ZIP, pilih **Extract All** (Ekstrak Semua), lalu **Extract**.
+   - **Mac:** klik dua kali berkas ZIP.
+2. Buka hasilnya sampai Anda menemukan folder **platform-tools** yang berisi `adb.exe` (Windows) atau `adb` (Mac).
+3. Pindahkan berkas `.apk` ke dalam folder **platform-tools** itu.
+
+#### A3. Buka jendela perintah di folder itu
+
+**Windows**
+
+![Simulasi membuka PowerShell dari folder platform-tools](docs/gambar/pasang/3-buka-powershell-windows-id.gif)
+
+1. Buka folder **platform-tools** di File Explorer.
+2. Klik kolom alamat di atas, ketik `powershell`, lalu tekan **Enter**.
+
+**Mac**
+
+![Simulasi membuka folder platform-tools di Terminal](docs/gambar/pasang/3-buka-terminal-mac-id.gif)
+
+1. Tekan **Command + Spasi**, ketik `Terminal`, lalu tekan **Return**.
+2. Ketik `cd` lalu **spasi**.
+3. Seret folder **platform-tools** dari Finder ke jendela Terminal, lalu tekan **Return**.
+
+Biarkan jendela ini terbuka.
+
+#### A4. Tampilkan kode di jam
+
+![Simulasi menyalakan Debug nirkabel dan menampilkan kode](docs/gambar/pasang/2-debug-nirkabel-id.gif)
+
+1. Di jam, buka **Pengaturan → Opsi pengembang**.
+2. Nyalakan **Debug ADB**.
+3. Buka **Debug nirkabel**, lalu nyalakan. Jika jam bertanya, pilih **Selalu izinkan di jaringan ini** atau **Izinkan**.
+4. Ketuk **Pasangkan perangkat baru**. Jam menampilkan **kode enam angka** serta **alamat IP dan port**.
+5. Biarkan layar ini terbuka. Kodenya berganti setiap kali layar ditutup.
+
+> [!IMPORTANT]
+> Ada **dua port yang berbeda**. Port di layar **Pasangkan perangkat baru** hanya untuk langkah pertama di bawah. Port di layar utama **Debug nirkabel** untuk langkah kedua.
+
+#### A5. Pasangkan, sambungkan, dan pasang
+
+Ketik perintah berikut satu per satu, lalu tekan **Enter** setelah masing-masing. Ganti angkanya dengan yang tampil di jam Anda.
+
+**Windows**
+
+![Simulasi perintah pemasangan di Windows](docs/gambar/pasang/4-pasang-windows-id.gif)
+
+Pasangkan, dengan alamat dari layar **Pasangkan perangkat baru**. Saat muncul `Enter pairing code:`, ketik kode enam angka dari jam.
+
+```powershell
+.\adb pair 192.168.1.25:37123
+```
+
+Setelah muncul `Successfully paired`, kembali satu layar di jam. Pakai alamat dari layar utama **Debug nirkabel**.
+
+```powershell
+.\adb connect 192.168.1.25:41235
+```
+
+Setelah muncul `connected to`, pasang aplikasinya. Sesuaikan nama berkasnya jika versinya berbeda.
+
+```powershell
+.\adb install -r DzikrTally-1.1.0Beta.apk
+```
+
+**Mac**
+
+![Simulasi perintah pemasangan di Mac](docs/gambar/pasang/4-pasang-mac-id.gif)
+
+Urutannya sama, tetapi perintahnya diawali `./`.
+
+```bash
+./adb pair 192.168.1.25:37123
+```
+
+```bash
+./adb connect 192.168.1.25:41235
+```
+
+```bash
+./adb install -r DzikrTally-1.1.0Beta.apk
+```
+
+Jika muncul **Success**, Dzikr Tally sudah terpasang. Lanjut ke [Setelah terpasang](#setelah-terpasang).
+
+---
+
+### Cara B: Dengan ponsel Android (tanpa komputer)
+
+> [!WARNING]
+> Cara ini memakai aplikasi buatan pihak lain, bukan dari kami, dan **belum kami uji**. Aplikasi seperti ini mendapat akses luas ke jam Anda selama tersambung. Jika ragu, pakai komputer. Tampilan dan nama tombolnya juga bisa berubah.
+
+Salah satu pilihannya adalah [GeminiMan WearOS Manager](https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager) di Play Store.
+
+1. Sambungkan ponsel dan jam ke Wi-Fi yang sama.
+2. Di ponsel, unduh berkas `.apk` dari [halaman rilis Dzikr Tally](https://github.com/sageriramadhan/DzikrTally/releases). **Jangan membukanya di ponsel**, karena aplikasi ini hanya untuk jam.
+3. Pasang aplikasi pengelola tadi di ponsel.
+4. Di jam, ikuti [langkah A4](#a4-tampilkan-kode-di-jam) sampai kode enam angka muncul.
+5. Di aplikasi pengelola, cari pilihan untuk **memasangkan** (pair) dengan Wireless debugging. Isi alamat IP, port, dan kode dari jam.
+6. **Sambungkan** (connect) dengan alamat dan port dari layar utama **Debug nirkabel**.
+7. Cari pilihan untuk memasang APK, lalu pilih berkas Dzikr Tally.
+
+---
+
+### Setelah terpasang
+
+1. Di jam, buka daftar aplikasi dan ketuk **Dzikr Tally**. Tur singkat akan mengenalkan cara menghitung.
+2. Demi keamanan, matikan **Debug nirkabel** dan **Debug ADB** di **Opsi pengembang**. Dzikr Tally tetap berjalan normal.
+3. Berkas `.apk` dan folder platform-tools boleh dihapus.
+
+Cara memakai aplikasinya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf).
+
+**Memperbarui ke versi baru.** Unduh APK terbaru, nyalakan lagi **Debug ADB** dan **Debug nirkabel**, lalu ulangi `connect` dan `install -r`. Komputer yang sama biasanya tidak perlu dipasangkan lagi. Hitungan, riwayat, dan pengaturan Anda tetap ada.
+
+**Menghapus aplikasi.** Hapus seperti aplikasi lain di jam. Riwayat dan pengaturan ikut terhapus, dan tidak ada cadangannya.
+
+### Jika ada kendala
+
+| Yang terjadi | Yang bisa dicoba |
+|---|---|
+| Menu **Opsi pengembang** tidak ada | Ulangi [langkah 1](#1-aktifkan-mode-pengembang-di-jam). Pastikan yang diketuk adalah versi perangkat lunak, bukan versi One UI. |
+| `adb` is not recognized, atau `no such file or directory: ./adb` | Jendela perintah dibuka di folder yang salah. Ulangi [langkah A3](#a3-buka-jendela-perintah-di-folder-itu), dan pastikan mengetik `.\` di Windows atau `./` di Mac. |
+| Mac menolak membuka `adb` | Buka **System Settings → Privacy & Security**, lalu pilih **Open Anyway** di dekat pesan tentang `adb`. Lakukan ini hanya jika Anda mengunduhnya dari situs Android di atas. |
+| Mac meminta izin mencari perangkat di jaringan lokal | Pilih **Allow**. Jika terlanjur menolak, nyalakan Terminal di **System Settings → Privacy & Security → Local Network**. |
+| Gagal saat `pair` | Kode atau port sudah berganti. Tutup layar kode di jam, buka lagi, lalu pakai angka yang baru. |
+| Gagal saat `connect` | Pastikan memakai port dari layar utama **Debug nirkabel**, bukan dari layar kode. Port ini berganti setiap kali Debug nirkabel dinyalakan. |
+| Tetap tidak tersambung | Pastikan Wi-Fi-nya sama, matikan VPN, dan jaga layar jam tetap menyala. Bisa juga mencoba lewat hotspot ponsel. |
+| Wi-Fi jam mati sendiri | Di **Opsi pengembang**, nyalakan pilihan untuk menonaktifkan Wi-Fi otomatis. Kembalikan setelah selesai. |
+| `more than one device/emulator` | Ada perangkat lain yang tersambung. Cabut ponsel dari kabel USB, atau tulis alamat jamnya: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.1.0Beta.apk` |
+| `failed to stat` atau berkas tidak ditemukan | Berkas `.apk` belum ada di folder platform-tools, atau namanya berbeda. Ketik `DzikrTally` lalu tekan **Tab** supaya namanya terisi sendiri. |
+| `INSTALL_FAILED_MISSING_SHARED_LIBRARY` | Anda sedang memasangnya di ponsel, bukan di jam. |
+| `INSTALL_FAILED_OLDER_SDK` | Sistem jam terlalu lama. Dzikr Tally memerlukan Wear OS 3 atau lebih baru. |
+
+Masih terkendala? [Tulis di Issues](https://github.com/sageriramadhan/DzikrTally/issues) dengan menyebutkan tipe jam, jenis komputer, dan pesan yang muncul. Jangan sertakan kode penyambungan.
+
+[Kembali ke atas](#cara-memasang-dzikr-tally--how-to-install-dzikr-tally)
+
+---
+
+## English
+
+This guide is for people who have never installed an app from outside the Play Store. The first install takes the longest. Updating later is much quicker.
+
+> [!NOTE]
+> The animations on this page are simulations. The addresses, ports, and codes are examples, so the numbers on your watch will be different. Menu names follow the Galaxy Watch7 and may differ slightly on other watches.
+
+**Contents:** [What you need](#what-you-need) · [1. Developer mode](#1-turn-on-developer-mode-on-the-watch) · [2. Choose a method](#2-choose-a-method) · [Computer](#method-a-with-a-computer-windows-or-mac) · [Phone](#method-b-with-an-android-phone-no-computer) · [After installing](#after-installing) · [Troubleshooting](#troubleshooting)
+
+### What you need
+
+- A watch with **Wear OS 3 or later**, such as a Galaxy Watch4 or newer, or a Pixel Watch. Apple Watch, Galaxy Fit, and older Tizen-based Galaxy Watches are not supported.
+- A Windows or Mac computer. If you don't have one, an Android phone also works.
+- The watch and the computer (or phone) on the **same Wi-Fi network**. Office, campus, and hotel Wi-Fi often block this kind of connection, so home Wi-Fi is easier.
+- Enough battery on the watch.
+
+### 1. Turn on developer mode on the watch
+
+This reveals a hidden menu that you need for installing the app.
+
+![Simulation of turning on developer mode on the watch](docs/gambar/pasang/1-mode-pengembang-en.gif)
+
+1. On the watch, open **Settings → About watch → Software information**.
+2. Tap **Software version** quickly **five times**, until you see "Developer mode turned on."
+3. Go back to **Settings**. There is now a **Developer options** menu.
+
+**Pixel Watch:** open **Settings → System → About → Versions**, then tap **Build number** seven times.
+
+### 2. Choose a method
+
+| | Method A: Computer | Method B: Android phone |
+|---|---|---|
+| Tool | `adb`, Google's official tool | A third-party app from the Play Store |
+| Tested by us | Yes, on Windows | Not yet |
+| Advice | **Choose this if you have a computer** | If you have no computer |
+
+---
+
+### Method A: With a computer (Windows or Mac)
+
+#### A1. Download two files
+
+1. **The app:** open the [Dzikr Tally releases page](https://github.com/sageriramadhan/DzikrTally/releases). In the top release, open **Assets** and download the file ending in `.apk`, for example `DzikrTally-1.1.0Beta.apk`.
+2. **Google's install tool** (SDK Platform-Tools): [for Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) or [for Mac](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip). These links come from the [official Android site](https://developer.android.com/tools/releases/platform-tools).
+
+#### A2. Put them in one folder
+
+1. Extract the ZIP file.
+   - **Windows:** right-click the ZIP file, choose **Extract All**, then **Extract**.
+   - **Mac:** double-click the ZIP file.
+2. Open the result until you find the **platform-tools** folder that contains `adb.exe` (Windows) or `adb` (Mac).
+3. Move the `.apk` file into that **platform-tools** folder.
+
+#### A3. Open a command window in that folder
+
+**Windows**
+
+![Simulation of opening PowerShell from the platform-tools folder](docs/gambar/pasang/3-buka-powershell-windows-en.gif)
+
+1. Open the **platform-tools** folder in File Explorer.
+2. Click the address bar at the top, type `powershell`, and press **Enter**.
+
+**Mac**
+
+![Simulation of opening the platform-tools folder in Terminal](docs/gambar/pasang/3-buka-terminal-mac-en.gif)
+
+1. Press **Command + Space**, type `Terminal`, and press **Return**.
+2. Type `cd` and a **space**.
+3. Drag the **platform-tools** folder from Finder into the Terminal window, then press **Return**.
+
+Keep this window open.
+
+#### A4. Show the code on the watch
+
+![Simulation of turning on Wireless debugging and showing the code](docs/gambar/pasang/2-debug-nirkabel-en.gif)
+
+1. On the watch, open **Settings → Developer options**.
+2. Turn on **ADB debugging**.
+3. Open **Wireless debugging** and turn it on. If the watch asks, choose **Always allow on this network** or **Allow**.
+4. Tap **Pair new device**. The watch shows a **six-digit code** and an **IP address and port**.
+5. Keep this screen open. The code changes each time the screen is closed.
+
+> [!IMPORTANT]
+> There are **two different ports**. The port on the **Pair new device** screen is only for the first step below. The port on the main **Wireless debugging** screen is for the second step.
+
+#### A5. Pair, connect, and install
+
+Type these commands one at a time and press **Enter** after each. Replace the numbers with the ones on your watch.
+
+**Windows**
+
+![Simulation of the install commands on Windows](docs/gambar/pasang/4-pasang-windows-en.gif)
+
+Pair, using the address on the **Pair new device** screen. When you see `Enter pairing code:`, type the six-digit code from the watch.
+
+```powershell
+.\adb pair 192.168.1.25:37123
+```
+
+After `Successfully paired`, go back one screen on the watch. Use the address on the main **Wireless debugging** screen.
+
+```powershell
+.\adb connect 192.168.1.25:41235
+```
+
+After `connected to`, install the app. Adjust the file name if your version is different.
+
+```powershell
+.\adb install -r DzikrTally-1.1.0Beta.apk
+```
+
+**Mac**
+
+![Simulation of the install commands on a Mac](docs/gambar/pasang/4-pasang-mac-en.gif)
+
+The order is the same, but the commands start with `./`.
+
+```bash
+./adb pair 192.168.1.25:37123
+```
+
+```bash
+./adb connect 192.168.1.25:41235
+```
+
+```bash
+./adb install -r DzikrTally-1.1.0Beta.apk
+```
+
+If you see **Success**, Dzikr Tally is installed. Continue to [After installing](#after-installing).
+
+---
+
+### Method B: With an Android phone (no computer)
+
+> [!WARNING]
+> This method uses an app made by someone else, not by us, and **we have not tested it**. Apps like this get broad access to your watch while connected. If in doubt, use a computer. Screens and button names may also change.
+
+One option is [GeminiMan WearOS Manager](https://play.google.com/store/apps/details?id=com.geminiman.wearosmanager) on the Play Store.
+
+1. Connect the phone and the watch to the same Wi-Fi network.
+2. On the phone, download the `.apk` file from the [Dzikr Tally releases page](https://github.com/sageriramadhan/DzikrTally/releases). **Don't open it on the phone**, because this app is only for watches.
+3. Install the manager app on the phone.
+4. On the watch, follow [step A4](#a4-show-the-code-on-the-watch) until the six-digit code appears.
+5. In the manager app, look for the option to **pair** with Wireless debugging. Enter the IP address, port, and code from the watch.
+6. **Connect** using the address and port on the main **Wireless debugging** screen.
+7. Look for the option to install an APK, then choose the Dzikr Tally file.
+
+---
+
+### After installing
+
+1. On the watch, open the app list and tap **Dzikr Tally**. A short tour shows you how to count.
+2. For safety, turn off **Wireless debugging** and **ADB debugging** in **Developer options**. Dzikr Tally keeps working normally.
+3. You can delete the `.apk` file and the platform-tools folder.
+
+The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf) explains how to use the app. It is in Indonesian only.
+
+**Updating to a new version.** Download the latest APK, turn **ADB debugging** and **Wireless debugging** back on, then repeat `connect` and `install -r`. You usually don't need to pair the same computer again. Your counts, history, and settings are kept.
+
+**Removing the app.** Uninstall it like any other app on the watch. This also deletes your history and settings, and there is no backup.
+
+### Troubleshooting
+
+| What happens | What to try |
+|---|---|
+| There is no **Developer options** menu | Repeat [step 1](#1-turn-on-developer-mode-on-the-watch). Make sure you tap the software version, not the One UI version. |
+| `adb` is not recognized, or `no such file or directory: ./adb` | The command window is open in the wrong folder. Repeat [step A3](#a3-open-a-command-window-in-that-folder), and make sure you type `.\` on Windows or `./` on a Mac. |
+| The Mac refuses to open `adb` | Open **System Settings → Privacy & Security** and choose **Open Anyway** near the message about `adb`. Only do this if you downloaded it from the Android site linked above. |
+| The Mac asks to find devices on the local network | Choose **Allow**. If you already declined, turn on Terminal in **System Settings → Privacy & Security → Local Network**. |
+| `pair` fails | The code or port has changed. Close the code screen on the watch, open it again, and use the new numbers. |
+| `connect` fails | Use the port on the main **Wireless debugging** screen, not the one on the code screen. It changes every time Wireless debugging is turned on. |
+| Still no connection | Check that both are on the same Wi-Fi network, turn off any VPN, and keep the watch screen on. You can also try a phone hotspot. |
+| The watch turns its Wi-Fi off | In **Developer options**, turn on **Turn off automatic Wi-Fi**. Change it back when you are done. |
+| `more than one device/emulator` | Another device is connected. Unplug any phone from USB, or name the watch: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.1.0Beta.apk` |
+| `failed to stat` or file not found | The `.apk` file is not in the platform-tools folder, or its name is different. Type `DzikrTally` and press **Tab** to fill in the name. |
+| `INSTALL_FAILED_MISSING_SHARED_LIBRARY` | You are installing it on a phone, not on the watch. |
+| `INSTALL_FAILED_OLDER_SDK` | The watch software is too old. Dzikr Tally needs Wear OS 3 or later. |
+
+Still stuck? [Open an issue](https://github.com/sageriramadhan/DzikrTally/issues) with your watch model, your computer type, and the message you see. Don't include the pairing code.
+
+[Back to top](#cara-memasang-dzikr-tally--how-to-install-dzikr-tally)

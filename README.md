@@ -14,13 +14,13 @@ Count your dzikr from your wrist. No phone, no account, no internet.
 
 <img src="docs/gambar/layar-readme.png" width="640" alt="Three watch screens: counting 12 of 33, the dimmed counter, and target reached">
 
-[Download](#download) · [Features](#features) · [Requirements](#requirements) · [Build](#build-from-source) · [User guide (PDF, Indonesian)](buku-panduan/Panduan-Dzikr-Tally-A5.pdf) · [Bahasa Indonesia](#bahasa-indonesia)
+[Download](#download) · [Install guide](INSTALL.md) · [Features](#features) · [Requirements](#requirements) · [Build](#build-from-source) · [User guide (PDF, Indonesian)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf) · [Bahasa Indonesia](#bahasa-indonesia)
 
 </div>
 
 ## Download
 
-Get the beta APK from the [Releases page](https://github.com/sageriramadhan/DzikrTally/releases). It is a watch app, so install it on your watch with `adb`, not on your phone. The steps are in the release notes.
+Get the beta APK from the [Releases page](https://github.com/sageriramadhan/DzikrTally/releases). It is a watch app, so install it on your watch, not on your phone. The [step-by-step install guide](INSTALL.md) covers Windows, Mac, and Android phones, with animations, in English and Indonesian.
 
 This is a beta. Please read the [known limitations](#known-limitations) first, and [report any problems](https://github.com/sageriramadhan/DzikrTally/issues).
 
@@ -95,7 +95,7 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 
 Dzikr Tally adalah tasbih digital untuk jam Wear OS, tanpa ponsel, akun, atau internet. Ketuk layar di mana saja untuk menghitung, dan jam akan bergetar pada kelipatan yang Anda pilih. Tersedia sepuluh bacaan dengan teks Arab, latin, dan arti, ditambah Dzikir bebas.
 
-Versi beta bisa diunduh di [halaman Releases](https://github.com/sageriramadhan/DzikrTally/releases). Cara pakai lengkapnya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-A5.pdf). Bacaan dan target belum diperiksa ustadz. Jika menemukan kesalahan, silakan [laporkan di sini](https://github.com/sageriramadhan/DzikrTally/issues).
+Versi beta bisa diunduh di [halaman Releases](https://github.com/sageriramadhan/DzikrTally/releases). Baru pertama kali memasang? Ikuti [panduan pemasangan langkah demi langkah](INSTALL.md#bahasa-indonesia) untuk Windows, Mac, dan ponsel Android. Cara pakai lengkapnya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf). Bacaan dan target belum diperiksa ustadz. Jika menemukan kesalahan, silakan [laporkan di sini](https://github.com/sageriramadhan/DzikrTally/issues).
 
 ## License
 
