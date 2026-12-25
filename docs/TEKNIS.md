@@ -30,3 +30,7 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 ## Tautan
 - Gestur: https://developer.android.com/training/wearables/compose/one-handed-gestures
 - Memulai Wear OS: https://developer.android.com/training/wearables/get-started/creating
+
+## Build release
+- Jangan memakai `packageScope` di blok `optimization`. Pada 25 Desember 2026, APK release dengan `packageScope` crash saat dibuka (`IllegalAccessError` di `kotlin.sequences`). Tanpa `packageScope`, APK berjalan normal di jam Geri.
+- Unit test tidak menangkap masalah seperti ini. Selalu coba APK release di jam sebelum dibagikan.

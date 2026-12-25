@@ -20,3 +20,8 @@ local.properties
 /rancangan
 /CLAUDE.md
 /MULAI-DI-SINI.md
+*.jks
+*.keystore
+*.apk
+*.aab
+/app/release

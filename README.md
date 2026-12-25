@@ -9,7 +9,7 @@ Count your dzikr from your wrist. No phone, no account, no internet.
 
 ![Wear OS 3+](https://img.shields.io/badge/Wear%20OS-3%2B-0B7A53)
 ![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF)
-![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-1FC98B)
+![Version 1.0.0-beta](https://img.shields.io/badge/version-1.0.0--beta-1FC98B)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-6CB4FF)](LICENSE)
 
 <img src="docs/gambar/layar-readme.png" width="640" alt="Three watch screens: counting 12 of 33, the dimmed counter, and target reached">
@@ -38,7 +38,7 @@ Everything stays on your watch. There are no accounts, servers, ads, or analytic
 - A watch with Wear OS 3 (API 30) or later
 - An accelerometer and a gyroscope, for pinch counting only
 
-Version 1.0.0 has been tested on a Galaxy Watch7 40 mm running Wear OS 6. Other watches have not been tested yet.
+Version 1.0.0-beta has been tested on a Galaxy Watch7 40 mm running Wear OS 6. Other watches have not been tested yet.
 
 ## Build from source
 
