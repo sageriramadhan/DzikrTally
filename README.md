@@ -10,6 +10,7 @@ Count your dzikr from your wrist. No phone, no account, no internet.
 ![Wear OS 3+](https://img.shields.io/badge/Wear%20OS-3%2B-0B7A53)
 ![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF)
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-1FC98B)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-6CB4FF)](LICENSE)
 
 <img src="docs/gambar/layar-readme.png" width="640" alt="Three watch screens: counting 12 of 33, the dimmed counter, and target reached">
 
@@ -86,6 +87,14 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 Dzikr Tally adalah tasbih digital untuk jam Wear OS, tanpa ponsel, akun, atau internet. Ketuk layar di mana saja untuk menghitung, dan jam akan bergetar pada kelipatan yang Anda pilih. Tersedia sepuluh bacaan dengan teks Arab, latin, dan arti, ditambah Dzikir bebas.
 
 Cara pakai lengkapnya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-A5.pdf). Bacaan dan target belum diperiksa ustadz. Jika menemukan kesalahan, silakan [laporkan di sini](https://github.com/sageriramadhan/DzikrTally/issues).
+
+## License
+
+Copyright © 2026 Sageri Fikri Ramadhan.
+
+Dzikr Tally is licensed under the [GNU General Public License v3.0](LICENSE). You may use, change, and share the code. If you distribute your own version, you must also make its source code available under the same license. The app comes with no warranty.
+
+The bundled fonts have their own license, listed below.
 
 ## Credits
 
