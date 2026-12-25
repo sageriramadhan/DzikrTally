@@ -43,9 +43,14 @@
     <string name="welcome_next">التالي</string>
     <string name="howto_title">طريقة الاستخدام</string>
     <string name="howto_1">اضغط على الشاشة لزيادة العدد</string>
-    <string name="howto_2">اضغط على اسم الذكر لتغييره</string>
-    <string name="howto_wake">اسحب لأعلى عند خفوت الشاشة</string>
+    <string name="howto_2">اسحب لأعلى لتغيير الذكر</string>
+    <string name="howto_wake">عند خفوت الشاشة، اسحب لأعلى لإضاءتها</string>
     <string name="howto_pinch">حركة القرص في الإعدادات</string>
+    <string name="tour_count">اضغط في أي مكان للعد</string>
+    <string name="tour_buttons">أنقص واحدة، أو اضغط مطولًا لإعادة الضبط</string>
+    <string name="tour_wake">اسحب لأعلى لإضاءة الشاشة</string>
+    <string name="tour_skip">تخطي</string>
+    <string name="tour_ready">جاهز للذكر</string>
     <string name="welcome_go">ابدأ الذكر</string>
     <!-- Riwayat -->
     <string name="history">السجل</string>
@@ -60,7 +65,7 @@
     <string name="settings_dzikir">الذكر</string>
     <string name="settings_dzikir_hint_pinch">القرص والاهتزاز</string>
     <string name="settings_display">العرض</string>
-    <string name="settings_display_hint">اللون والخط</string>
+    <string name="settings_display_hint">اللون والخط والتعتيم</string>
     <string name="settings_language">اللغة</string>
     <string name="settings_guide">الدليل</string>
     <string name="settings_guide_hint">عرض طريقة الاستخدام</string>
@@ -71,10 +76,11 @@
     <string name="pinch_single_note">قد يخطئ في العد</string>
     <string name="pinch_double">مرتان</string>
     <string name="pinch_sensitivity">حساسية القرص</string>
+    <string name="pinch_vibration">الاهتزاز عند القرص</string>
     <string name="level_low">منخفضة</string>
     <string name="level_medium">متوسطة</string>
     <string name="level_high">عالية</string>
-    <string name="vibration">قوة الاهتزاز</string>
+    <string name="vibration">قوة اهتزاز العد</string>
     <string name="vibration_light">خفيف</string>
     <string name="vibration_medium">متوسط</string>
     <string name="vibration_strong">قوي</string>
@@ -92,6 +98,10 @@
     <string name="idle_30s">30 ثانية</string>
     <string name="idle_1m">دقيقة واحدة</string>
     <!-- Pengaturan: Tampilan -->
+    <string name="dim_level">سطوع التعتيم</string>
+    <string name="dim_lowest">خافت جدًا</string>
+    <string name="dim_low">خافت</string>
+    <string name="dim_high">ساطع</string>
     <string name="color">اللون</string>
     <string name="color_emerald">أخضر زمردي</string>
     <string name="color_blue">أزرق</string>

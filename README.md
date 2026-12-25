@@ -9,7 +9,7 @@ Count your dzikr from your wrist. No phone, no account, no internet.
 
 ![Wear OS 3+](https://img.shields.io/badge/Wear%20OS-3%2B-0B7A53)
 ![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF)
-![Version 1.0.0-beta](https://img.shields.io/badge/version-1.0.0--beta-1FC98B)
+![Version 1.1.0-beta](https://img.shields.io/badge/version-1.1.0--beta-1FC98B)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-6CB4FF)](LICENSE)
 
 <img src="docs/gambar/layar-readme.png" width="640" alt="Three watch screens: counting 12 of 33, the dimmed counter, and target reached">
@@ -27,10 +27,12 @@ This is a beta. Please read the [known limitations](#known-limitations) first, a
 ## Features
 
 - **Tap anywhere to count.** The whole screen is the button, so you don't have to look for it.
-- **Keeps counting while dimmed.** The screen dims to save battery, and taps still count.
+- **Keeps counting while dimmed.** The screen dims to save battery, and taps still count. Choose from four brightness levels.
+- **Swipe up to switch dzikr.** The list slides up over the counter, and a swipe down closes it.
 - **Haptic cues.** The watch vibrates at every multiple you choose, such as 33, and when you reach your target.
+- **Interactive tour.** A short first-run tour lets you try each gesture on the counter itself.
 - **Ten dzikr plus a free counter.** Arabic text, transliteration, and meaning, with a target from 1 to 999 for each.
-- **Pinch to count (optional).** Add a count with a single or double pinch, without touching the screen.
+- **Pinch to count (optional).** Add a count with a single or double pinch, without touching the screen. A soft tick on your wrist confirms each one, and you can adjust it or turn it off.
 - **Sessions and history.** Resume an interrupted session, and look back over the last 14 days.
 - **Make it yours.** Five color themes, and a separate text size for the Arabic, transliteration, and meaning.
 - **Four languages.** Indonesian, English, Malay, and Arabic, with a right-to-left layout for Arabic.
@@ -86,6 +88,7 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 
 - **The dzikr texts and targets have not been reviewed by a religious scholar yet.** If you find a mistake, please [open an issue](https://github.com/sageriramadhan/DzikrTally/issues).
 - Pinch detection can miss or add a count. When the exact number matters, tap the screen.
+- On watches that support Google's one-handed gesture, double pinch uses it instead of the app's own detector. This has not been tested, because the test watch does not support it.
 - The translations have not been checked by native speakers.
 
 ## Bahasa Indonesia

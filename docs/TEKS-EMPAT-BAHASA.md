@@ -99,9 +99,14 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 58 | Lanjut | Next | Seterusnya | التالي |
 | 59 | Cara pakai | How to use | Cara guna | طريقة الاستخدام |
 | 60 | Ketuk layar untuk menambah hitungan | Tap the screen to add a count | Ketik skrin untuk menambah kiraan | اضغط على الشاشة لزيادة العدد |
-| 61 | Ketuk nama dzikir untuk mengganti bacaan | Tap the dhikr name to change it | Ketik nama zikir untuk menukar bacaan | اضغط على اسم الذكر لتغييره |
-| 62 | Geser ke atas saat layar redup | Swipe up when the screen dims | Leret ke atas apabila skrin malap | اسحب لأعلى عند خفوت الشاشة |
+| 61 | Geser ke atas untuk mengganti bacaan | Swipe up to change the dhikr | Leret ke atas untuk menukar bacaan | اسحب لأعلى لتغيير الذكر |
+| 62 | Saat redup, geser ke atas agar terang | When dimmed, swipe up to brighten | Apabila malap, leret ke atas supaya cerah | عند خفوت الشاشة، اسحب لأعلى لإضاءتها |
 | 63 | Pinch ada di Pengaturan | Pinch is in Settings | Pinch ada di Tetapan | حركة القرص في الإعدادات |
+| 63a | Ketuk di mana saja untuk menghitung | Tap anywhere to count | Ketik di mana-mana untuk mengira | اضغط في أي مكان للعد |
+| 63b | Kurangi satu, atau tahan untuk reset | Subtract one, or hold to reset | Tolak satu, atau tahan untuk set semula | أنقص واحدة، أو اضغط مطولًا لإعادة الضبط |
+| 63c | Geser ke atas agar terang | Swipe up to brighten | Leret ke atas supaya cerah | اسحب لأعلى لإضاءة الشاشة |
+| 63d | Lewati | Skip | Langkau | تخطي |
+| 63e | Siap berdzikir | Ready to begin | Sedia berzikir | جاهز للذكر |
 | 64 | Berdzikir | Begin | Berzikir | ابدأ الذكر |
 
 ## Riwayat
@@ -125,7 +130,7 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 74 | Getaran dan sesi | Vibration and session | Getaran dan sesi | الاهتزاز والجلسة |
 | 75 | Pinch dan getaran | Pinch and vibration | Pinch dan getaran | القرص والاهتزاز |
 | 76 | Tampilan | Display | Paparan | العرض |
-| 77 | Warna dan huruf | Color and text | Warna dan huruf | اللون والخط |
+| 77 | Warna, huruf, dan redup | Color, text, and dimming | Warna, huruf dan malap | اللون والخط والتعتيم |
 | 78 | Bahasa | Language | Bahasa | اللغة |
 | 79 | Panduan | Guide | Panduan | الدليل |
 | 80 | Lihat cara pakai | See how to use | Lihat cara guna | عرض طريقة الاستخدام |
@@ -140,10 +145,11 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 84 | Bisa salah hitung | May miscount | Boleh tersalah kira | قد يخطئ في العد |
 | 85 | Double | Double | Dua kali | مرتان |
 | 86 | Sensitivitas pinch | Pinch sensitivity | Kepekaan pinch | حساسية القرص |
+| 86b | Getaran saat pinch | Vibrate on pinch | Getaran semasa pinch | الاهتزاز عند القرص |
 | 87 | Rendah | Low | Rendah | منخفضة |
 | 88 | Sedang | Medium | Sederhana | متوسطة |
 | 89 | Tinggi | High | Tinggi | عالية |
-| 90 | Tingkat getaran | Vibration strength | Tahap getaran | قوة الاهتزاز |
+| 90 | Kuat getar hitungan | Count vibration level | Tahap getar kiraan | قوة اهتزاز العد |
 | 91 | Lembut | Light | Lembut | خفيف |
 | 92 | Sedang | Medium | Sederhana | متوسط |
 | 93 | Kuat | Strong | Kuat | قوي |
@@ -178,6 +184,10 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 117 | Sedang | Medium | Sederhana | متوسط |
 | 118 | Besar | Large | Besar | كبير |
 | 119 | Sembunyikan | Hide | Sembunyikan | إخفاء |
+| 138 | Kecerahan redup | Dim brightness | Kecerahan malap | سطوع التعتيم |
+| 139 | Sangat redup | Very dim | Sangat malap | خافت جدًا |
+| 140 | Redup | Dim | Malap | خافت |
+| 141 | Terang | Bright | Terang | ساطع |
 
 ## Tentang
 

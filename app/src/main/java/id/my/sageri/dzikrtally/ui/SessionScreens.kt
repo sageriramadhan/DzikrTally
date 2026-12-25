@@ -1,7 +1,9 @@
 package id.my.sageri.dzikrtally.ui
 
 import android.os.SystemClock
+import android.view.WindowManager
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -20,6 +22,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,11 +49,13 @@ import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material3.MaterialTheme
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.BurnIn
+import id.my.sageri.dzikrtally.domain.DimLevel
 import kotlinx.coroutines.delay
 
 private const val WAKE_HOLD_MS = 600L
 private val WakeSwipeDistance = 32.dp
 private const val ASK_SECONDS = 30f
+private const val PREVIEW_MS = 2_000L
 private val DimColor = Color(0xFF7C7C7C)
 private val NeutralSurface = Color(0xFF262B29)
 
@@ -116,15 +121,46 @@ fun DimScreen(name: String, latin: String?, count: Int, target: Int?, onTap: () 
     ) {
         val c = Canvas432(maxWidth / 432, LocalDensity.current)
         val (x, y) = shift
-        Column(Modifier.offset(c.dp(x), c.dp(y)), horizontalAlignment = Alignment.CenterHorizontally) {
-            Styled(name, c.text(24, 32, FontWeight.Medium), color = DimColor)
-            latin?.let { Styled(it, c.text(28, 34, FontWeight.Medium), Modifier.width(c.dp(340)), DimColor) }
-            CountText(
-                countText, c.text(120, 116, FontWeight.Light),
-                Modifier.padding(top = c.dp(12)).lineBox(c.dp(116)), DimColor,
-            )
-            target?.let { Styled(stringResource(R.string.of_target, it), c.text(24, 32, FontWeight.Medium), color = DimColor) }
+        DimContent(c, name, latin, countText, target, Modifier.offset(c.dp(x), c.dp(y)))
+    }
+}
+
+@Composable
+private fun DimContent(c: Canvas432, name: String, latin: String?, countText: String, target: Int?, modifier: Modifier = Modifier) =
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+        Styled(name, c.text(24, 32, FontWeight.Medium), color = DimColor)
+        latin?.let { Styled(it, c.text(28, 34, FontWeight.Medium), Modifier.width(c.dp(340)), DimColor) }
+        CountText(
+            countText, c.text(120, 116, FontWeight.Light),
+            Modifier.padding(top = c.dp(12)).lineBox(c.dp(116)), DimColor,
+        )
+        target?.let { Styled(stringResource(R.string.of_target, it), c.text(24, 32, FontWeight.Medium), color = DimColor) }
+    }
+
+/** Contoh mode redup di Pengaturan, dengan kecerahan sebenarnya. Ketukan menutupnya lebih cepat. */
+@Composable
+internal fun DimPreview(level: DimLevel, onClose: () -> Unit) {
+    val window = LocalActivity.current?.window
+    val close by rememberUpdatedState(onClose)
+    DisposableEffect(window, level) {
+        fun brightness(value: Float) {
+            window?.attributes = window.attributes.apply { screenBrightness = value }
         }
+        brightness(level.brightness)
+        onDispose { brightness(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE) }
+    }
+    LaunchedEffect(level) {
+        delay(PREVIEW_MS)
+        close()
+    }
+    BackHandler { close() }
+    BoxWithConstraints(
+        Modifier.fillMaxSize().background(Color.Black)
+            .clickable(interactionSource = null, indication = null) { close() },
+        contentAlignment = Alignment.Center,
+    ) {
+        val latin = if (LocalShowsReading.current) stringResource(textOf("tasbih").latin) else null
+        DimContent(Canvas432(maxWidth / 432, LocalDensity.current), stringResource(nameOf("tasbih")), latin, "33", 100)
     }
 }
 

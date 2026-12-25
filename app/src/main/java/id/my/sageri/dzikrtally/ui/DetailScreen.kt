@@ -14,8 +14,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.rotary.onPreRotaryScrollEvent
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -123,16 +127,29 @@ internal fun rememberBezelSteps(): BezelSteps {
 }
 
 /** Judul layar yang juga menjadi tombol kembali. */
+/** [oneLine]: judul panjang mengecil sampai muat di lengkung atas layar, juga saat huruf jam diperbesar. */
 @Composable
-internal fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier) = Row(
+internal fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, oneLine: Boolean = false) = Row(
     modifier.heightIn(min = 28.dp)
         .clickable(role = Role.Button, onClickLabel = stringResource(R.string.back), onClick = onBack),
     horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
     verticalAlignment = Alignment.CenterVertically,
 ) {
     Icon(painterResource(R.drawable.ic_back), null, Modifier.size(11.dp), MaterialTheme.colorScheme.primary)
-    Styled(title, TextStyle(fontSize = 12.7.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center))
+    val style = TextStyle(fontSize = 14.sp, lineHeight = 16.5.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+    if (oneLine) {
+        BasicText(
+            title, Modifier.widthIn(max = LocalConfiguration.current.screenWidthDp.dp * TITLE_FRACTION),
+            style = BaseTextStyle.merge(style).copy(color = MaterialTheme.colorScheme.onSurface), maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp),
+        )
+    } else {
+        Styled(title, style)
+    }
 }
+
+/** Lebar judul terhadap layar, supaya panah kembali tetap terlihat. */
+private const val TITLE_FRACTION = 0.66f
 
 @Composable
 private fun TargetNumber(target: Int, editing: Boolean, onToggle: () -> Unit) {

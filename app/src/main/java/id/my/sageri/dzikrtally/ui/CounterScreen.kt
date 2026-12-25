@@ -60,6 +60,9 @@ private const val MEANING_INTERVAL_MS = 5_000L
 private const val MIN_COUNT_SIZE = 82
 private val NameColor = Color(0xFFC5D5CD)
 
+/** Di antara tombol, yang berakhir paling bawah di 394, dan cincin yang mulai di 415. */
+private const val HANDLE_TOP = 402
+
 @Composable
 fun CounterScreen(
     name: String,
@@ -119,6 +122,11 @@ fun CounterScreen(
                 Icon(painterResource(R.drawable.ic_reset), null, Modifier.size(c.dp(layout.button * 38 / 80)), MaterialTheme.colorScheme.onSurface)
             }
         }
+        // Penanda bahwa daftar bisa ditarik dari bawah. Bukan tombol, jadi ketukan di sini tetap menghitung.
+        Box(
+            Modifier.align(Alignment.TopCenter).offset(y = c.dp(HANDLE_TOP)).size(c.dp(32), c.dp(4))
+                .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.54f), CircleShape),
+        )
     }
 }
 

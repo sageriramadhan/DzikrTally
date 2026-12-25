@@ -189,6 +189,22 @@ class SessionFlowTest {
     }
 
     @Test
+    fun `pinch bergetar setiap terhitung, dan getar kelipatan menyusul`() {
+        open("istigfar")
+        repeat(33) { flow.pinch() }
+        assertEquals(List(33) { Buzz.PINCH } + Buzz.MULTIPLE, buzzes)
+    }
+
+    @Test
+    fun `ketukan tidak bergetar dan pinch yang diabaikan juga tidak`() {
+        open()
+        tap(3)
+        flow.setCounterVisible(false)
+        flow.pinch()
+        assertEquals(emptyList<Buzz>(), buzzes)
+    }
+
+    @Test
     fun `pinch diabaikan di luar penghitung`() {
         open()
         tap()

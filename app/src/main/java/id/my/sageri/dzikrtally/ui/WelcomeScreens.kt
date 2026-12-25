@@ -40,12 +40,12 @@ import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.SurfaceTransformation
-import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import id.my.sageri.dzikrtally.R
+import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.Language
 import kotlin.math.PI
 import kotlin.math.cos
@@ -57,9 +57,9 @@ private const val HELLO = "hello"
 private const val GLANCE = "glance"
 private const val HOW_TO = "how_to"
 
-/** Hanya saat pertama dibuka: bahasa, salam, sekilas pandang, cara pakai. */
+/** Hanya saat pertama dibuka: bahasa, salam, sekilas pandang, tur. */
 @Composable
-fun WelcomeFlow(language: Language, onLanguage: (Language) -> Unit, onDone: () -> Unit) {
+fun WelcomeFlow(catalog: DzikirCatalog, language: Language, onLanguage: (Language) -> Unit, onDone: () -> Unit) {
     val nav = rememberSwipeDismissableNavController()
     val current by rememberUpdatedState(language)
     fun go(route: String) = nav.navigate(route) { launchSingleTop = true }
@@ -68,7 +68,7 @@ fun WelcomeFlow(language: Language, onLanguage: (Language) -> Unit, onDone: () -
             composable(LANGUAGE) { LanguageScreen(current, onBack = null) { onLanguage(it); go(HELLO) } }
             composable(HELLO) { HelloScreen { go(GLANCE) } }
             composable(GLANCE) { GlanceScreen { go(HOW_TO) } }
-            composable(HOW_TO) { HowToScreen(onDone) }
+            composable(HOW_TO) { TourScreen(catalog, current, onDone) }
         }
     }
 }
@@ -77,11 +77,11 @@ fun WelcomeFlow(language: Language, onLanguage: (Language) -> Unit, onDone: () -
 @Composable
 fun LanguageScreen(current: Language, onBack: (() -> Unit)?, onPick: (Language) -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val spec = rememberTransformationSpec()
+    val spec = rememberCurveSpec()
     ScrollList(
-        header = {
-            if (onBack != null) BackHeader(stringResource(R.string.settings_language), onBack, Modifier.fillMaxWidth())
-            else FirstLanguageHeader()
+        header = { modifier ->
+            if (onBack != null) BackHeader(stringResource(R.string.settings_language), onBack, modifier.fillMaxWidth(), oneLine = true)
+            else FirstLanguageHeader(modifier)
         },
     ) {
         items(Language.entries) { language ->
@@ -89,7 +89,7 @@ fun LanguageScreen(current: Language, onBack: (() -> Unit)?, onPick: (Language) 
             val content = if (active) colors.onPrimary else colors.onSurface
             Button(
                 onClick = { onPick(language) },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).transformedHeight(this, spec).semantics {
+                modifier = Modifier.fillMaxWidth().heightIn(min = RowMinHeight).transformedHeight(this, spec).semantics {
                     role = Role.RadioButton
                     selected = active
                 },
@@ -109,7 +109,7 @@ fun LanguageScreen(current: Language, onBack: (() -> Unit)?, onPick: (Language) 
 }
 
 @Composable
-private fun FirstLanguageHeader() = Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+private fun FirstLanguageHeader(modifier: Modifier) = Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
     val colors = MaterialTheme.colorScheme
     Icon(painterResource(R.drawable.ic_globe), null, Modifier.size(21.dp), colors.primary)
     Styled(
@@ -142,6 +142,7 @@ private fun HelloScreen(onStart: () -> Unit) = BeadPage(11) { c ->
 fun GlanceScreen(onNext: () -> Unit) =
     TextPage(22, R.string.glance_title, listOf(R.string.glance_1, R.string.glance_2, R.string.glance_3), R.string.welcome_next, onNext)
 
+/** Versi teks dari [TourScreen], untuk pembaca layar. */
 @Composable
 fun HowToScreen(onDone: () -> Unit) =
     TextPage(
@@ -170,7 +171,7 @@ private fun TextPage(beads: Int, @StringRes title: Int, lines: List<Int>, @Strin
 
 /** Bingkai 33 butir tasbih yang terisi sesuai langkah. */
 @Composable
-private fun BeadPage(filled: Int, content: @Composable BoxScope.(Canvas432) -> Unit) {
+internal fun BeadPage(filled: Int, content: @Composable BoxScope.(Canvas432) -> Unit) {
     val colors = MaterialTheme.colorScheme
     BoxWithConstraints(Modifier.fillMaxSize().background(colors.background)) {
         val c = Canvas432(maxWidth / 432, LocalDensity.current)

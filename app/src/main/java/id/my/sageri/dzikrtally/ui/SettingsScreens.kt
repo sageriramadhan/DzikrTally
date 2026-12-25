@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -46,13 +47,15 @@ import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.SurfaceTransformation
-import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.Accent
+import id.my.sageri.dzikrtally.domain.DimLevel
 import id.my.sageri.dzikrtally.domain.Language
 import id.my.sageri.dzikrtally.domain.PinchMode
 import id.my.sageri.dzikrtally.domain.PinchSensitivity
+import id.my.sageri.dzikrtally.domain.PinchSource
+import id.my.sageri.dzikrtally.domain.pinchSource
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.domain.TextScale
 import id.my.sageri.dzikrtally.domain.Vibration
@@ -69,12 +72,14 @@ enum class SettingsGroup(@StringRes val title: Int, @StringRes val hint: Int) {
 enum class Setting(@StringRes val title: Int, val group: SettingsGroup) {
     PINCH(R.string.pinch, SettingsGroup.DZIKIR),
     PINCH_SENSITIVITY(R.string.pinch_sensitivity, SettingsGroup.DZIKIR),
+    PINCH_VIBRATION(R.string.pinch_vibration, SettingsGroup.DZIKIR),
     VIBRATION(R.string.vibration, SettingsGroup.DZIKIR),
     MULTIPLE(R.string.vibrate_every, SettingsGroup.DZIKIR),
     CHANGE_CUE(R.string.change_cue, SettingsGroup.DZIKIR),
     DIM(R.string.dim_after, SettingsGroup.DZIKIR),
     IDLE(R.string.idle_limit, SettingsGroup.DZIKIR),
     COLOR(R.string.color, SettingsGroup.DISPLAY),
+    DIM_LEVEL(R.string.dim_level, SettingsGroup.DISPLAY),
     ARABIC(R.string.size_arabic, SettingsGroup.DISPLAY),
     LATIN(R.string.size_latin, SettingsGroup.DISPLAY),
     MEANING(R.string.size_meaning, SettingsGroup.DISPLAY),
@@ -92,7 +97,7 @@ fun SettingsScreen(
     onGuide: () -> Unit,
     onAbout: () -> Unit,
 ) {
-    val spec = rememberTransformationSpec()
+    val spec = rememberCurveSpec()
     BackList(stringResource(R.string.settings), onBack) {
         items(SettingsGroup.entries) { group ->
             SettingRow(stringResource(group.title), stringResource(group.hint), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec)) { onGroup(group) }
@@ -116,19 +121,22 @@ fun SettingsScreen(
 fun SettingsGroupScreen(
     group: SettingsGroup,
     settings: Settings,
+    systemPinch: Boolean,
     previewArabic: String,
     onBack: () -> Unit,
     onOpen: (Setting) -> Unit,
 ) {
-    val spec = rememberTransformationSpec()
+    val spec = rememberCurveSpec()
     val reading = LocalShowsReading.current
     val scale = LocalReadingScale.current
     BackList(stringResource(group.title), onBack) {
-        if (group == SettingsGroup.DISPLAY && scale.arabic + scale.latin + scale.meaning > 0f) item { ReadingPreview(previewArabic) }
+        if (group == SettingsGroup.DISPLAY && scale.arabic + scale.latin + scale.meaning > 0f) item { ReadingPreview(previewArabic, Modifier.followCurve(this, spec)) }
         val shown = Setting.entries.filter {
             it.group == group && when (it) {
                 Setting.LATIN, Setting.MEANING -> reading
-                Setting.PINCH_SENSITIVITY -> settings.pinch != PinchMode.OFF
+                // Kepekaan hanya berlaku untuk pendeteksi sendiri.
+                Setting.PINCH_SENSITIVITY -> pinchSource(settings.pinch, systemPinch) == PinchSource.SENSOR
+                Setting.PINCH_VIBRATION -> settings.pinch != PinchMode.OFF
                 else -> true
             }
         }
@@ -148,13 +156,17 @@ fun SettingOptionsScreen(
 ) {
     val options = optionsOf(setting, settings)
     val colors = MaterialTheme.colorScheme
-    val spec = rememberTransformationSpec()
+    val spec = rememberCurveSpec()
+    var preview by remember { mutableStateOf<DimLevel?>(null) }
     BackList(stringResource(setting.title), onBack) {
         items(options) { option ->
             val content = if (option.selected) colors.onPrimary else colors.onSurface
             Button(
-                onClick = { option.result?.let(onPick) ?: onCustom() },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).transformedHeight(this, spec)
+                onClick = {
+                    option.result?.let(onPick) ?: onCustom()
+                    if (setting == Setting.DIM_LEVEL) preview = option.result?.dimLevel
+                },
+                modifier = Modifier.fillMaxWidth().heightIn(min = RowMinHeight).transformedHeight(this, spec)
                     .semantics {
                         role = Role.RadioButton
                         selected = option.selected
@@ -176,6 +188,7 @@ fun SettingOptionsScreen(
             }
         }
     }
+    preview?.let { DimPreview(it) { preview = null } }
 }
 
 @Composable
@@ -224,12 +237,12 @@ fun CustomMultipleScreen(current: Int, onBack: () -> Unit, onSave: (Int) -> Unit
 }
 
 @Composable
-private fun ReadingPreview(arabic: String) {
+private fun ReadingPreview(arabic: String, modifier: Modifier) {
     val scale = LocalReadingScale.current
     val text = textOf("tasbih")
     val colors = MaterialTheme.colorScheme
     Column(
-        Modifier.fillMaxWidth().heightIn(min = 70.dp),
+        modifier.fillMaxWidth().heightIn(min = 70.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -255,7 +268,7 @@ private fun SettingRow(
     onClick: () -> Unit,
 ) = Button(
     onClick = onClick,
-    modifier = modifier.fillMaxWidth().heightIn(min = 43.dp),
+    modifier = modifier.fillMaxWidth().heightIn(min = RowMinHeight),
     transformation = transformation,
     colors = ButtonDefaults.buttonColors(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -263,9 +276,9 @@ private fun SettingRow(
     ),
 ) {
     Column(Modifier.weight(1f)) {
-        Styled(label, TextStyle(fontSize = 12.2.sp, lineHeight = 14.6.sp, fontWeight = FontWeight.SemiBold))
+        Styled(label, TextStyle(fontSize = 13.5.sp, lineHeight = 16.2.sp, fontWeight = FontWeight.SemiBold))
         Styled(
-            value, TextStyle(fontSize = 11.3.sp, lineHeight = 13.6.sp, fontWeight = FontWeight.Medium),
+            value, TextStyle(fontSize = 12.sp, lineHeight = 14.4.sp, fontWeight = FontWeight.Medium),
             color = MaterialTheme.colorScheme.secondary,
         )
     }
@@ -275,6 +288,16 @@ private fun SettingRow(
 private fun valueOf(setting: Setting, settings: Settings): String =
     if (setting == Setting.MULTIPLE) settings.multiple.toString()
     else optionsOf(setting, settings).first { it.selected }.label
+
+@Composable
+private fun labelOf(level: Vibration) = stringResource(
+    when (level) {
+        Vibration.OFF -> R.string.off
+        Vibration.LIGHT -> R.string.vibration_light
+        Vibration.MEDIUM -> R.string.vibration_medium
+        Vibration.STRONG -> R.string.vibration_strong
+    },
+)
 
 @Composable
 private fun optionsOf(setting: Setting, s: Settings): List<Option> = when (setting) {
@@ -295,15 +318,8 @@ private fun optionsOf(setting: Setting, s: Settings): List<Option> = when (setti
         }
         Option(stringResource(label), it == s.pinchSensitivity, s.copy(pinchSensitivity = it))
     }
-    Setting.VIBRATION -> Vibration.entries.map {
-        val label = when (it) {
-            Vibration.OFF -> R.string.off
-            Vibration.LIGHT -> R.string.vibration_light
-            Vibration.MEDIUM -> R.string.vibration_medium
-            Vibration.STRONG -> R.string.vibration_strong
-        }
-        Option(stringResource(label), it == s.vibration, s.copy(vibration = it))
-    }
+    Setting.VIBRATION -> Vibration.entries.map { Option(labelOf(it), it == s.vibration, s.copy(vibration = it)) }
+    Setting.PINCH_VIBRATION -> Vibration.entries.map { Option(labelOf(it), it == s.pinchVibration, s.copy(pinchVibration = it)) }
     Setting.MULTIPLE -> Settings.MULTIPLES.map { Option(it.toString(), it == s.multiple, s.copy(multiple = it)) } +
         Option(stringResource(R.string.custom), s.multiple !in Settings.MULTIPLES, null)
     Setting.CHANGE_CUE -> listOf(false to R.string.off, true to R.string.on).map { (on, label) ->
@@ -326,6 +342,15 @@ private fun optionsOf(setting: Setting, s: Settings): List<Option> = when (setti
             Accent.WHITE -> R.string.color_white
         }
         Option(stringResource(label), it == s.accent, s.copy(accent = it), schemeOf(it).primary)
+    }
+    Setting.DIM_LEVEL -> DimLevel.entries.map {
+        val label = when (it) {
+            DimLevel.LOWEST -> R.string.dim_lowest
+            DimLevel.LOW -> R.string.dim_low
+            DimLevel.MEDIUM -> R.string.size_medium
+            DimLevel.HIGH -> R.string.dim_high
+        }
+        Option(stringResource(label), it == s.dimLevel, s.copy(dimLevel = it))
     }
     Setting.ARABIC -> sizeOptions(s.arabicSize) { s.copy(arabicSize = it) }
     Setting.LATIN -> sizeOptions(s.latinSize) { s.copy(latinSize = it) }

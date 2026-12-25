@@ -65,9 +65,14 @@
     <string name="welcome_next">Next</string>
     <string name="howto_title">How to use</string>
     <string name="howto_1">Tap the screen to add a count</string>
-    <string name="howto_2">Tap the dhikr name to change it</string>
-    <string name="howto_wake">Swipe up when the screen dims</string>
+    <string name="howto_2">Swipe up to change the dhikr</string>
+    <string name="howto_wake">When dimmed, swipe up to brighten</string>
     <string name="howto_pinch">Pinch is in Settings</string>
+    <string name="tour_count">Tap anywhere to count</string>
+    <string name="tour_buttons">Subtract one, or hold to reset</string>
+    <string name="tour_wake">Swipe up to brighten</string>
+    <string name="tour_skip">Skip</string>
+    <string name="tour_ready">Ready to begin</string>
     <string name="welcome_go">Begin</string>
     <!-- Riwayat -->
     <string name="history">History</string>
@@ -82,7 +87,7 @@
     <string name="settings_dzikir">Dhikr</string>
     <string name="settings_dzikir_hint_pinch">Pinch and vibration</string>
     <string name="settings_display">Display</string>
-    <string name="settings_display_hint">Color and text</string>
+    <string name="settings_display_hint">Color, text, and dimming</string>
     <string name="settings_language">Language</string>
     <string name="settings_guide">Guide</string>
     <string name="settings_guide_hint">See how to use</string>
@@ -93,10 +98,11 @@
     <string name="pinch_single_note">May miscount</string>
     <string name="pinch_double">Double</string>
     <string name="pinch_sensitivity">Pinch sensitivity</string>
+    <string name="pinch_vibration">Vibrate on pinch</string>
     <string name="level_low">Low</string>
     <string name="level_medium">Medium</string>
     <string name="level_high">High</string>
-    <string name="vibration">Vibration strength</string>
+    <string name="vibration">Count vibration level</string>
     <string name="vibration_light">Light</string>
     <string name="vibration_medium">Medium</string>
     <string name="vibration_strong">Strong</string>
@@ -114,6 +120,10 @@
     <string name="idle_30s">30 seconds</string>
     <string name="idle_1m">1 minute</string>
     <!-- Pengaturan: Tampilan -->
+    <string name="dim_level">Dim brightness</string>
+    <string name="dim_lowest">Very dim</string>
+    <string name="dim_low">Dim</string>
+    <string name="dim_high">Bright</string>
     <string name="color">Color</string>
     <string name="color_emerald">Emerald green</string>
     <string name="color_blue">Blue</string>

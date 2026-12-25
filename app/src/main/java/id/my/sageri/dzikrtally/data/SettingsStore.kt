@@ -22,12 +22,14 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             changeCue = prefs[CHANGE_CUE] ?: default.changeCue,
             idleSeconds = prefs[IDLE]?.takeIf { it in Settings.IDLE_SECONDS } ?: default.idleSeconds,
             dimMs = prefs[DIM]?.takeIf { it in Settings.DIM_CHOICES_MS } ?: default.dimMs,
+            dimLevel = prefs[DIM_LEVEL].toEnum(default.dimLevel),
             accent = prefs[ACCENT].toEnum(default.accent),
             arabicSize = prefs[ARABIC].toEnum(default.arabicSize),
             latinSize = prefs[LATIN].toEnum(default.latinSize),
             meaningSize = prefs[MEANING].toEnum(default.meaningSize),
             pinch = prefs[PINCH].toEnum(default.pinch),
             pinchSensitivity = prefs[PINCH_SENSITIVITY].toEnum(default.pinchSensitivity),
+            pinchVibration = prefs[PINCH_VIBRATION].toEnum(default.pinchVibration),
         )
     }
 
@@ -40,12 +42,14 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             prefs[CHANGE_CUE] = settings.changeCue
             prefs[IDLE] = settings.idleSeconds
             prefs[DIM] = settings.dimMs
+            prefs[DIM_LEVEL] = settings.dimLevel.name
             prefs[ACCENT] = settings.accent.name
             prefs[ARABIC] = settings.arabicSize.name
             prefs[LATIN] = settings.latinSize.name
             prefs[MEANING] = settings.meaningSize.name
             prefs[PINCH] = settings.pinch.name
             prefs[PINCH_SENSITIVITY] = settings.pinchSensitivity.name
+            prefs[PINCH_VIBRATION] = settings.pinchVibration.name
         }
     }
 
@@ -60,11 +64,13 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         val CHANGE_CUE = booleanPreferencesKey("change_cue")
         val IDLE = intPreferencesKey("idle_seconds")
         val DIM = intPreferencesKey("dim_ms")
+        val DIM_LEVEL = stringPreferencesKey("dim_level")
         val ACCENT = stringPreferencesKey("accent")
         val ARABIC = stringPreferencesKey("arabic_size")
         val LATIN = stringPreferencesKey("latin_size")
         val MEANING = stringPreferencesKey("meaning_size")
         val PINCH = stringPreferencesKey("pinch")
         val PINCH_SENSITIVITY = stringPreferencesKey("pinch_sensitivity")
+        val PINCH_VIBRATION = stringPreferencesKey("pinch_vibration")
     }
 }

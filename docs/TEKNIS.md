@@ -10,7 +10,9 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 
 ## Pinch
 - Samsung tidak membuka gestur pinch bawaannya untuk aplikasi lain, menurut README Anis.
-- API resmi `Modifier.oneHandedGesture` memerlukan Wear OS 7 (API 37). Dokumentasi menyebut Pixel Watch 3 ke atas; dukungan Galaxy Watch **belum terbukti**. Pada perangkat tanpa dukungan, API ini tidak melakukan apa-apa.
+- API resmi `Modifier.oneHandedGesture` memerlukan Wear OS 7 (API 37). Dokumentasi menyebut Pixel Watch 3 ke atas; dukungan Galaxy Watch **tidak ada** di jam Geri (SM-L300, API 37, dicek 25 Desember 2026): `Sdk.hasApiFeature(FEATURE_WEAR_GESTURE_DETECTION)` = false dan `getSupportedActions()` kosong. Pembaruan sistem bisa mengubahnya. Pada perangkat tanpa dukungan, API ini tidak melakukan apa-apa.
+- Sejak 1.1.0, `SystemPinch` memakai `GestureInputManager` dari SDK jam langsung, bukan `Modifier.oneHandedGesture`, supaya pemilihannya ada di satu tempat dengan sensor kita (`pinchSource`). Dipakai hanya jika aksi utama didukung, menyala, dan berupa double pinch. Dicek ulang setiap aplikasi kembali ke depan. Jika gagal, pendeteksi sendiri mengambil alih.
+- Menguji gestur Google tanpa gerakan (API 37 ke atas, juga di emulator): `adb shell cmd IWearGestureService gesture DoublePinch`.
 - Jalur utama: detektor sendiri dari akselerometer dan giroskop. Titik awal untuk double pinch: dua hentakan berjarak 100-500 ms saat pergelangan tidak berputar. Kalibrasi di jam Geri.
 - Buat alat rekam sensor sederhana di build debug untuk mengumpulkan contoh pinch dan gerakan biasa.
 - Sensor jam Geri: akselerometer dan giroskop paling cepat 100 sampel per detik. Minta periode 10.000 mikrodetik. `SENSOR_DELAY_FASTEST` membuat aplikasi crash tanpa izin HIGH_SAMPLING_RATE_SENSORS, dan izin itu tidak diperlukan.
@@ -21,6 +23,7 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 - Deteksi double pinch Samsung tidak bisa dipakai aplikasi ini. Dicoba 24 Desember 2026 di SM-L300 (Wear OS 6) atas izin Geri: pustaka `wear-sem-gesturemanager-lib` bisa dimuat, tetapi Android memblokir isinya sebagai antarmuka non-SDK (`api=blocked`, `denied`). Pembatas ini tidak diakali. Membaca log juga tertutup, karena `READ_LOGS` hanya untuk aplikasi sistem.
 - Jangan sampai satu pinch terhitung dua kali jika kedua jalur aktif bersamaan.
 - API sistem tidak mengirim gestur saat layar mati atau ambient. Mode redup harus tetap berada di mode interaktif.
+- Motor SM-L300 mengabaikan angka kekuatan (amplitudo), walau sistem menyebut mendukungnya. Diukur 25 Desember 2026 dengan akselerometer: 80, 160, dan 255 sama kuat, sedangkan lama getaran berpengaruh. Karena itu Lembut, Sedang, dan Kuat dibedakan lewat lama dan pola (`buzzPattern`).
 - Getaran jam dapat mengganggu akselerometer. Abaikan sensor sesaat setelah bergetar.
 
 ## Layar

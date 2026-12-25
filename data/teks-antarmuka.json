@@ -434,17 +434,17 @@
       },
       {
         "kunci": "howto_2",
-        "id": "Ketuk nama dzikir untuk mengganti bacaan",
-        "en": "Tap the dhikr name to change it",
-        "ms": "Ketik nama zikir untuk menukar bacaan",
-        "ar": "اضغط على اسم الذكر لتغييره"
+        "id": "Geser ke atas untuk mengganti bacaan",
+        "en": "Swipe up to change the dhikr",
+        "ms": "Leret ke atas untuk menukar bacaan",
+        "ar": "اسحب لأعلى لتغيير الذكر"
       },
       {
         "kunci": "howto_wake",
-        "id": "Geser ke atas saat layar redup",
-        "en": "Swipe up when the screen dims",
-        "ms": "Leret ke atas apabila skrin malap",
-        "ar": "اسحب لأعلى عند خفوت الشاشة"
+        "id": "Saat redup, geser ke atas agar terang",
+        "en": "When dimmed, swipe up to brighten",
+        "ms": "Apabila malap, leret ke atas supaya cerah",
+        "ar": "عند خفوت الشاشة، اسحب لأعلى لإضاءتها"
       },
       {
         "kunci": "howto_pinch",
@@ -452,6 +452,41 @@
         "en": "Pinch is in Settings",
         "ms": "Pinch ada di Tetapan",
         "ar": "حركة القرص في الإعدادات"
+      },
+      {
+        "kunci": "tour_count",
+        "id": "Ketuk di mana saja untuk menghitung",
+        "en": "Tap anywhere to count",
+        "ms": "Ketik di mana-mana untuk mengira",
+        "ar": "اضغط في أي مكان للعد"
+      },
+      {
+        "kunci": "tour_buttons",
+        "id": "Kurangi satu, atau tahan untuk reset",
+        "en": "Subtract one, or hold to reset",
+        "ms": "Tolak satu, atau tahan untuk set semula",
+        "ar": "أنقص واحدة، أو اضغط مطولًا لإعادة الضبط"
+      },
+      {
+        "kunci": "tour_wake",
+        "id": "Geser ke atas agar terang",
+        "en": "Swipe up to brighten",
+        "ms": "Leret ke atas supaya cerah",
+        "ar": "اسحب لأعلى لإضاءة الشاشة"
+      },
+      {
+        "kunci": "tour_skip",
+        "id": "Lewati",
+        "en": "Skip",
+        "ms": "Langkau",
+        "ar": "تخطي"
+      },
+      {
+        "kunci": "tour_ready",
+        "id": "Siap berdzikir",
+        "en": "Ready to begin",
+        "ms": "Sedia berzikir",
+        "ar": "جاهز للذكر"
       },
       {
         "kunci": "welcome_go",
@@ -550,10 +585,10 @@
       },
       {
         "kunci": "settings_display_hint",
-        "id": "Warna dan huruf",
-        "en": "Color and text",
-        "ms": "Warna dan huruf",
-        "ar": "اللون والخط"
+        "id": "Warna, huruf, dan redup",
+        "en": "Color, text, and dimming",
+        "ms": "Warna, huruf dan malap",
+        "ar": "اللون والخط والتعتيم"
       },
       {
         "kunci": "settings_language",
@@ -621,6 +656,13 @@
         "ar": "حساسية القرص"
       },
       {
+        "kunci": "pinch_vibration",
+        "id": "Getaran saat pinch",
+        "en": "Vibrate on pinch",
+        "ms": "Getaran semasa pinch",
+        "ar": "الاهتزاز عند القرص"
+      },
+      {
         "kunci": "level_low",
         "id": "Rendah",
         "en": "Low",
@@ -643,10 +685,10 @@
       },
       {
         "kunci": "vibration",
-        "id": "Tingkat getaran",
-        "en": "Vibration strength",
-        "ms": "Tahap getaran",
-        "ar": "قوة الاهتزاز"
+        "id": "Kuat getar hitungan",
+        "en": "Count vibration level",
+        "ms": "Tahap getar kiraan",
+        "ar": "قوة اهتزاز العد"
       },
       {
         "kunci": "vibration_light",
@@ -762,6 +804,34 @@
       }
     ],
     "Pengaturan: Tampilan": [
+      {
+        "kunci": "dim_level",
+        "id": "Kecerahan redup",
+        "en": "Dim brightness",
+        "ms": "Kecerahan malap",
+        "ar": "سطوع التعتيم"
+      },
+      {
+        "kunci": "dim_lowest",
+        "id": "Sangat redup",
+        "en": "Very dim",
+        "ms": "Sangat malap",
+        "ar": "خافت جدًا"
+      },
+      {
+        "kunci": "dim_low",
+        "id": "Redup",
+        "en": "Dim",
+        "ms": "Malap",
+        "ar": "خافت"
+      },
+      {
+        "kunci": "dim_high",
+        "id": "Terang",
+        "en": "Bright",
+        "ms": "Terang",
+        "ar": "ساطع"
+      },
       {
         "kunci": "color",
         "id": "Warna",

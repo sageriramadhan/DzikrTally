@@ -1,4 +1,4 @@
-# Spesifikasi Dzikr Tally 1.0.0
+# Spesifikasi Dzikr Tally 1.1.0
 
 Ukuran di prototipe memakai kanvas 432 x 432 px. Ubah ke dp sesuai kepadatan layar jam, dan uji di jam sungguhan.
 
@@ -19,8 +19,10 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 ## 1. Penghitung
 - Ketuk di mana saja untuk +1. Tombol **-1** (minimal 0) dan **Reset** (tekan lama sekitar 700 ms).
 - Isi: nama dzikir dengan panah kecil, Arab, latin, arti, angka, "dari [target]", dan cincin progres.
-- Nama atau panah membuka Daftar Dzikir. Area ketuknya kecil di prototipe, jadi perbesar bila memungkinkan.
+- Nama atau panah membuka Daftar Dzikir. Daftar naik dari bawah, sama seperti saat digeser. Area ketuknya kecil di prototipe, jadi perbesar bila memungkinkan.
 - **Bacaan panjang** (`bacaan_panjang: true`): tampilkan Arab dan latin saja. Ketuk bacaan untuk menampilkan arti, lalu arti dan bacaan bergantian tiap 5 detik. Ketuk lagi untuk berhenti. Ketukan pada bacaan ini tidak menambah hitungan.
+- Geser ke atas mulai dari bagian bawah layar membuka Daftar Dzikir. Panel mengikuti jari. Dilepas sebelum seperempat layar tanpa sentakan, panel turun lagi. Geseran tidak mengubah hitungan, juga jika dimulai dari -1 atau Reset.
+- Pil abu-abu redup 32 x 4 px di antara tombol dan cincin menandai bahwa daftar bisa ditarik. Ketukan di atasnya tetap menambah hitungan.
 - Hitungan disimpan setiap kali berubah.
 
 ## 1d. Dzikir bebas
@@ -30,9 +32,9 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 
 ## 2. Mode redup
 - Aktif setelah hitungan terakhir: bawaan 1,5 detik, bisa diatur, berlaku untuk semua bacaan, atau 15 detik jika arti sedang bergantian.
-- Hanya nama dzikir, latin, angka, dan "dari [target]", abu-abu redup di atas hitam, dengan kecerahan jendela diturunkan.
+- Hanya nama dzikir, latin, angka, dan "dari [target]", abu-abu redup di atas hitam, dengan kecerahan jendela diturunkan sesuai pengaturan **Kecerahan redup**.
 - Layar tetap menyala. Ketukan dan pinch tetap menghitung tanpa menerangkan layar.
-- Geser ke atas, atau tekan lama sekitar 600 ms, untuk menerangkan layar. Keduanya tidak menambah hitungan.
+- Geser ke atas, atau tekan lama sekitar 600 ms, untuk menerangkan layar. Keduanya tidak menambah hitungan. Setelah terang, geseran ke atas berikutnya membuka daftar.
 - Posisi teks bergeser beberapa piksel tiap 20 detik, bergiliran di 8 posisi, untuk mencegah burn-in. Posisinya mengikuti waktu, jadi tidak mengulang dari awal setiap kali layar meredup.
 
 ## 3. Target tercapai
@@ -56,12 +58,16 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 
 ## 6. Daftar dzikir
 - Dua ikon di atas: Riwayat dan Pengaturan. Lalu Dzikir bebas dan 10 dzikir beserta targetnya. Dukung putaran bezel.
+- Lebar baris di semua daftar 94% layar, seperti One UI Watch. Tingginya 100 px dan jaraknya 15 px di layar 432 px. Baris mengecil mengikuti lengkung layar saat mendekati tepi atas atau bawah. Efek ini mati jika animasi jam dikurangi di pengaturan jam.
+- Ditutup dengan geser ke kanan, atau geser ke bawah saat daftar di posisi paling atas.
 - Memilih dzikir yang sedang aktif melanjutkan hitungan. Memilih yang lain mulai dari 0.
 
 ## 7. Sambutan (hanya saat pertama dibuka)
-Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 butir terisi 11, 22, lalu 33.
+Pilih bahasa > Salam > Sekilas pandang > Tur > Penghitung. Bingkai 33 butir terisi 11, 22, lalu 33.
 - Bahasa yang disorot mengikuti bahasa jam. Jika belum didukung, Inggris.
-- Cara pakai: ketuk untuk menghitung, ketuk nama untuk mengganti bacaan, geser ke atas saat layar redup. Baris keempat menyebut pinch ada di Pengaturan.
+- Tur: empat langkah di layar penghitung, masing-masing dengan satu bagian yang disorot dan satu kalimat. Tur maju setelah gerakannya dilakukan: ketuk untuk menghitung, ketuk setelah membaca -1 dan Reset, geser ke atas saat redup, lalu geser ke atas untuk membuka daftar. Penutupnya menyebut pinch ada di Pengaturan.
+- Hitungan selama tur hanya latihan, tidak masuk ke sesi atau riwayat. "Lewati" selalu tampil. Tur bisa diulang dari Pengaturan > Panduan. Pengguna versi lama tidak dipaksa mengikutinya.
+- Jika pembaca layar menyala, tur diganti layar teks Cara pakai: ketuk untuk menghitung, geser ke atas untuk mengganti bacaan, dan saat redup geser ke atas agar terang. Ketuk nama dzikir tetap membuka daftar. Baris keempat menyebut pinch ada di Pengaturan.
 - Sambutan dianggap selesai setelah tombol terakhir ditekan. Pertanyaan lanjut sesi muncul sesudahnya.
 
 ## 8. Riwayat
@@ -75,19 +81,23 @@ Pilih bahasa > Salam > Sekilas pandang > Cara pakai > Penghitung. Bingkai 33 but
 | Kelompok | Isi | Bawaan |
 |---|---|---|
 | Dzikir | Pinch: Mati, Single (dengan peringatan "Bisa salah hitung"), Double | Mati |
-| Dzikir | Sensitivitas pinch: Rendah, Sedang, Tinggi (hanya tampil jika pinch nyala) | Sedang |
-| Dzikir | Tingkat getaran: Mati, Lembut, Sedang, Kuat | Sedang |
+| Dzikir | Sensitivitas pinch: Rendah, Sedang, Tinggi (hanya tampil jika memakai pendeteksi sendiri; Double memakai gestur Google jika jam mendukung dan gestur itu menyala) | Sedang |
+| Dzikir | Getaran saat pinch: Mati, Lembut, Sedang, Kuat (hanya tampil jika pinch nyala) | Sedang |
+| Dzikir | Kuat getar hitungan: Mati, Lembut, Sedang, Kuat | Sedang |
 | Dzikir | Getar pada hitungan: 11, 33, 99, 100, Custom (1-999) | 33 |
 | Dzikir | Tanda ganti bacaan: Mati, Nyala (nama dzikir baru tampil sebentar, tanpa getaran) | Nyala |
 | Dzikir | Waktu redup: 1,5, 2,5, 4, 6, 10 detik | 1,5 detik |
 | Dzikir | Batas tanpa aktivitas: 30 detik, 1 menit | 1 menit |
 | Tampilan | Warna | Hijau zamrud |
+| Tampilan | Kecerahan redup: Sangat redup (10%), Redup (25%), Sedang (35%), Terang (50%). Memilih salah satunya menampilkan contoh selama 2 detik | Sangat redup |
 | Tampilan | Ukuran Arab, latin, arti: Kecil, Sedang, Besar, Sembunyikan, dengan pratinjau | Sedang |
 | Bahasa | Lihat bagian Bahasa | Pilihan saat sambutan |
 | Panduan | Membuka lagi Sekilas pandang dan Cara pakai | |
 | Tentang aplikasi | Ikon, nama, versi, pembuat, tombol sageri.my.id | |
 
 **Getar pada hitungan** berulang di setiap kelipatan (33, 66, 99) dan terpisah dari target. Saat keduanya jatuh bersamaan, pakai getar target saja.
+
+**Getar pinch:** denyut lembut setiap pinch terhitung: Lembut 5 ms, Sedang 10 ms, Kuat 15 ms. Diatur di "Getaran saat pinch", terpisah dari Kuat getar hitungan. Ketukan layar tidak bergetar. Getar kelipatan atau target menggantikannya.
 
 Tanda ganti bacaan: nama dzikir baru tampil selama 1 detik, tanpa getaran. Ketukan selama itu tetap dihitung.
 

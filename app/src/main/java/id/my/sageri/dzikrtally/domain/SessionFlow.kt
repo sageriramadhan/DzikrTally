@@ -104,6 +104,8 @@ class SessionFlow(
     /** Menghitung tanpa menerangkan layar, atau menjawab Ya tanpa menambah hitungan. */
     fun pinch() {
         if (!acceptsPinch(phase, counterVisible)) return
+        // Didahulukan, supaya getar kelipatan atau target pada hitungan yang sama menggantikannya.
+        buzz(Buzz.PINCH)
         if (phase is Phase.Asking) answerYes() else increment()
     }
 

@@ -2,13 +2,20 @@ package id.my.sageri.dzikrtally.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumnState
+import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
@@ -20,6 +27,7 @@ import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.ui.theme.DzikrTallyTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.withTimeoutOrNull
 
 private const val COUNTER = "counter"
 private const val LIST = "list"
@@ -34,15 +42,22 @@ private const val GUIDE = "guide"
 private const val GUIDE_HOW_TO = "guide_how_to"
 private const val ABOUT = "about"
 private const val CUE_MS = 1_000L
+private const val PAGE_READY_MS = 1_000L
 
 @Composable
-fun DzikrTallyApp(flow: SessionFlow, settingsState: StateFlow<Settings>, onSettings: (Settings) -> Unit) {
+fun DzikrTallyApp(
+    flow: SessionFlow,
+    settingsState: StateFlow<Settings>,
+    systemPinch: StateFlow<Boolean>,
+    onSettings: (Settings) -> Unit,
+) {
     val settings by settingsState.collectAsState()
     Localized(settings.language) {
         DzikrTallyTheme(settings.accent) {
             CompositionLocalProvider(LocalReadingScale provides settings.readingScale()) {
-                if (settings.welcomed) MainContent(flow, settingsState, onSettings)
+                if (settings.welcomed) MainContent(flow, settingsState, systemPinch, onSettings)
                 else WelcomeFlow(
+                    catalog = flow.session.catalog,
                     language = settings.language,
                     onLanguage = { onSettings(settings.copy(language = it)) },
                     onDone = { onSettings(settingsState.value.copy(welcomed = true)) },
@@ -53,20 +68,61 @@ fun DzikrTallyApp(flow: SessionFlow, settingsState: StateFlow<Settings>, onSetti
 }
 
 @Composable
-private fun MainContent(flow: SessionFlow, settingsState: StateFlow<Settings>, onSettings: (Settings) -> Unit) {
+private fun MainContent(
+    flow: SessionFlow,
+    settingsState: StateFlow<Settings>,
+    systemPinch: StateFlow<Boolean>,
+    onSettings: (Settings) -> Unit,
+) {
     val session = flow.session
     val state by session.state.collectAsState()
     val flowState by flow.state.collectAsState()
     // Dibaca sebagai state, karena nilai biasa bisa tertinggal di dalam NavHost.
     val settings by settingsState.collectAsState()
+    val systemPinchReady by systemPinch.collectAsState()
     val phase = flowState.phase
     val nav = rememberSwipeDismissableNavController()
     val backToCounter = { nav.popBackStack(COUNTER, inclusive = false); Unit }
 
+    // Halaman daftar yang sedang tampil.
+    var shownList by remember { mutableStateOf<TransformingLazyColumnState?>(null) }
+    // Menunggu animasi pindah halaman selesai di balik panel, supaya tidak terlihat.
+    val pageReady: suspend () -> Unit = {
+        val page = nav.currentBackStackEntry
+        withTimeoutOrNull(PAGE_READY_MS) {
+            while (nav.currentBackStackEntry == page && page?.lifecycle?.currentState != Lifecycle.State.RESUMED) {
+                withFrameMillis { }
+            }
+        }
+    }
+    val sheetScope = rememberCoroutineScope()
+    val sheet = remember(nav) {
+        ListSheet(
+            scope = sheetScope,
+            showList = { panelList ->
+                nav.navigate(LIST) { launchSingleTop = true }
+                val page = nav.currentBackStackEntry
+                pageReady()
+                // Selama menunggu, panel sudah bisa digulir. Posisinya diteruskan ke halaman daftar.
+                while (panelList.isScrollInProgress) withFrameMillis { }
+                if (nav.currentBackStackEntry == page && panelList.canScrollBackward) {
+                    shownList?.scrollToItem(panelList.anchorItemIndex, panelList.anchorItemScrollOffset)
+                    withFrameMillis { }
+                }
+            },
+            leaveList = backToCounter,
+            counterReady = pageReady,
+        )
+    }
     val route = nav.currentBackStackEntryAsState().value?.destination?.route
-    LaunchedEffect(route) { if (route != null) flow.setCounterVisible(route == COUNTER) }
+    LaunchedEffect(route, sheet.active) { if (route != null) flow.setCounterVisible(route == COUNTER && !sheet.active) }
     // Semua layar sesi kembali ke penghitung, bukan ke Daftar atau Detail.
-    LaunchedEffect(phase) { if (phase is Phase.Asking || phase == Phase.Resuming) backToCounter() }
+    LaunchedEffect(phase) {
+        if (phase is Phase.Asking || phase == Phase.Resuming) {
+            sheet.cancel()
+            backToCounter()
+        }
+    }
 
     val name = stringResource(nameOf(state.activeId))
     val dzikir = session.catalog.find(state.activeId)
@@ -83,34 +139,59 @@ private fun MainContent(flow: SessionFlow, settingsState: StateFlow<Settings>, o
         cueVisible = false
     }
 
+    // Dibaca dari state di sini. Nilai dari luar NavHost bisa tertinggal saat dzikir berganti.
+    val counter: @Composable () -> Unit = {
+        CounterScreen(
+            name = stringResource(nameOf(state.activeId)),
+            dzikir = session.catalog.find(state.activeId),
+            count = state.count,
+            target = session.target(state.activeId, state),
+            alternating = flowState.alternating,
+            onToggleMeaning = flow::toggleMeaning,
+            onIncrement = flow::increment,
+            onDecrement = flow::decrement,
+            onReset = flow::reset,
+            onOpenList = sheet::open,
+        )
+    }
+
+    val dzikirList: @Composable (TransformingLazyColumnState) -> Unit = { listState ->
+        DzikirListScreen(
+            ids = session.catalog.order,
+            activeId = state.activeId,
+            targetOf = { session.target(it, state) },
+            onPick = { flow.select(it); backToCounter() },
+            onDetail = { nav.navigate("$DETAIL/$it") { launchSingleTop = true } },
+            onHistory = { nav.navigate(HISTORY) { launchSingleTop = true } },
+            onSettings = { nav.navigate(SETTINGS) { launchSingleTop = true } },
+            listState = listState,
+        )
+    }
+
     // Tanpa jam di atas layar, tempatnya dipakai nama dzikir.
-    AppScaffold(timeText = {}) {
+    AppScaffold(
+        modifier = Modifier.listSheetGesture(
+            sheet,
+            canOpen = { nav.currentDestination?.route == COUNTER && flow.state.value.phase == Phase.Counting },
+            // Hanya di posisi paling atas. Di bawahnya, tarikan turun menggulir daftar.
+            canClose = {
+                val list = if (sheet.active) sheet.list else shownList
+                nav.currentDestination?.route == LIST && list?.canScrollBackward == false
+            },
+        ),
+        timeText = {},
+    ) {
         SwipeDismissableNavHost(nav, startDestination = COUNTER) {
             composable(COUNTER) {
-                // Dibaca dari state di sini. Nilai dari luar NavHost bisa tertinggal saat dzikir berganti.
-                CounterScreen(
-                    name = stringResource(nameOf(state.activeId)),
-                    dzikir = session.catalog.find(state.activeId),
-                    count = state.count,
-                    target = session.target(state.activeId, state),
-                    alternating = flowState.alternating,
-                    onToggleMeaning = flow::toggleMeaning,
-                    onIncrement = flow::increment,
-                    onDecrement = flow::decrement,
-                    onReset = flow::reset,
-                    onOpenList = { nav.navigate(LIST) { launchSingleTop = true } },
-                )
+                counter()
             }
             composable(LIST) {
-                DzikirListScreen(
-                    ids = session.catalog.order,
-                    activeId = state.activeId,
-                    targetOf = { session.target(it, state) },
-                    onPick = { flow.select(it); backToCounter() },
-                    onDetail = { nav.navigate("$DETAIL/$it") { launchSingleTop = true } },
-                    onHistory = { nav.navigate(HISTORY) { launchSingleTop = true } },
-                    onSettings = { nav.navigate(SETTINGS) { launchSingleTop = true } },
-                )
+                val listState = rememberTransformingLazyColumnState()
+                DisposableEffect(listState) {
+                    shownList = listState
+                    onDispose { if (shownList === listState) shownList = null }
+                }
+                dzikirList(listState)
             }
             composable(SETTINGS) {
                 SettingsScreen(
@@ -127,6 +208,7 @@ private fun MainContent(flow: SessionFlow, settingsState: StateFlow<Settings>, o
                 SettingsGroupScreen(
                     group = group,
                     settings = settings,
+                    systemPinch = systemPinchReady,
                     previewArabic = session.catalog.find("tasbih")?.arabic.orEmpty(),
                     onBack = { nav.popBackStack() },
                     onOpen = { nav.navigate("$SETTING/$it") { launchSingleTop = true } },
@@ -138,7 +220,11 @@ private fun MainContent(flow: SessionFlow, settingsState: StateFlow<Settings>, o
                     setting = setting,
                     settings = settings,
                     onBack = { nav.popBackStack() },
-                    onPick = { onSettings(it); nav.popBackStack() },
+                    onPick = {
+                        onSettings(it)
+                        // Kecerahan redup menampilkan contoh dulu, supaya tingkatnya bisa dibandingkan.
+                        if (setting != Setting.DIM_LEVEL) nav.popBackStack()
+                    },
                     onCustom = { nav.navigate(CUSTOM_MULTIPLE) { launchSingleTop = true } },
                 )
             }
@@ -149,7 +235,7 @@ private fun MainContent(flow: SessionFlow, settingsState: StateFlow<Settings>, o
                 }
             }
             composable(GUIDE) { GlanceScreen { nav.navigate(GUIDE_HOW_TO) { launchSingleTop = true } } }
-            composable(GUIDE_HOW_TO) { HowToScreen(backToCounter) }
+            composable(GUIDE_HOW_TO) { TourScreen(session.catalog, settings.language, backToCounter) }
             composable(ABOUT) { AboutScreen(onBack = { nav.popBackStack() }) }
             composable(CUSTOM_MULTIPLE) {
                 CustomMultipleScreen(
@@ -190,6 +276,7 @@ private fun MainContent(flow: SessionFlow, settingsState: StateFlow<Settings>, o
                 )
             }
         }
+        ListSheetOverlay(sheet, counter) { dzikirList(sheet.list) }
         when (phase) {
             Phase.Counting -> if (cueVisible && state.count == 0) ChangeCueScreen(name)
             Phase.Closed -> Unit

@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.lazy.TransformingLazyColumn
+import androidx.wear.compose.foundation.lazy.TransformingLazyColumnState
 import androidx.wear.compose.foundation.lazy.items
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.Button
@@ -33,7 +34,6 @@ import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SurfaceTransformation
 import androidx.wear.compose.material3.Text
-import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
 import id.my.sageri.dzikrtally.R
 import id.my.sageri.dzikrtally.domain.FREE_ID
@@ -48,15 +48,16 @@ fun DzikirListScreen(
     onDetail: (String) -> Unit,
     onHistory: () -> Unit,
     onSettings: () -> Unit,
+    listState: TransformingLazyColumnState = rememberTransformingLazyColumnState(),
 ) {
-    val listState = rememberTransformingLazyColumnState()
-    val spec = rememberTransformationSpec()
+    val spec = rememberCurveSpec()
+    val topRowSpec = rememberTopRowSpec()
     val colors = MaterialTheme.colorScheme
     val detailLabel = stringResource(R.string.open_detail)
     ScreenScaffold(scrollState = listState) { padding ->
-        TransformingLazyColumn(state = listState, contentPadding = roomForLastRow(padding)) {
+        TransformingLazyColumn(state = listState, contentPadding = listPadding(padding), verticalArrangement = Arrangement.spacedBy(RowGap)) {
             item {
-                Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally)) {
+                Row(Modifier.fillMaxWidth().followCurve(this, topRowSpec), Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally)) {
                     TopIcon(R.drawable.ic_history, R.string.history, onHistory)
                     TopIcon(R.drawable.ic_settings, R.string.settings, onSettings)
                 }
@@ -76,14 +77,14 @@ fun DzikirListScreen(
                     onClick = { onPick(id) },
                     onLongClick = if (id == FREE_ID) null else ({ onDetail(id) }),
                     onLongClickLabel = detailLabel,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 40.dp).transformedHeight(this, spec),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = RowMinHeight).transformedHeight(this, spec),
                     transformation = SurfaceTransformation(spec),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (active) colors.primary else colors.surfaceContainer,
                         contentColor = content,
                     ),
                 ) {
-                    Text(stringResource(nameOf(id)), Modifier.weight(1f), style = BaseTextStyle.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold))
+                    Text(stringResource(nameOf(id)), Modifier.weight(1f), style = BaseTextStyle.copy(fontSize = 14.5.sp, fontWeight = FontWeight.SemiBold))
                     targetOf(id)?.let { Text(it.toString(), Modifier.padding(start = 6.dp), style = BaseTextStyle.copy(fontSize = 12.sp, fontWeight = FontWeight.Medium)) }
                 }
             }

@@ -75,7 +75,24 @@ Hasil 5A, 24 Desember 2026, SM-L300, kecerahan jam paling tinggi, Tasbih, diketu
 5B-5D dikerjakan sekaligus atas permintaan Geri, 24 Desember 2026. Semua hasil berikut dari uji otomatis di SM-L300. Geri belum mencobanya.
 - 5B: posisi teks redup mengikuti waktu. Dari 8 posisi yang direkam, tidak ada piksel yang menyala di semuanya, dan teks terjauh berjarak 198 px dari pusat (tepi layar 216 px).
 - 5C: diuji dengan ukuran Besar dan skala huruf jam 1,3. Yang diperbaiki: jarak nama dan target di Daftar, lebar tombol Simpan, ikon tombol situs di Tentang yang hilang, dan baris terakhir rincian Riwayat yang terpotong lengkung layar.
-- Semua daftar diberi ruang bawah 21% tinggi layar, supaya tombol terakhir tidak terpotong lengkung layar saat mentok bawah.
+- Semua daftar diberi ruang bawah 21% tinggi layar (24% sejak 1.1.0), supaya tombol terakhir tidak terpotong lengkung layar saat mentok bawah.
 - 5D: satu kejadian bezel mengubah angka paling banyak satu langkah, dan sisa putaran dibuang saat berbalik arah. Daftar, Riwayat, Pengaturan, dan Detail bergulir. Bezel tidak melakukan apa pun di penghitung.
 - Belum teruji: putaran bezel dengan jari, terutama putaran cepat. Uji otomatis mengirim kejadian putaran lewat adb.
 - Saat huruf jam diperbesar, ukuran huruf penghitung tetap. Hanya jarak antarbaris bacaan panjang yang bergeser beberapa piksel, tanpa ada yang terpotong. Layar Lanjutkan sesi dan Target tercapai juga muat (bahasa Indonesia).
+
+# Versi 1.1.0 Beta
+
+Berhenti setelah tiap tahap untuk dicoba Geri di jam.
+- Cek jam: dukungan gestur Google dan tangkapan layar menu Pengaturan One UI. Selesai 25 Desember 2026: jam Geri (One UI 9 Watch, API 37) tidak mendukung gestur Google, jadi tetap memakai pendeteksi sendiri.
+- Tahap A: kecerahan mode redup dan efek mengecil di semua daftar.
+- Tahap B: geser ke atas membuka daftar, geser ke bawah menutupnya.
+- Tahap C: gestur Google dengan pendeteksi sendiri sebagai cadangan. Menunggu hasil cek jam.
+- Tahap D: teks empat bahasa, Cara pakai, README, dan APK rilis yang diuji di jam.
+- Versi uji (debug) terpasang sebagai aplikasi terpisah bernama Dzikr Uji (`id.my.sageri.dzikrtally.uji`), supaya data versi rilis di jam tidak tersentuh.
+- Hasil Tahap A, 25 Desember 2026: 94 unit test lolos. Daftar, Pengaturan, Riwayat, contoh redup, dan tata letak Arab diperiksa di emulator ponsel yang diatur 432 x 432. Belum dicoba di jam.
+- Hasil Tahap B, 25 Desember 2026: 100 unit test lolos. Buka, tutup, batal, geseran dari -1 dan Reset, geseran dari mode redup, dan geser ke kanan diuji di jam dengan geseran tiruan lewat adb. Belum dicoba Geri dengan jari.
+- Perbaikan Tahap B dari rekaman layar Geri, 25 Desember 2026: animasi pindah halaman tidak lagi terlihat di balik panel saat daftar ditarik turun, dan ketuk nama dzikir juga menaikkan daftar dari bawah.
+- Hasil Tahap C, 25 Desember 2026: 104 unit test lolos. Di jam Geri, Double memakai pendeteksi sendiri, dan sensornya menyala hanya di penghitung dan mode redup. Jalur gestur Google belum diuji sama sekali: Geri memilih tidak mengunduh emulator Wear OS 7. Tulis "belum diuji" di keterangan rilis. Pinch belum dicoba Geri setelah perubahan ini.
+- Hasil Tahap D, 25 Desember 2026: versi 1.1.0-beta (versionCode 2), 113 unit test lolos. Pengaturan dan Cara pakai diperiksa di jam dalam empat bahasa memakai salinan build rilis bernama Dzikr Uji. Pada huruf jam 1,3 kali, judul panjang kini mengecil sampai muat. APK rilis bertanda tangan Geri belum dibuat dan belum dicoba di jam.
+- Tur interaktif, 25 Desember 2026: 116 unit test lolos. Tur dijalankan di jam dalam empat bahasa dengan sentuhan tiruan lewat adb, termasuk sebagai pengguna baru. Versi teks untuk pembaca layar belum diuji dengan TalkBack. Belum dicoba Geri dengan jari.
+- APK rilis 1.1.0-beta, 26 Desember 2026: tanda tangannya sama dengan 1.0.0. Dipasang di atas 1.0.0 di jam Geri. Sesi, riwayat, dan pengaturan tetap ada, tanpa crash. Tur sudah disetujui Geri di Dzikr Uji.

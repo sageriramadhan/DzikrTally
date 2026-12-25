@@ -4,7 +4,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class Buzz { MULTIPLE, TARGET, ASK }
+enum class Buzz { MULTIPLE, TARGET, ASK, PINCH }
 
 data class CounterState(
     val activeId: String = FREE_ID,

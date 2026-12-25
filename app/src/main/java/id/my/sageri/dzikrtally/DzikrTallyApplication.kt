@@ -9,6 +9,7 @@ import id.my.sageri.dzikrtally.data.CounterStore
 import id.my.sageri.dzikrtally.data.Haptics
 import id.my.sageri.dzikrtally.data.PinchSensor
 import id.my.sageri.dzikrtally.data.SettingsStore
+import id.my.sageri.dzikrtally.data.SystemPinch
 import id.my.sageri.dzikrtally.domain.Buzz
 import id.my.sageri.dzikrtally.domain.CounterState
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
@@ -51,7 +52,8 @@ class DzikrTallyApplication : Application() {
 
     private val pendingSettings = Channel<Settings>(Channel.CONFLATED)
     val pinchSensor by lazy { PinchSensor(this) }
-    private val haptics by lazy { Haptics(this, onPlay = pinchSensor::disturb) { settings.value.vibration } }
+    val systemPinch by lazy { SystemPinch(this) }
+    private val haptics by lazy { Haptics(this, onPlay = pinchSensor::disturb) { settings.value.vibrationOf(it) } }
 
     fun changeSettings(new: Settings) {
         val old = _settings.value
@@ -59,6 +61,7 @@ class DzikrTallyApplication : Application() {
         pendingSettings.trySend(new)
         // Contoh getaran, supaya tingkatnya bisa langsung dirasakan.
         if (new.vibration != old.vibration) haptics.play(Buzz.MULTIPLE)
+        if (new.pinchVibration != old.pinchVibration) haptics.play(Buzz.PINCH)
     }
 
     override fun onCreate() {

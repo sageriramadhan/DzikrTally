@@ -39,12 +39,13 @@
     <string name="pinch_single_note">Bisa salah hitung</string>
     <string name="pinch_double">Double</string>
     <string name="pinch_sensitivity">Sensitivitas pinch</string>
+    <string name="pinch_vibration">Getaran saat pinch</string>
     <string name="level_low">Rendah</string>
     <string name="level_medium">Sedang</string>
     <string name="level_high">Tinggi</string>
     <string name="settings_display">Tampilan</string>
-    <string name="settings_display_hint">Warna dan huruf</string>
-    <string name="vibration">Tingkat getaran</string>
+    <string name="settings_display_hint">Warna, huruf, dan redup</string>
+    <string name="vibration">Kuat getar hitungan</string>
     <string name="vibration_light">Lembut</string>
     <string name="vibration_medium">Sedang</string>
     <string name="vibration_strong">Kuat</string>
@@ -61,6 +62,10 @@
     <string name="idle_limit">Batas tanpa aktivitas</string>
     <string name="idle_30s">30 detik</string>
     <string name="idle_1m">1 menit</string>
+    <string name="dim_level">Kecerahan redup</string>
+    <string name="dim_lowest">Sangat redup</string>
+    <string name="dim_low">Redup</string>
+    <string name="dim_high">Terang</string>
     <string name="color">Warna</string>
     <string name="color_emerald">Hijau zamrud</string>
     <string name="color_blue">Biru</string>
@@ -106,9 +111,14 @@
     <string name="welcome_next">Lanjut</string>
     <string name="howto_title">Cara pakai</string>
     <string name="howto_1">Ketuk layar untuk menambah hitungan</string>
-    <string name="howto_2">Ketuk nama dzikir untuk mengganti bacaan</string>
-    <string name="howto_wake">Geser ke atas saat layar redup</string>
+    <string name="howto_2">Geser ke atas untuk mengganti bacaan</string>
+    <string name="howto_wake">Saat redup, geser ke atas agar terang</string>
     <string name="howto_pinch">Pinch ada di Pengaturan</string>
+    <string name="tour_count">Ketuk di mana saja untuk menghitung</string>
+    <string name="tour_buttons">Kurangi satu, atau tahan untuk reset</string>
+    <string name="tour_wake">Geser ke atas agar terang</string>
+    <string name="tour_skip">Lewati</string>
+    <string name="tour_ready">Siap berdzikir</string>
     <string name="welcome_go">Berdzikir</string>
 
     <!-- Bahasa, Panduan, dan Tentang -->

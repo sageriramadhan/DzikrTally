@@ -76,10 +76,11 @@ fun AboutScreen(onBack: () -> Unit) {
             opened = null
         }
     }
+    val spec = rememberCurveSpec()
     BackList(stringResource(R.string.about), onBack) {
         item {
             Row(
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().followCurve(this, spec),
                 horizontalArrangement = Arrangement.spacedBy(6.5.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -94,14 +95,14 @@ fun AboutScreen(onBack: () -> Unit) {
             }
         }
         item {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxWidth().followCurve(this, spec), horizontalAlignment = Alignment.CenterHorizontally) {
                 Styled(stringResource(R.string.version, appVersion()), noteStyle, color = colors.onSurfaceVariant)
                 Styled(stringResource(R.string.made_by), noteStyle, Modifier.padding(top = 6.dp), colors.onSurfaceVariant)
                 Styled(stringResource(R.string.author), noteStyle)
             }
         }
         item {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Box(Modifier.fillMaxWidth().followCurve(this, spec), contentAlignment = Alignment.Center) {
                 Button(
                     onClick = {
                         if (!sending) scope.launch {
@@ -131,7 +132,7 @@ fun AboutScreen(onBack: () -> Unit) {
             val message = opened?.let { stringResource(if (it) R.string.opened_on_phone else R.string.phone_unavailable) }
             Styled(
                 message.orEmpty(), noteStyle,
-                Modifier.fillMaxWidth().heightIn(min = 14.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                Modifier.fillMaxWidth().followCurve(this, spec).heightIn(min = 14.dp).semantics { liveRegion = LiveRegionMode.Polite },
                 colors.onSurfaceVariant,
             )
         }

@@ -7,6 +7,9 @@ enum class Accent { EMERALD, BLUE, PURPLE, GOLD, WHITE }
 /** [HIDDEN] hanya menyembunyikan teks di layar penghitung. */
 enum class TextScale { SMALL, MEDIUM, LARGE, HIDDEN }
 
+/** Kecerahan jendela di mode redup, dari 0 sampai 1. */
+enum class DimLevel(val brightness: Float) { LOWEST(0.1f), LOW(0.25f), MEDIUM(0.35f), HIGH(0.5f) }
+
 /** Angka tetap 0-9 di semua bahasa, sama seperti di penghitung. */
 enum class Language(val tag: String, val nativeName: String) {
     ID("id", "Bahasa Indonesia"),
@@ -40,6 +43,8 @@ data class Settings(
     val idleSeconds: Int = 60,
     /** Waktu dari hitungan terakhir sampai mode redup. */
     val dimMs: Int = 1_500,
+    /** Bawaan 10%, sama dengan versi 1.0. */
+    val dimLevel: DimLevel = DimLevel.LOWEST,
     val accent: Accent = Accent.EMERALD,
     val arabicSize: TextScale = TextScale.MEDIUM,
     val latinSize: TextScale = TextScale.MEDIUM,
@@ -47,7 +52,11 @@ data class Settings(
     /** Mati secara bawaan karena berisiko salah hitung. */
     val pinch: PinchMode = PinchMode.OFF,
     val pinchSensitivity: PinchSensitivity = PinchSensitivity.MEDIUM,
+    /** Denyut setiap pinch terhitung. Terpisah dari [vibration]. */
+    val pinchVibration: Vibration = Vibration.MEDIUM,
 ) {
+    fun vibrationOf(buzz: Buzz) = if (buzz == Buzz.PINCH) pinchVibration else vibration
+
     companion object {
         val MULTIPLES = listOf(11, 33, 99, 100)
         val MULTIPLE_RANGE = 1..999

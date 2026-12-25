@@ -8,6 +8,7 @@ import id.my.sageri.dzikrtally.data.SettingsStore
 import id.my.sageri.dzikrtally.domain.Accent
 import id.my.sageri.dzikrtally.domain.Buzz
 import id.my.sageri.dzikrtally.domain.CounterState
+import id.my.sageri.dzikrtally.domain.DimLevel
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.DzikirSession
 import id.my.sageri.dzikrtally.domain.Language
@@ -84,6 +85,13 @@ class SettingsTest {
     }
 
     @Test
+    fun `kecerahan redup bawaan sama dengan versi 1_0 dan tingkatnya menaik`() {
+        assertEquals(0.1f, Settings().dimLevel.brightness)
+        val levels = DimLevel.entries.map { it.brightness }
+        assertEquals(levels.sorted().distinct(), levels)
+    }
+
+    @Test
     fun `pinch mati secara bawaan`() = assertEquals(PinchMode.OFF, Settings().pinch)
 
     @Test
@@ -94,8 +102,8 @@ class SettingsTest {
     @Test
     fun `pengaturan bertahan setelah dibuka ulang`() {
         val changed = Settings(
-            Language.AR, true, Vibration.STRONG, 40, false, 30, 10_000, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
-            PinchMode.DOUBLE, PinchSensitivity.HIGH,
+            Language.AR, true, Vibration.STRONG, 40, false, 30, 10_000, DimLevel.HIGH, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
+            PinchMode.DOUBLE, PinchSensitivity.HIGH, Vibration.LIGHT,
         )
         withStore { it.save(changed) }
         assertEquals(changed, withStore { it.load() })
@@ -112,6 +120,7 @@ class SettingsTest {
             it[intPreferencesKey("multiple")] = 0
             it[intPreferencesKey("idle_seconds")] = 5
             it[intPreferencesKey("dim_ms")] = 0
+            it[stringPreferencesKey("dim_level")] = "GELAP"
         }
         assertEquals(Settings(), SettingsStore(store).load())
         job.cancelAndJoin()

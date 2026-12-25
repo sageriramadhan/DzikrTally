@@ -17,11 +17,15 @@ android {
         applicationId = "id.my.sageri.dzikrtally"
         minSdk = 30
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0-beta"
+        versionCode = 2
+        versionName = "1.1.0-beta"
     }
 
     buildTypes {
+        debug {
+            // Versi uji terpasang berdampingan, jadi data versi rilis di jam tidak tersentuh.
+            applicationIdSuffix = ".uji"
+        }
         release {
             optimization {
                 enable = true
