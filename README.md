@@ -60,7 +60,6 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 - Kotlin, with Compose for Wear OS and Material 3
 - DataStore and kotlinx.serialization for storage on the watch
 - Counting and session logic kept apart from the UI, so it can be tested without a watch
-- [Remotion](https://www.remotion.dev) for the demo video
 - Built with help from Claude Code
 
 ## Project structure
@@ -72,7 +71,6 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 | `docs/` | Specification, decisions, and technical notes (Indonesian) |
 | `rancangan/` | Screen designs and prototype |
 | `buku-panduan/` | User guide and its source |
-| `video-demo/` | Demo video project |
 
 ## Known limitations
 
