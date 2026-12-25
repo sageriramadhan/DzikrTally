@@ -44,7 +44,7 @@ Everything stays on your watch. There are no accounts, servers, ads, or analytic
 - A watch with Wear OS 3 (API 30) or later
 - An accelerometer and a gyroscope, for pinch counting only
 
-Version 1.0.0-beta has been tested on a Galaxy Watch7 40 mm running Wear OS 6. Other watches have not been tested yet.
+Dzikr Tally has been tested on a Galaxy Watch7 40 mm running Wear OS 6 and Wear OS 7. Other watches have not been tested yet.
 
 ## Build from source
 
