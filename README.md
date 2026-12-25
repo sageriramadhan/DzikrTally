@@ -70,7 +70,7 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 | `data/` | Dzikr texts and interface strings |
 | `docs/` | Specification, decisions, and technical notes (Indonesian) |
 | `rancangan/` | Screen designs and prototype |
-| `buku-panduan/` | User guide and its source |
+| `buku-panduan/` | User guide (PDF, Indonesian) |
 
 ## Known limitations
 
