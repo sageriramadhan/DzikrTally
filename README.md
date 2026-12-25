@@ -27,11 +27,92 @@ Hitung dzikir dari pergelangan tangan. Tanpa ponsel, akun, atau internet.
 
 ---
 
+## Bahasa Indonesia
+
+**Daftar Isi:** [Unduh](#unduh) · [Panduan pemasangan](INSTALL.md#bahasa-indonesia) · [Fitur](#fitur) · [Privasi](#privasi) · [Yang diperlukan](#yang-diperlukan) · [_Build_](#build-dari-source-code) · [Teknologi](#teknologi) · [Berkontribusi](#berkontribusi) · [Limitasi](#keterbatasan-saat-ini) · [Lisensi](#license)
+
+⌚ Dzikr Tally adalah tasbih digital untuk Wear OS. Hitung dzikir langsung dari pergelangan tangan, tanpa ponsel, akun, atau internet.
+
+### Unduh
+
+Unduh APK beta di [_Releases_](https://github.com/sageriramadhan/DzikrTally/releases). Ingat! Ini aplikasi jam, jadi pasang di jam, bukan di ponsel. [Panduan Lengkapnya bisa cek disini](INSTALL.md#bahasa-indonesia) Panduan tersebut menjelaskan caranya lewat Windows, Mac, dan ponsel Android.
+
+Cara memakai aplikasinya ada di [Buku Panduan Pengguna (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf).
+
+Aplikasi ini masih versi beta. Tentunya Aplikasi ini memiliki [keterbatasannya](#keterbatasan-saat-ini), anda dapat melakukan [_Report_](https://github.com/sageriramadhan/DzikrTally/issues) jika menemui Kendala.
+
+### Fitur
+
+- **Ketuk di mana saja untuk menghitung.** Seluruh layar adalah dapat digunakan untuk Dzikir.
+- **_Haptic Feedback._** Jam bergetar di setiap kelipatan yang Anda pilih, misalnya 33, dan saat target tercapai.
+- **_Interactive Product Tour._** Saat pertama dibuka, tur singkat mengajak Anda mencoba setiap fitur secara langsung.
+- **Sepuluh dzikir dan penghitung bebas.** Teks Arab, latin, dan arti, dengan target 1 sampai 999 untuk setiap dzikir.
+- **Menghitung dengan pinch.** Tambah hitungan dengan satu atau dua cubitan jari, tanpa menyentuh layar. Denyut lembut di pergelangan menandai setiap hitungan, dan bisa diatur atau dimatikan.
+- **Sesi dan riwayat.** Lanjutkan sesi yang belum tuntas, dan ada Riwayat untuk lihat kembali sampai 14 hari terakhir.
+- **Sesuaikan tampilannya.** Lima warna tema, serta ukuran huruf terpisah untuk Arab, latin, dan arti.
+- **Empat bahasa.** Indonesia, Inggris, Melayu, dan Arab.
+
+### Privasi
+
+Semua data tetap di jam Anda. Tidak ada akun, _server_, iklan, atau analitik, dan aplikasi hanya meminta izin getar. Sensor gerak hanya aktif saat penghitung terbuka dan _pinch_ dinyalakan.
+
+### Yang diperlukan
+
+- Jam dengan Wear OS 3 (API 30) atau lebih baru
+- Akselerometer dan Giroskop pada Jam
+
+Dzikr Tally sudah diuji di Galaxy Watch7 40 mm dengan Wear OS 6 dan Wear OS 7.
+
+### _Build_ dari _Source Code_
+
+Buka proyek ini di Android Studio, atau CLI. Perintah berikut untuk Windows PowerShell:
+
+```powershell
+git clone https://github.com/sageriramadhan/DzikrTally.git
+cd DzikrTally
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"   # sesuaikan jika perlu
+
+.\gradlew.bat testDebugUnitTest   # jalankan unit test
+.\gradlew.bat assembleDebug       # buat APK
+.\gradlew.bat installDebug        # pasang di jam yang tersambung lewat adb
+```
+
+Anda juga memerlukan Android SDK. Android Studio mengatur lokasinya secara otomatis. Tanpa Android Studio, atur `ANDROID_HOME` secara manual.
+
+### Teknologi
+
+- Kotlin, dengan Compose for Wear OS dan Material 3
+- DataStore dan kotlinx.serialization untuk penyimpanan di jam
+- Logika hitungan dan sesi dipisahkan dari tampilan, jadi bisa diuji tanpa jam
+- Dibuat dengan bantuan Claude Code
+
+### Struktur proyek
+
+| Folder | Isi |
+|---|---|
+| `app/` | Aplikasi Wear OS |
+| `data/` | Bacaan dzikir dan teks antarmuka |
+| `docs/` | Spesifikasi, keputusan, dan catatan teknis (bahasa Indonesia) |
+| `buku-panduan/` | Buku panduan pengguna (PDF, bahasa Indonesia) |
+
+### Berkontribusi
+
+**Mohon jangan mengubah bacaan dzikir.** Teks Arab, latin, arti, dan target di `data/dzikir.json` harus tetap seperti apa adanya. Jika ada yang tampak salah, [_Report on Issues_](https://github.com/sageriramadhan/DzikrTally/issues) beserta rujukannya, bukan dengan mengubahnya langsung.
+
+### Keterbatasan saat ini
+
+- **Bacaan dan target dzikir belum diperiksa Pihak yang berkompeten.** Jika menemukan kesalahan, silakan [_Report on Issues_](https://github.com/sageriramadhan/DzikrTally/issues).
+- _Pinch_ bisa terlewat atau terhitung lebih. Jika jumlahnya harus tepat, ketuk layar.
+- Di jam yang mendukung Google One Handed Gesture, Double Pinch memanfaatkan Fitur tersebut.
+- Terjemahan yang ada pada Aplikasi belum diperiksa penutur asli.
+
+---
+
 ## English
 
 **Contents:** [Download](#download) · [Install guide](INSTALL.md#english) · [Features](#features) · [Privacy](#privacy) · [Requirements](#requirements) · [Build](#build-from-source) · [Tech stack](#tech-stack) · [Contributing](#contributing) · [Limitations](#known-limitations) · [License](#license)
 
-Dzikr Tally is a standalone digital tasbih for Wear OS. Count your dzikr right from your wrist, without a phone, an account, or internet.
+⌚ Dzikr Tally is a standalone digital tasbih for Wear OS. Count your dzikr right from your wrist, without a phone, an account, or internet.
 
 ### Download
 
@@ -44,8 +125,6 @@ This is a beta. Please read the [known limitations](#known-limitations) first, a
 ### Features
 
 - **Tap anywhere to count.** The whole screen is the button, so you don't have to look for it.
-- **Keeps counting while dimmed.** The screen dims to save battery, and taps still count. Choose from four brightness levels.
-- **Swipe up to switch dzikr.** The list slides up over the counter, and a swipe down closes it.
 - **Haptic Feedback.** The watch vibrates at every multiple you choose, such as 33, and when you reach your target.
 - **Interactive Product Tour.** A short first-run tour lets you try each gesture on the counter itself.
 - **Ten dzikr plus a free counter.** Arabic text, transliteration, and meaning, with a target from 1 to 999 for each.
@@ -107,89 +186,6 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 - Pinch detection can miss or add a count. When the exact number matters, tap the screen.
 - On watches that support Google's one-handed gesture, double pinch uses it instead of the app's own detector. This has not been tested, because the test watch does not support it.
 - The translations have not been checked by native speakers.
-
----
-
-## Bahasa Indonesia
-
-**Konten:** [Unduh](#unduh) · [Panduan pemasangan](INSTALL.md#bahasa-indonesia) · [Fitur](#fitur) · [Privasi](#privasi) · [Yang diperlukan](#yang-diperlukan) · [Build](#build-dari-kode-sumber) · [Teknologi](#teknologi) · [Berkontribusi](#berkontribusi) · [Limitasu](#keterbatasan-saat-ini) · [Lisensi](#lisensi)
-
-Dzikr Tally adalah tasbih digital mandiri untuk Wear OS. Hitung dzikir langsung dari pergelangan tangan, tanpa ponsel, akun, atau internet.
-
-### Unduh
-
-Unduh APK beta di [Releases](https://github.com/sageriramadhan/DzikrTally/releases). Ingat! Ini aplikasi jam, jadi pasang di jam, bukan di ponsel. [Panduan Lengkapnya bisa cek disini](INSTALL.md#bahasa-indonesia) Panduan tersebut menjelaskan caranya lewat Windows, Mac, dan ponsel Android.
-
-Cara memakai aplikasinya ada di [Buku Panduan Pengguna (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf).
-
-Aplikasi ini masih versi beta. Tentunya Aplikasi ini memiliki [keterbatasannya](#keterbatasan-saat-ini), anda dapat melakukan [Report](https://github.com/sageriramadhan/DzikrTally/issues) jika menemui Kendala.
-
-### Fitur
-
-- **Ketuk di mana saja untuk menghitung.** Seluruh layar adalah tombol, jadi Anda tidak perlu mencarinya.
-- **Tetap menghitung saat redup.** Layar meredup supaya hemat baterai, dan ketukan tetap terhitung. Ada empat tingkat kecerahan.
-- **Geser ke atas untuk mengganti dzikir.** Daftar naik menutupi penghitung, dan geser ke bawah untuk menutupnya.
-- **Haptic Feedback.** Jam bergetar di setiap kelipatan yang Anda pilih, misalnya 33, dan saat target tercapai.
-- **Interactive Product Tour.** Saat pertama dibuka, tur singkat mengajak Anda mencoba setiap gerakan langsung di penghitung.
-- **Sepuluh dzikir dan penghitung bebas.** Teks Arab, latin, dan arti, dengan target 1 sampai 999 untuk setiap dzikir.
-- **Menghitung dengan pinch.** Tambah hitungan dengan satu atau dua cubitan jari, tanpa menyentuh layar. Denyut lembut di pergelangan menandai setiap hitungan, dan bisa diatur atau dimatikan.
-- **Sesi dan riwayat.** Lanjutkan sesi yang terputus, dan lihat kembali 14 hari terakhir.
-- **Sesuaikan tampilannya.** Lima warna tema, serta ukuran huruf terpisah untuk Arab, latin, dan arti.
-- **Empat bahasa.** Indonesia, Inggris, Melayu, dan Arab, dengan tata letak kanan ke kiri untuk bahasa Arab.
-
-### Privasi
-
-Semua data tetap di jam Anda. Tidak ada akun, server, iklan, atau analitik, dan aplikasi hanya meminta izin getar. Sensor gerak hanya aktif saat penghitung terbuka dan pinch dinyalakan.
-
-### Yang diperlukan
-
-- Jam dengan Wear OS 3 (API 30) atau lebih baru
-- Akselerometer dan giroskop pada Jam
-
-Dzikr Tally sudah diuji di Galaxy Watch7 40 mm dengan Wear OS 6 dan Wear OS 7.
-
-### Build dari kode sumber
-
-Buka proyek ini di Android Studio, atau CLI. Perintah berikut untuk Windows PowerShell:
-
-```powershell
-git clone https://github.com/sageriramadhan/DzikrTally.git
-cd DzikrTally
-$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"   # sesuaikan jika perlu
-
-.\gradlew.bat testDebugUnitTest   # jalankan unit test
-.\gradlew.bat assembleDebug       # buat APK
-.\gradlew.bat installDebug        # pasang di jam yang tersambung lewat adb
-```
-
-Anda juga memerlukan Android SDK. Android Studio mengatur lokasinya secara otomatis. Tanpa Android Studio, atur `ANDROID_HOME` secara manual.
-
-### Teknologi
-
-- Kotlin, dengan Compose for Wear OS dan Material 3
-- DataStore dan kotlinx.serialization untuk penyimpanan di jam
-- Logika hitungan dan sesi dipisahkan dari tampilan, jadi bisa diuji tanpa jam
-- Dibuat dengan bantuan Claude Code
-
-### Struktur proyek
-
-| Folder | Isi |
-|---|---|
-| `app/` | Aplikasi Wear OS |
-| `data/` | Bacaan dzikir dan teks antarmuka |
-| `docs/` | Spesifikasi, keputusan, dan catatan teknis (bahasa Indonesia) |
-| `buku-panduan/` | Buku panduan pengguna (PDF, bahasa Indonesia) |
-
-### Berkontribusi
-
-**Mohon jangan mengubah bacaan dzikir.** Teks Arab, latin, arti, dan target di `data/dzikir.json` harus tetap seperti apa adanya. Jika ada yang tampak salah, [Report on Issues](https://github.com/sageriramadhan/DzikrTally/issues) beserta rujukannya, bukan dengan mengubahnya langsung.
-
-### Keterbatasan saat ini
-
-- **Bacaan dan target dzikir belum diperiksa Pihak yang berkompeten.** Jika menemukan kesalahan, silakan [Report on Issues](https://github.com/sageriramadhan/DzikrTally/issues).
-- Pinch bisa terlewat atau terhitung lebih. Jika jumlahnya harus tepat, ketuk layar.
-- Di jam yang mendukung Google One Hand Gesture, Double Pinch memanfaatkan Fitur tersebut.
-- Terjemahan yang ada pada Aplikasi belum diperiksa penutur asli.
 
 ---
 ### License
