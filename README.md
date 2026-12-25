@@ -11,9 +11,7 @@ Count your dzikr from your wrist. No phone, no account, no internet.
 ![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF)
 ![Version 1.0.0](https://img.shields.io/badge/version-1.0.0-1FC98B)
 
-<img src="buku-panduan/gambar/hitung.png" width="190" alt="Counter screen showing 12 of 33">
-<img src="buku-panduan/gambar/redup.png" width="190" alt="Dimmed counter screen">
-<img src="buku-panduan/gambar/target.png" width="190" alt="Target reached screen">
+<img src="docs/gambar/layar-readme.png" width="640" alt="Three watch screens: counting 12 of 33, the dimmed counter, and target reached">
 
 [Features](#features) · [Requirements](#requirements) · [Build](#build-from-source) · [User guide (PDF, Indonesian)](buku-panduan/Panduan-Dzikr-Tally-A5.pdf) · [Bahasa Indonesia](#bahasa-indonesia)
 
