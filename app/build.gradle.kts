@@ -17,8 +17,8 @@ android {
         applicationId = "id.my.sageri.dzikrtally"
         minSdk = 30
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.1.0-beta"
+        versionCode = 3
+        versionName = "1.2.0-beta"
     }
 
     buildTypes {
@@ -58,6 +58,14 @@ dependencies {
     implementation(libs.androidx.wear.compose.navigation)
     implementation(libs.androidx.wear.compose.ui.tooling)
     implementation(libs.androidx.wear.remote.interactions)
+    // Kartu (tile) bulat, library stabil.
+    implementation(libs.androidx.wear.tiles)
+    implementation(libs.androidx.wear.protolayout)
+    implementation(libs.androidx.wear.protolayout.material3)
+    // Widget kecil Wear OS 7. Semuanya masih alpha.
+    implementation(libs.androidx.glance.wear)
+    implementation(libs.androidx.compose.remote.creation)
+    implementation(libs.androidx.wear.compose.remote.material3)
     implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
     debugImplementation(libs.androidx.compose.ui.tooling)

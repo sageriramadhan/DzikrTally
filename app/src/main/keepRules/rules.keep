@@ -10,3 +10,10 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# Widget Wear OS: library alpha belum membawa aturannya sendiri. Tanpa ini pembaruan widget bisa
+# berhenti diam-diam di versi rilis.
+-keepattributes RuntimeVisibleAnnotations
+-keep @interface androidx.glance.wear.AssociateWithGlanceWearWidget { *; }
+-keep @androidx.glance.wear.AssociateWithGlanceWearWidget class *
+-keep class * extends androidx.glance.wear.GlanceWearWidget { <init>(...); }

@@ -1,4 +1,4 @@
-# Spesifikasi Dzikr Tally 1.1.0
+# Spesifikasi Dzikr Tally 1.2.0
 
 Ukuran di prototipe memakai kanvas 432 x 432 px. Ubah ke dp sesuai kepadatan layar jam, dan uji di jam sungguhan.
 
@@ -119,6 +119,16 @@ Ukuran Besar mengecilkan angka supaya bacaan tidak menyentuh tombol. Bacaan panj
 - Mode redup tidak berubah, termasuk latinnya. Detail dzikir tetap menampilkan bacaan lengkap.
 
 Tombol situs membuka https://sageri.my.id di ponsel, karena jam umumnya tidak punya browser. Hasilnya tertulis di bawah tombol: "Dibuka di ponsel" atau "Ponsel tidak terhubung".
+
+## 10. Kartu dan widget
+Keduanya menampilkan gabungan semua dzikir hari ini, sama dengan "Hari ini" di Riwayat: -1 mengurangi, Reset tidak. Bukan tempat menghitung. Ketukan membuka penghitung. Bahasa dan warna mengikuti aplikasi.
+- Kartu (tile), satu layar penuh, latar hitam: logo di tepi kiri; "Hari ini", angka, dan "Jumlah Dzikir Anda" di tepi kanan; grafik 7 hari terakhir di bawah. Hari ini memakai warna utama, hari lain abu-abu, dan hari kosong berupa garis pendek.
+- Widget kecil (Wear OS 7 ke atas), latar warna tema: logo di kiri, "Hari ini" dan angka di sebelahnya.
+- Belum ada dzikir hari ini: logo diganti wajah Sayu, dan angka diganti "Anda belum dzikir hari ini". Di grafik, hari ini berupa lingkaran putus-putus.
+- "Jumlah Dzikir Anda" dan pesan kosong berwarna putih.
+- Angka panjang mengecil sendiri. Ukuran huruf tidak mengikuti pengaturan huruf jam, karena ruangnya tetap.
+- Bahasa Arab dicerminkan: logo di kanan, dan hari ini di ujung kiri grafik.
+- Isi diperbarui saat penghitung ditutup dan saat hari berganti.
 
 ## Bahasa
 - Versi pertama: Indonesia, Inggris, Melayu, Arab. Delapan lainnya (Thai, Tagalog, Vietnam, Mandarin sederhana, Jepang, Korea, Spanyol, Portugis Brasil) menyusul setelah diperiksa, jadi jangan bisa dipilih dulu.

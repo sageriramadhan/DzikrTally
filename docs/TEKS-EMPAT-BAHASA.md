@@ -216,3 +216,12 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 135 | Ubah target dengan bezel | Adjust target with the bezel | Ubah sasaran dengan bezel | تغيير الهدف بالإطار |
 | 136 | Kurangi | Decrease | Kurangkan | تقليل |
 | 137 | Tambah | Increase | Tambah | زيادة |
+
+## Widget dan kartu
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 138 | Jumlah Dzikir Anda | Your dhikr count | Jumlah zikir anda | عدد أذكارك |
+| 139 | Anda belum dzikir hari ini | No dhikr yet today | Anda belum berzikir hari ini | لم تبدأ الذكر اليوم بعد |
+| 140 | MSSRKJS | SMTWTFS | AISRKJS | حنثرخجس |
+| 141 | Total dzikir hari ini | Total dhikr today | Jumlah zikir hari ini | إجمالي أذكار اليوم |

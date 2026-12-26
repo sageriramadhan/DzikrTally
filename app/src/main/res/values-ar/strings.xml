@@ -132,4 +132,10 @@
     <string name="adjust_target_with_bezel">تغيير الهدف بالإطار</string>
     <string name="decrease">تقليل</string>
     <string name="increase">زيادة</string>
+
+    <!-- Widget dan kartu -->
+    <string name="today_caption">عدد أذكارك</string>
+    <string name="today_empty">لم تبدأ الذكر\nاليوم بعد</string>
+    <string name="weekday_letters">حنثرخجس</string>
+    <string name="surface_hint">إجمالي أذكار اليوم</string>
 </resources>

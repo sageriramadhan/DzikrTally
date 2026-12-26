@@ -157,4 +157,10 @@
     <string name="adjust_target_with_bezel">Ubah sasaran dengan bezel</string>
     <string name="decrease">Kurangkan</string>
     <string name="increase">Tambah</string>
+
+    <!-- Widget dan kartu -->
+    <string name="today_caption">Jumlah zikir anda</string>
+    <string name="today_empty">Anda belum\nberzikir hari ini</string>
+    <string name="weekday_letters">AISRKJS</string>
+    <string name="surface_hint">Jumlah zikir hari ini</string>
 </resources>

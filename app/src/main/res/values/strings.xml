@@ -133,4 +133,10 @@
     <string name="made_by">Dibuat oleh</string>
     <string name="opened_on_phone">Dibuka di ponsel</string>
     <string name="phone_unavailable">Ponsel tidak terhubung</string>
+
+    <!-- Widget dan kartu -->
+    <string name="today_caption">Jumlah Dzikir Anda</string>
+    <string name="today_empty">Anda belum\ndzikir hari ini</string>
+    <string name="weekday_letters">MSSRKJS</string>
+    <string name="surface_hint">Total dzikir hari ini</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wearwidget-provider
+    description="@string/surface_hint"
+    label="@string/app_name"
+    preferredType="SMALL">
+    <container
+        previewImage="@drawable/preview_widget"
+        type="SMALL" />
+</wearwidget-provider>

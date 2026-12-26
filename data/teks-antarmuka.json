@@ -1053,6 +1053,36 @@
         "ms": "Tambah",
         "ar": "زيادة"
       }
+    ],
+    "Widget dan kartu": [
+      {
+        "kunci": "today_caption",
+        "id": "Jumlah Dzikir Anda",
+        "en": "Your dhikr count",
+        "ms": "Jumlah zikir anda",
+        "ar": "عدد أذكارك"
+      },
+      {
+        "kunci": "today_empty",
+        "id": "Anda belum\ndzikir hari ini",
+        "en": "No dhikr yet\ntoday",
+        "ms": "Anda belum\nberzikir hari ini",
+        "ar": "لم تبدأ الذكر\nاليوم بعد"
+      },
+      {
+        "kunci": "weekday_letters",
+        "id": "MSSRKJS",
+        "en": "SMTWTFS",
+        "ms": "AISRKJS",
+        "ar": "حنثرخجس"
+      },
+      {
+        "kunci": "surface_hint",
+        "id": "Total dzikir hari ini",
+        "en": "Total dhikr today",
+        "ms": "Jumlah zikir hari ini",
+        "ar": "إجمالي أذكار اليوم"
+      }
     ]
   }
 }

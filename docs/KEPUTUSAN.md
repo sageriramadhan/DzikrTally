@@ -45,5 +45,23 @@ Disepakati dengan Geri pada 25 Desember 2026.
 | Cara pakai diganti tur interaktif di layar penghitung, masuk 1.1.0 | Permintaan Geri setelah mencoba simulasinya. Geseran dan mode redup lebih mudah dipahami dengan dicoba daripada dibaca. |
 | Baris daftar tetap berbentuk pil, bukan garis pemisah | Pilihan Geri setelah melihat simulasi keduanya. Setiap baris adalah tombol, dan pil menunjukkan batas area ketuknya. |
 
+## Versi 1.2.0 Beta
+
+Disepakati dengan Geri pada 26 Desember 2026 lewat simulasi di komputer.
+
+| Keputusan | Alasan |
+|---|---|
+| Widget kecil dan kartu (tile) bulat satu layar penuh, bukan tempat menghitung | Pinch, mode redup, dan pertanyaan target hanya berjalan di penghitung. |
+| Angkanya gabungan semua dzikir pada hari berjalan | Permintaan Geri. Dalam sehari dzikirnya bisa lebih dari satu. Sama dengan "Hari ini" di Riwayat: -1 mengurangi, Reset tidak. |
+| Jika hari itu belum ada dzikir, tampil wajah sedih dan "Anda belum dzikir hari ini" | Permintaan Geri. Semula "Kamu", lalu disamakan menjadi "Anda" seperti seluruh aplikasi. Mengikuti bahasa aplikasi, dan boleh disingkat jika tidak muat. |
+| "Jumlah Dzikir Anda" dan "Anda belum dzikir hari ini" berwarna putih | Permintaan Geri supaya kontras. |
+| Wajah "Sayu" yang digambar sendiri dengan warna tema, bukan emotikon | Pilihan Geri dari enam wajah. Bentuk emotikon berbeda di tiap merek jam. |
+| Widget ukuran besar diganti kartu bulat satu layar penuh | Permintaan Geri: bentuknya bulat dan tidak berbagi layar dengan widget lain. Widget resmi tidak bisa begitu, sedangkan kartu bisa. |
+| Kartu memuat total hari ini dan grafik 7 hari terakhir, termasuk hari ini | Permintaan Geri supaya ruangnya terpakai. |
+| Latar kartu hitam, logo mengikuti warna tema aplikasi | Pilihan Geri setelah mencoba simulasi interaktif. |
+| Susunan kartu: logo (atau wajah Sayu) di tepi kiri, "Hari ini", angka, dan "Jumlah Dzikir Anda" di tepi kanan, grafik di bawahnya | Permintaan Geri supaya tidak terkesan kosong. Di bahasa Arab dicerminkan. |
+| Tidak ada bagian kartu yang terpotong lengkung jam | Permintaan Geri. Di simulasi, bagian terjauh 207 px dari pusat (tepi layar 216 px). |
+| Huruf dzal di logo widget tepat di tengah, ukurannya sama dengan ikon aplikasi | Permintaan Geri. Sempat dicoba lebih besar (78% lingkaran), ternyata terlalu besar. Memakai bentuk asli dari ikon aplikasi, bukan huruf dari font. Ikon aplikasi tidak diubah. |
+
 ## Status pemeriksaan isi
 Teks dan target disetujui Geri sendiri, belum oleh ustadz. Terjemahan ditulis Claude dan belum diperiksa penutur asli. Sampaikan ini sebelum aplikasi dibagikan ke umum.

@@ -55,6 +55,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         flow.value?.onStop()
+        app.refreshGlances()
         super.onStop()
     }
 

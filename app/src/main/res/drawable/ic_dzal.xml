@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Huruf dzal dari ikon aplikasi, tepat di tengah. Diwarnai saat dipakai di widget dan kartu. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="432"
+    android:viewportHeight="432">
+    <group android:scaleX="0.90" android:scaleY="0.90" android:translateX="21.57" android:translateY="22.45">
+        <group android:scaleX="0.6006" android:scaleY="-0.6006" android:translateX="88.1" android:translateY="383.1">
+            <path android:fillColor="#FFFFFFFF" android:pathData="M168 0Q34 0 34 78Q34 99 42.5 122.5Q51 146 64 159Q89 139 121.0 129.0Q153 119 200 119Q265 119 331 140Q315 169 301.5 191.0Q288 213 277 229Q258 256 243.5 278.5Q229 301 221.0 319.0Q213 337 213 350Q213 382 238.5 411.0Q264 440 297 450Q305 424 316.0 393.0Q327 362 338.5 332.0Q350 302 358 280Q372 242 382.0 209.0Q392 176 392 149Q392 140 386.5 119.5Q381 99 373.0 77.0Q365 55 357 39Q321 21 271.0 10.5Q221 0 168 0Z" />
+        </group>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M193.3,76.0a29.0,29.0 0 1,0 58.0,0a29.0,29.0 0 1,0 -58.0,0z" />
+    </group>
+</vector>

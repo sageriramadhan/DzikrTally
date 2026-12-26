@@ -46,7 +46,7 @@ Langkah ini memunculkan menu tersembunyi yang diperlukan untuk memasang aplikasi
 
 #### A1. Unduh dua berkas
 
-1. **Aplikasinya:** buka [halaman rilis Dzikr Tally](https://github.com/sageriramadhan/DzikrTally/releases). Di rilis paling atas, buka **Assets**, lalu unduh berkas berakhiran `.apk`, misalnya `DzikrTally-1.1.0Beta.apk`.
+1. **Aplikasinya:** buka [halaman rilis Dzikr Tally](https://github.com/sageriramadhan/DzikrTally/releases). Di rilis paling atas, buka **Assets**, lalu unduh berkas berakhiran `.apk`, misalnya `DzikrTally-1.2.0Beta.apk`.
 2. **Alat pemasang dari Google** (SDK Platform-Tools): [untuk Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) atau [untuk Mac](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip). Tautan ini berasal dari [situs resmi Android](https://developer.android.com/tools/releases/platform-tools).
 
 #### A2. Satukan di satu folder
@@ -112,7 +112,7 @@ Setelah muncul `Successfully paired`, kembali satu layar di jam. Pakai alamat da
 Setelah muncul `connected to`, pasang aplikasinya. Sesuaikan nama berkasnya jika versinya berbeda.
 
 ```powershell
-.\adb install -r DzikrTally-1.1.0Beta.apk
+.\adb install -r DzikrTally-1.2.0Beta.apk
 ```
 
 **Mac**
@@ -130,7 +130,7 @@ Urutannya sama, tetapi perintahnya diawali `./`.
 ```
 
 ```bash
-./adb install -r DzikrTally-1.1.0Beta.apk
+./adb install -r DzikrTally-1.2.0Beta.apk
 ```
 
 Jika muncul **Success**, Dzikr Tally sudah terpasang. Lanjut ke [Setelah terpasang](#setelah-terpasang).
@@ -162,6 +162,16 @@ Salah satu pilihannya adalah [GeminiMan WearOS Manager](https://play.google.com/
 
 Cara memakai aplikasinya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf).
 
+#### Menambahkan kartu dan widget
+
+Keduanya menampilkan jumlah dzikir hari ini. Ketuk salah satunya untuk membuka penghitung.
+
+1. Di muka jam, geser ke kiri sampai halaman terakhir, lalu ketuk **+** (**Tambahkan tile**).
+2. Gulir ke **Dzikr Tally**, lalu ketuk.
+3. Pilih yang Anda inginkan. **Kartu** memenuhi satu layar dan memuat grafik 7 hari. **Widget kecil** berbentuk pil dan bisa berbagi halaman dengan widget lain.
+
+Widget kecil hanya ada di Wear OS 7 atau lebih baru. Nama menunya mengikuti Galaxy Watch7 dan bisa berbeda di jam lain.
+
 **Memperbarui ke versi baru.** Unduh APK terbaru, nyalakan lagi **Debug ADB** dan **Debug nirkabel**, lalu ulangi `connect` dan `install -r`. Komputer yang sama biasanya tidak perlu dipasangkan lagi. Hitungan, riwayat, dan pengaturan Anda tetap ada.
 
 **Menghapus aplikasi.** Hapus seperti aplikasi lain di jam. Riwayat dan pengaturan ikut terhapus, dan tidak ada cadangannya.
@@ -178,7 +188,7 @@ Cara memakai aplikasinya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-
 | Gagal saat `connect` | Pastikan memakai port dari layar utama **Debug nirkabel**, bukan dari layar kode. Port ini berganti setiap kali Debug nirkabel dinyalakan. |
 | Tetap tidak tersambung | Pastikan Wi-Fi-nya sama, matikan VPN, dan jaga layar jam tetap menyala. Bisa juga mencoba lewat hotspot ponsel. |
 | Wi-Fi jam mati sendiri | Di **Opsi pengembang**, nyalakan pilihan untuk menonaktifkan Wi-Fi otomatis. Kembalikan setelah selesai. |
-| `more than one device/emulator` | Ada perangkat lain yang tersambung. Cabut ponsel dari kabel USB, atau tulis alamat jamnya: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.1.0Beta.apk` |
+| `more than one device/emulator` | Ada perangkat lain yang tersambung. Cabut ponsel dari kabel USB, atau tulis alamat jamnya: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.2.0Beta.apk` |
 | `failed to stat` atau berkas tidak ditemukan | Berkas `.apk` belum ada di folder platform-tools, atau namanya berbeda. Ketik `DzikrTally` lalu tekan **Tab** supaya namanya terisi sendiri. |
 | `INSTALL_FAILED_MISSING_SHARED_LIBRARY` | Anda sedang memasangnya di ponsel, bukan di jam. |
 | `INSTALL_FAILED_OLDER_SDK` | Sistem jam terlalu lama. Dzikr Tally memerlukan Wear OS 3 atau lebih baru. |
@@ -231,7 +241,7 @@ This reveals a hidden menu that you need for installing the app.
 
 #### A1. Download two files
 
-1. **The app:** open the [Dzikr Tally releases page](https://github.com/sageriramadhan/DzikrTally/releases). In the top release, open **Assets** and download the file ending in `.apk`, for example `DzikrTally-1.1.0Beta.apk`.
+1. **The app:** open the [Dzikr Tally releases page](https://github.com/sageriramadhan/DzikrTally/releases). In the top release, open **Assets** and download the file ending in `.apk`, for example `DzikrTally-1.2.0Beta.apk`.
 2. **Google's install tool** (SDK Platform-Tools): [for Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) or [for Mac](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip). These links come from the [official Android site](https://developer.android.com/tools/releases/platform-tools).
 
 #### A2. Put them in one folder
@@ -297,7 +307,7 @@ After `Successfully paired`, go back one screen on the watch. Use the address on
 After `connected to`, install the app. Adjust the file name if your version is different.
 
 ```powershell
-.\adb install -r DzikrTally-1.1.0Beta.apk
+.\adb install -r DzikrTally-1.2.0Beta.apk
 ```
 
 **Mac**
@@ -315,7 +325,7 @@ The order is the same, but the commands start with `./`.
 ```
 
 ```bash
-./adb install -r DzikrTally-1.1.0Beta.apk
+./adb install -r DzikrTally-1.2.0Beta.apk
 ```
 
 If you see **Success**, Dzikr Tally is installed. Continue to [After installing](#after-installing).
@@ -347,6 +357,16 @@ One option is [GeminiMan WearOS Manager](https://play.google.com/store/apps/deta
 
 The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf) explains how to use the app. It is in Indonesian only.
 
+#### Adding the tile and widget
+
+Both show how many dhikr you have counted today. Tap either one to open the counter.
+
+1. On the watch face, swipe left to the last page, then tap **+** to add a tile.
+2. Scroll to **Dzikr Tally** and tap it.
+3. Choose the one you want. The **tile** fills the screen and charts the last 7 days. The **small widget** is pill-shaped and can share a page with other widgets.
+
+The small widget needs Wear OS 7 or later. The steps follow the Galaxy Watch7 and may differ on other watches.
+
 **Updating to a new version.** Download the latest APK, turn **ADB debugging** and **Wireless debugging** back on, then repeat `connect` and `install -r`. You usually don't need to pair the same computer again. Your counts, history, and settings are kept.
 
 **Removing the app.** Uninstall it like any other app on the watch. This also deletes your history and settings, and there is no backup.
@@ -363,7 +383,7 @@ The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf) explains h
 | `connect` fails | Use the port on the main **Wireless debugging** screen, not the one on the code screen. It changes every time Wireless debugging is turned on. |
 | Still no connection | Check that both are on the same Wi-Fi network, turn off any VPN, and keep the watch screen on. You can also try a phone hotspot. |
 | The watch turns its Wi-Fi off | In **Developer options**, turn on **Turn off automatic Wi-Fi**. Change it back when you are done. |
-| `more than one device/emulator` | Another device is connected. Unplug any phone from USB, or name the watch: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.1.0Beta.apk` |
+| `more than one device/emulator` | Another device is connected. Unplug any phone from USB, or name the watch: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.2.0Beta.apk` |
 | `failed to stat` or file not found | The `.apk` file is not in the platform-tools folder, or its name is different. Type `DzikrTally` and press **Tab** to fill in the name. |
 | `INSTALL_FAILED_MISSING_SHARED_LIBRARY` | You are installing it on a phone, not on the watch. |
 | `INSTALL_FAILED_OLDER_SDK` | The watch software is too old. Dzikr Tally needs Wear OS 3 or later. |
