@@ -56,16 +56,32 @@ data class Settings(
     val pinchVibration: Vibration = Vibration.MEDIUM,
     /** Mati sampai pengguna menyetujuinya. */
     val reminder: Boolean = false,
-    /** Menit sejak 00.00 waktu jam. */
+    /** Menit sejak 00.00 waktu jam. Hanya dipakai selama lokasi atau kota belum ada. */
     val reminderTimes: List<Int> = REMINDER_TIMES,
     /** Pertanyaan pengingat sudah dijawab dan tidak ditampilkan lagi. */
     val reminderAsked: Boolean = false,
+    /** Lokasi terakhir untuk jadwal sholat. Hanya satu yang disimpan, tanpa riwayat. */
+    val location: SavedLocation? = null,
+    /** Nama kota yang dipilih sendiri. Didahulukan dari [location] sampai lokasi diperbarui. */
+    val city: String? = null,
+    /** Kapan pencarian otomatis terakhir gagal, atau 0. */
+    val locationFailedAt: Long = 0,
+    /** Pengingat waktu sholat. Mati sampai pengguna menyalakannya. */
+    val prayerAlert: Boolean = false,
+    val prayerAlertTimes: Set<PrayerTime> = PRAYERS,
+    /** Pengingat dzikir datang [dzikirDelay] menit setelah waktu sholat ini masuk. */
+    val dzikirTimes: Set<PrayerTime> = DZIKIR_TIMES,
+    val dzikirDelay: Int = 20,
 ) {
     fun vibrationOf(buzz: Buzz) = if (buzz == Buzz.PINCH) pinchVibration else vibration
 
     companion object {
         /** 12.30 dan 18.30. */
         val REMINDER_TIMES = listOf(12 * 60 + 30, 18 * 60 + 30)
+        val DZIKIR_TIMES = setOf(PrayerTime.DZUHUR, PrayerTime.ASHAR, PrayerTime.MAGHRIB)
+
+        /** Supaya jam tidak bergetar saat pengguna masih sholat. */
+        val DZIKIR_DELAYS = listOf(10, 20, 30)
         val MINUTES_OF_DAY = 0 until 24 * 60
         val MULTIPLES = listOf(11, 33, 99, 100)
         val MULTIPLE_RANGE = 1..999

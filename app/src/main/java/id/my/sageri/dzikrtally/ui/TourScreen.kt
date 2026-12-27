@@ -165,7 +165,7 @@ fun TourScreen(catalog: DzikirCatalog, language: Language, onDone: () -> Unit) {
             ListSheetOverlay(sheet, { counter(name) }) {
                 DzikirListScreen(
                     ids = catalog.order, activeId = dzikir.id, targetOf = { catalog.find(it)?.defaultTarget },
-                    onPick = {}, onDetail = {}, onHistory = {}, onSettings = {}, listState = sheet.list,
+                    onPick = {}, onDetail = {}, onHistory = {}, onPrayer = {}, onSettings = {}, listState = sheet.list,
                 )
             }
         }

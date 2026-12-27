@@ -1,4 +1,4 @@
-# Spesifikasi Dzikr Tally 1.2.1
+# Spesifikasi Dzikr Tally 1.3.0
 
 Ukuran di prototipe memakai kanvas 432 x 432 px. Ubah ke dp sesuai kepadatan layar jam, dan uji di jam sungguhan.
 
@@ -92,7 +92,7 @@ Pilih bahasa > Salam > Sekilas pandang > Tur > Pertanyaan pengingat > Penghitung
 | Tampilan | Warna | Hijau zamrud |
 | Tampilan | Kecerahan redup: Sangat redup (10%), Redup (25%), Sedang (35%), Terang (50%). Memilih salah satunya menampilkan contoh selama 2 detik | Sangat redup |
 | Tampilan | Ukuran Arab, latin, arti: Kecil, Sedang, Besar, Sembunyikan, dengan pratinjau | Sedang |
-| Pengingat | Ingatkan saya: Mati, Nyala. Dua jam pengingat, tampil jika nyala | Mati, 12.30 dan 18.30 |
+| Pengingat | Sholat dan Dzikir, masing-masing dengan saklar. Setelah nyala, ketuk namanya untuk memilih waktu | Mati. Sholat: kelima waktu. Dzikir: 20 menit setelah Dzuhur, Ashar, dan Maghrib, atau 12.30 dan 18.30 tanpa lokasi |
 | Bahasa | Lihat bagian Bahasa | Pilihan saat sambutan |
 | Panduan | Membuka lagi Sekilas pandang dan Cara pakai | |
 | Tentang aplikasi | Ikon, nama, versi, pembuat, tombol sageri.my.id | |
@@ -133,6 +133,10 @@ Keduanya menampilkan gabungan semua dzikir hari ini, sama dengan "Hari ini" di R
 - Isi diperbarui saat penghitung ditutup dan saat hari berganti.
 
 ## 11. Pengingat
+- Waktunya (sejak 1.3.0): setelah Dzuhur, Ashar, dan Maghrib, 20 menit sejak waktunya masuk. Subuh dan Isya bisa ditambahkan, dan jedanya bisa 10, 20, atau 30 menit. Mematikan waktu terakhir mematikan pengingatnya.
+- Selama lokasi atau kota belum ada, atau zona waktu berubah, dipakai dua jam tetap (12.30 dan 18.30, bisa diubah). Layarnya menampilkan kedua jam itu dan baris "Setelah waktu sholat" yang membuka Jadwal.
+- Setelah sholat, syaratnya diperiksa sejak waktu sholat itu masuk: muncul jika belum ada hitungan sejak itu ("Anda belum dzikir setelah Dzuhur"), atau sesi hari itu belum tuntas. Dengan jam tetap, syaratnya per hari seperti di bawah.
+- Pengingat dzikir menggantikan notifikasi waktu sholat yang belum ditutup, dan tidak muncul lagi setelah waktu sholat berikutnya masuk.
 - Pada jam pengingat, satu notifikasi muncul jika hari itu belum ada dzikir ("Anda belum dzikir hari ini", tombol Mulai dzikir), atau sesi hari itu belum tuntas ("Lanjutkan Istigfar, 5 dari 100", tombol Lanjutkan yang langsung membuka hitungannya).
 - Tidak ada notifikasi jika sudah dzikir tanpa sisa sesi, atau aplikasi sedang terbuka. Sesi hari sebelumnya dan Dzikir bebas tidak diingatkan untuk dilanjutkan.
 - Notifikasi hilang saat aplikasi dibuka atau hari berganti. Pengingat baru menggantikan yang lama.
@@ -149,3 +153,23 @@ Keduanya menampilkan gabungan semua dzikir hari ini, sama dengan "Hari ini" di R
 
 ## Layar awal
 Pertama kali: Dzikir bebas. Berikutnya: dzikir terakhir yang dipakai.
+
+## Jadwal sholat (versi 1.3.0, Tahap B)
+Rancangan lengkapnya di `RANCANGAN-1.3.0.md`.
+- Dibuka dari ikon di antara Riwayat dan Pengaturan pada daftar dzikir.
+- Tanpa lokasi atau kota, tampil penjelasan dengan tombol Gunakan lokasi dan Pilih kota.
+- Isi: kota dan zonanya, sholat berikutnya, jamnya, sisa waktunya, lalu enam waktu hari ini. Sholat berikutnya diberi warna aksen. Setelah Isya tertulis "Subuh besok".
+- Waktu ditampilkan di zona kotanya.
+- Perbarui lokasi mencari paling lama 1 menit, dan layar tetap menyala selama itu. Keterangannya menulis waktu lokasi terakhir atau alasan gagalnya.
+- Pilih kota: provinsi, lalu kota atau kabupaten. Kota itu dipakai sampai Perbarui lokasi berhasil.
+
+## Pengingat waktu sholat (versi 1.3.0, Tahap C)
+- Dinyalakan di Pengaturan > Pengingat > Sholat. Tanpa lokasi atau kota, barisnya menulis "Atur lokasi dulu" dan membuka Jadwal.
+- Kelima waktu aktif saat dinyalakan, dan bisa dimatikan satu per satu. Mematikan yang terakhir mematikan pengingatnya. Terbit tidak diingatkan.
+- Di jam Samsung, petunjuk Aplikasi nonaktif tampil saat pengingat dinyalakan, dan bisa dibuka lagi dari "Pengingat terlambat?".
+- Saat waktunya tiba: popup berisi nama sholat, jam, dan kota, dengan 5 getaran. Begitu layar menyala, layar bercincin menyusul. Lewat dari 9 detik, hanya popup, dan ketukan membuka layar yang sama.
+- Tombol centang menutup layar, menghentikan getaran, dan menghapus notifikasi. Jika 7 detik habis, layar tertutup dan notifikasinya tetap ada sampai waktu berikutnya. Notifikasi Subuh hilang saat Terbit.
+- Alarm yang terlambat lebih dari 10 menit tidak ditampilkan.
+- Layar bercincin dan getaran tambahan tidak dijalankan saat Jangan Ganggu menyala, jam diisi daya, terkunci, atau dilepas. Popupnya mengikuti aturan jam.
+- Zona waktu berubah: pengingat berhenti dan satu pemberitahuan muncul. Ketukannya membuka Jadwal. Kota yang dipilih sendiri tidak terpengaruh.
+- Pengingat dzikir yang hilang saat aplikasi dibuka tidak ikut menghapus notifikasi waktu sholat.

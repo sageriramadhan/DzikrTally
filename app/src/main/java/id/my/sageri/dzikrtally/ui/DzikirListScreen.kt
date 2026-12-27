@@ -47,6 +47,7 @@ fun DzikirListScreen(
     onPick: (String) -> Unit,
     onDetail: (String) -> Unit,
     onHistory: () -> Unit,
+    onPrayer: () -> Unit,
     onSettings: () -> Unit,
     listState: TransformingLazyColumnState = rememberTransformingLazyColumnState(),
 ) {
@@ -59,6 +60,7 @@ fun DzikirListScreen(
             item {
                 Row(Modifier.fillMaxWidth().followCurve(this, topRowSpec), Arrangement.spacedBy(7.5.dp, Alignment.CenterHorizontally)) {
                     TopIcon(R.drawable.ic_history, R.string.history, onHistory)
+                    TopIcon(R.drawable.ic_prayer, R.string.prayer_title, onPrayer)
                     TopIcon(R.drawable.ic_settings, R.string.settings, onSettings)
                 }
             }

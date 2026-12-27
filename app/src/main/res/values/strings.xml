@@ -149,9 +149,60 @@
     <string name="reminder_turn_on">Nyalakan</string>
     <string name="reminder_later">Nanti saja</string>
     <string name="settings_reminder">Pengingat</string>
-    <string name="reminder_me">Ingatkan saya</string>
     <string name="reminder_number">Pengingat %1$d</string>
     <string name="reminder_blocked">Izin notifikasi mati</string>
     <string name="hour">Jam</string>
     <string name="minute">Menit</string>
+
+    <!-- Jadwal sholat -->
+    <string name="prayer_title">Jadwal sholat</string>
+    <string name="prayer_subuh">Subuh</string>
+    <string name="prayer_sunrise">Terbit</string>
+    <string name="prayer_dzuhur">Dzuhur</string>
+    <string name="prayer_ashar">Ashar</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isya">Isya</string>
+    <string name="prayer_tomorrow">%1$s besok</string>
+    <string name="prayer_in_minutes" tools:ignore="PluralsCandidate">%1$d menit lagi</string>
+    <string name="prayer_in_hours" tools:ignore="PluralsCandidate">%1$d jam lagi</string>
+    <string name="prayer_in_both" tools:ignore="PluralsCandidate">%1$d jam %2$d menit lagi</string>
+    <string name="prayer_update">Perbarui lokasi</string>
+    <string name="prayer_pick_city">Pilih kota</string>
+    <string name="prayer_pick_hint">Kota lain di Indonesia</string>
+    <string name="prayer_picked">Memakai kota pilihan</string>
+    <string name="prayer_searching">Mencari lokasi…</string>
+    <string name="prayer_searching_hint">Bisa sampai 1 menit</string>
+    <string name="prayer_up_to_date">Sudah terbaru</string>
+    <string name="prayer_failed_since">Tidak didapat. Terakhir %1$s</string>
+    <string name="prayer_note">Hasil perhitungan. Bisa berbeda 1-2 menit dari jadwal resmi.</string>
+    <string name="prayer_intro">Jam mencari kota Anda saat layar ini dibuka. Lokasi hanya disimpan di jam.</string>
+    <string name="prayer_use_location">Gunakan lokasi</string>
+    <string name="prayer_failed">Lokasi belum didapat</string>
+    <string name="prayer_failed_text">Coba di dekat jendela atau di luar, atau pilih kota.</string>
+    <string name="prayer_retry">Coba lagi</string>
+    <string name="prayer_denied">Izin lokasi mati</string>
+    <string name="prayer_denied_text">Nyalakan izinnya, atau pilih kota sendiri.</string>
+    <string name="prayer_off">Lokasi jam mati</string>
+    <string name="prayer_off_text">Nyalakan di pengaturan jam, atau pilih kota.</string>
+    <string name="prayer_outside">Di luar Indonesia</string>
+    <string name="prayer_outside_text">Jadwal baru tersedia untuk kota di Indonesia.</string>
+    <string name="prayer_zone">Zona waktu berbeda</string>
+    <string name="prayer_zone_text">Kota terdekat %1$s, tetapi zona waktu jam Anda lain. Periksa pengaturan jam, atau pilih kota.</string>
+    <string name="reminder_prayer">Sholat</string>
+    <string name="reminder_need_place">Atur lokasi dulu</string>
+    <string name="reminder_tips">Pengingat terlambat?</string>
+    <string name="reminder_tips_hint">Periksa Aplikasi nonaktif</string>
+    <string name="reminder_tips_title">Supaya tepat waktu</string>
+    <string name="reminder_tips_text">Di pengaturan jam, buka Baterai, lalu Aplikasi nonaktif. Jika %1$s ada di sana, keluarkan.</string>
+    <string name="reminder_tips_open">Buka pengaturan</string>
+    <string name="reminder_tips_done">Mengerti</string>
+    <string name="prayer_reminder">Pengingat sholat</string>
+    <string name="prayer_close">Tutup pengingat</string>
+    <string name="prayer_moved">Zona waktu berubah</string>
+    <string name="prayer_moved_text">Pengingat sholat berhenti. Perbarui lokasi Anda.</string>
+    <string name="reminder_after">Anda belum dzikir setelah %1$s</string>
+    <string name="reminder_after_prayer">Setelah %1$s</string>
+    <string name="reminder_by_prayer">Setelah waktu sholat</string>
+    <string name="reminder_delay">Jeda setelah masuk waktu</string>
+    <string name="reminder_minutes" tools:ignore="PluralsCandidate">%1$d menit</string>
 </resources>

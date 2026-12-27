@@ -14,6 +14,8 @@ data class CounterState(
     /** Hanya target yang diubah pengguna. */
     val customTargets: Map<String, Int> = emptyMap(),
     val history: History = History(),
+    /** Waktu Unix hitungan terakhir dalam ms, atau 0. */
+    val lastCountAt: Long = 0,
 )
 
 /**
@@ -25,12 +27,13 @@ class DzikirSession(
     initial: CounterState,
     val settings: () -> Settings = { Settings() },
     val today: () -> Long,
+    private val now: () -> Long = { 0 },
     private val save: (CounterState) -> Unit,
     private val buzz: (Buzz) -> Unit,
 ) {
     private val _state = MutableStateFlow(
         if (initial.activeId in catalog.order) initial
-        else CounterState(customTargets = initial.customTargets, history = initial.history),
+        else CounterState(customTargets = initial.customTargets, history = initial.history, lastCountAt = initial.lastCountAt),
     )
     val state: StateFlow<CounterState> = _state.asStateFlow()
 
@@ -54,6 +57,7 @@ class DzikirSession(
                 count = count,
                 targetReached = old.targetReached || hitsTarget,
                 history = old.history.add(day, old.activeId).prune(day),
+                lastCountAt = now(),
             ),
         )
         when {

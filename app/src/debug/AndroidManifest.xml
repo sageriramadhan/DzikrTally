@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Alat rekam pinch. Hanya ada di versi uji, tidak ikut versi rilis. -->
+<!-- Alat rekam pinch, serta alat uji lokasi dan pengingat sholat. Hanya ada di versi uji, tidak ikut versi rilis. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application>
         <activity
@@ -9,6 +9,20 @@
             android:launchMode="singleTask"
             android:taskAffinity="id.my.sageri.dzikrtally.recorder"
             android:theme="@style/RecorderTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".prayer.PrayerTrialActivity"
+            android:exported="true"
+            android:label="@string/trial_title"
+            android:launchMode="singleTask"
+            android:taskAffinity="id.my.sageri.dzikrtally.trial"
+            android:theme="@android:style/Theme.DeviceDefault">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

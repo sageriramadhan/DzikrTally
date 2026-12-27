@@ -39,11 +39,17 @@ class MainActivity : ComponentActivity() {
     /** Dibuka dari pengingat, jadi pertanyaan lanjut sesi sudah terjawab. */
     private val resumeSession = MutableStateFlow(false)
 
+    /** Dibuka dari pemberitahuan zona waktu, jadi langsung ke Jadwal. */
+    private val openPrayer = MutableStateFlow(false)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         splash.setKeepOnScreenCondition { flow.value == null }
-        if (savedInstanceState == null) resumeSession.value = intent.getBooleanExtra(EXTRA_RESUME, false)
+        if (savedInstanceState == null) {
+            resumeSession.value = intent.getBooleanExtra(EXTRA_RESUME, false)
+            openPrayer.value = intent.getBooleanExtra(EXTRA_PRAYER, false)
+        }
         lifecycleScope.launch {
             val loaded = flow.filterNotNull().first()
             repeatOnLifecycle(Lifecycle.State.STARTED) { drive(loaded) }
@@ -57,13 +63,14 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             val loaded by flow.collectAsState()
-            loaded?.let { DzikrTallyApp(it, app.settings, app.systemPinch.ready, app::changeSettings) }
+            loaded?.let { DzikrTallyApp(it, app.settings, app.systemPinch.ready, app.locations, openPrayer, app::changeSettings) }
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.getBooleanExtra(EXTRA_RESUME, false)) resumeSession.value = true
+        if (intent.getBooleanExtra(EXTRA_PRAYER, false)) openPrayer.value = true
     }
 
     override fun onStart() {
@@ -77,7 +84,7 @@ class MainActivity : ComponentActivity() {
         app.appVisible = false
         app.refreshGlances()
         // Alarm hilang jika aplikasi pernah dihentikan paksa.
-        app.onReminder(day = null)
+        app.onReminder(alarm = null)
         super.onStop()
     }
 
@@ -139,5 +146,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_RESUME = "resume"
+        const val EXTRA_PRAYER = "prayer"
     }
 }

@@ -10,7 +10,8 @@ class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val pending = goAsync()
         // Hanya alarm yang tidak membawa action.
-        val day = if (intent.action == null) intent.getLongExtra(EXTRA_DAY, -1) else null
-        (context.applicationContext as DzikrTallyApplication).onReminder(day).invokeOnCompletion { pending.finish() }
+        val alarm = if (intent.action == null) intent.dzikirAlarm() else null
+        (context.applicationContext as DzikrTallyApplication).onReminder(alarm, intent.action == Intent.ACTION_TIMEZONE_CHANGED)
+            .invokeOnCompletion { pending.finish() }
     }
 }

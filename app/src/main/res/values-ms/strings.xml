@@ -173,9 +173,60 @@
     <string name="reminder_turn_on">Hidupkan</string>
     <string name="reminder_later">Nanti dahulu</string>
     <string name="settings_reminder">Peringatan</string>
-    <string name="reminder_me">Ingatkan saya</string>
     <string name="reminder_number">Peringatan %1$d</string>
     <string name="reminder_blocked">Pemberitahuan dimatikan</string>
     <string name="hour">Jam</string>
     <string name="minute">Minit</string>
+
+    <!-- Jadwal sholat -->
+    <string name="prayer_title">Waktu solat</string>
+    <string name="prayer_subuh">Subuh</string>
+    <string name="prayer_sunrise">Syuruk</string>
+    <string name="prayer_dzuhur">Zohor</string>
+    <string name="prayer_ashar">Asar</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isya">Isyak</string>
+    <string name="prayer_tomorrow">%1$s esok</string>
+    <string name="prayer_in_minutes" tools:ignore="PluralsCandidate">%1$d minit lagi</string>
+    <string name="prayer_in_hours" tools:ignore="PluralsCandidate">%1$d jam lagi</string>
+    <string name="prayer_in_both" tools:ignore="PluralsCandidate">%1$d jam %2$d minit lagi</string>
+    <string name="prayer_update">Kemas kini lokasi</string>
+    <string name="prayer_pick_city">Pilih bandar</string>
+    <string name="prayer_pick_hint">Bandar lain di Indonesia</string>
+    <string name="prayer_picked">Menggunakan bandar pilihan</string>
+    <string name="prayer_searching">Mencari lokasi…</string>
+    <string name="prayer_searching_hint">Mungkin sehingga 1 minit</string>
+    <string name="prayer_up_to_date">Sudah terkini</string>
+    <string name="prayer_failed_since">Tidak ditemui. Terakhir %1$s</string>
+    <string name="prayer_note">Hasil pengiraan. Mungkin berbeza 1-2 minit daripada jadual rasmi.</string>
+    <string name="prayer_intro">Jam mencari bandar anda apabila skrin ini dibuka. Lokasi hanya disimpan dalam jam.</string>
+    <string name="prayer_use_location">Guna lokasi</string>
+    <string name="prayer_failed">Lokasi tidak ditemui</string>
+    <string name="prayer_failed_text">Cuba berhampiran tingkap atau di luar, atau pilih bandar.</string>
+    <string name="prayer_retry">Cuba lagi</string>
+    <string name="prayer_denied">Kebenaran lokasi dimatikan</string>
+    <string name="prayer_denied_text">Hidupkan kebenaran, atau pilih bandar sendiri.</string>
+    <string name="prayer_off">Lokasi jam dimatikan</string>
+    <string name="prayer_off_text">Hidupkan dalam tetapan jam, atau pilih bandar.</string>
+    <string name="prayer_outside">Di luar Indonesia</string>
+    <string name="prayer_outside_text">Jadual hanya tersedia untuk bandar di Indonesia.</string>
+    <string name="prayer_zone">Zon waktu berbeza</string>
+    <string name="prayer_zone_text">Bandar terdekat ialah %1$s, tetapi zon waktu jam anda lain. Semak tetapan jam, atau pilih bandar.</string>
+    <string name="reminder_prayer">Solat</string>
+    <string name="reminder_need_place">Tetapkan lokasi dahulu</string>
+    <string name="reminder_tips">Peringatan lewat?</string>
+    <string name="reminder_tips_hint">Semak Aplikasi tidur</string>
+    <string name="reminder_tips_title">Supaya tepat masa</string>
+    <string name="reminder_tips_text">Dalam tetapan jam, buka Bateri, kemudian Aplikasi tidur. Jika %1$s ada di situ, keluarkan.</string>
+    <string name="reminder_tips_open">Buka tetapan</string>
+    <string name="reminder_tips_done">Faham</string>
+    <string name="prayer_reminder">Peringatan solat</string>
+    <string name="prayer_close">Tutup peringatan</string>
+    <string name="prayer_moved">Zon waktu berubah</string>
+    <string name="prayer_moved_text">Peringatan solat dihentikan. Kemas kini lokasi anda.</string>
+    <string name="reminder_after">Anda belum berzikir selepas %1$s</string>
+    <string name="reminder_after_prayer">Selepas %1$s</string>
+    <string name="reminder_by_prayer">Selepas waktu solat</string>
+    <string name="reminder_delay">Selang selepas masuk waktu</string>
+    <string name="reminder_minutes" tools:ignore="PluralsCandidate">%1$d minit</string>
 </resources>

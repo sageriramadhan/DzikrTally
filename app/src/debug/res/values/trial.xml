@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alat uji untuk Geri, sengaja hanya berbahasa Indonesia. -->
+<resources>
+    <string name="trial_title" translatable="false">Uji Jadwal</string>
+    <string name="trial_status" translatable="false">Layar penuh: %1$s\nNotifikasi: %2$s</string>
+    <string name="trial_allowed" translatable="false">diizinkan</string>
+    <string name="trial_denied" translatable="false">belum diizinkan</string>
+    <string name="trial_inside_phone" translatable="false">Dalam ruangan, dengan HP</string>
+    <string name="trial_inside_alone" translatable="false">Dalam ruangan, tanpa HP</string>
+    <string name="trial_outside_phone" translatable="false">Luar ruangan, dengan HP</string>
+    <string name="trial_outside_alone" translatable="false">Luar ruangan, tanpa HP</string>
+    <string name="trial_tries" translatable="false">Cari lokasi, %1$d kali dicoba</string>
+    <string name="trial_alert" translatable="false">Pengingat sholat</string>
+    <string name="trial_alert_hint" translatable="false">Muncul 30 detik lagi, matikan layar</string>
+    <string name="trial_alert_off" translatable="false">Nyalakan dulu di Dzikr Uji: Pengaturan, Pengingat, Sholat</string>
+    <string name="trial_searching" translatable="false">Mencari lokasi, paling lama 60 detik…</string>
+    <string name="trial_found" translatable="false">%1$s\n%2$.1f detik, ketelitian %3$d m\numur lokasi %4$d menit</string>
+    <string name="trial_next" translatable="false">Berikutnya %1$s %2$s</string>
+    <string name="trial_not_found" translatable="false">Lokasi tidak didapat setelah %1$.1f detik</string>
+    <string name="trial_last" translatable="false">Lokasi terakhir di jam: %1$s, %2$d menit lalu</string>
+    <string name="trial_no_permission" translatable="false">Izin lokasi belum diberikan</string>
+    <string name="trial_outside_country" translatable="false">Di luar Indonesia</string>
+    <string name="trial_zone_differs" translatable="false">%1$s, zona waktu jam berbeda</string>
+    <string name="trial_set" translatable="false">Turunkan tangan dan biarkan layar mati.\nMuncul sekitar pukul %1$s</string>
+    <string name="trial_done" translatable="false">Kembali</string>
+</resources>

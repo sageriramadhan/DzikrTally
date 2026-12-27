@@ -5,8 +5,24 @@
     <!-- Pengingat dzikir. Alarmnya dipasang lagi setelah jam dinyalakan ulang. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Lokasi perkiraan untuk jadwal sholat, hanya saat layarnya terbuka. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Pengingat waktu sholat: alarm tepat waktu, dan satu layar penuh dengan tombol centang. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <uses-feature android:name="android.hardware.type.watch" />
+    <!-- Izin lokasi membuat perangkat keras ini dianggap wajib, padahal kota juga bisa dipilih sendiri. -->
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.location.network"
+        android:required="false" />
 
     <application
         android:name=".DzikrTallyApplication"
@@ -84,6 +100,21 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>
         </receiver>
+
+        <!-- Pengingat waktu sholat. -->
+        <activity
+            android:name=".reminder.PrayerAlertActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.DeviceDefault"
+            android:turnScreenOn="true" />
+
+        <receiver
+            android:name=".reminder.PrayerAlarmReceiver"
+            android:exported="false" />
 
         <!-- Menerima alarm pengingat, dan memasangnya ulang jika terhapus atau waktunya berubah. -->
         <receiver

@@ -173,9 +173,60 @@
     <string name="reminder_turn_on">Turn on</string>
     <string name="reminder_later">Not now</string>
     <string name="settings_reminder">Reminders</string>
-    <string name="reminder_me">Remind me</string>
     <string name="reminder_number">Reminder %1$d</string>
     <string name="reminder_blocked">Notifications are off</string>
     <string name="hour">Hour</string>
     <string name="minute">Minute</string>
+
+    <!-- Jadwal sholat -->
+    <string name="prayer_title">Prayer times</string>
+    <string name="prayer_subuh">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dzuhur">Dhuhr</string>
+    <string name="prayer_ashar">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isya">Isha</string>
+    <string name="prayer_tomorrow">%1$s tomorrow</string>
+    <string name="prayer_in_minutes" tools:ignore="PluralsCandidate">in %1$d min</string>
+    <string name="prayer_in_hours" tools:ignore="PluralsCandidate">in %1$d hr</string>
+    <string name="prayer_in_both" tools:ignore="PluralsCandidate">in %1$d hr %2$d min</string>
+    <string name="prayer_update">Update location</string>
+    <string name="prayer_pick_city">Choose a city</string>
+    <string name="prayer_pick_hint">Another city in Indonesia</string>
+    <string name="prayer_picked">Using your chosen city</string>
+    <string name="prayer_searching">Finding location…</string>
+    <string name="prayer_searching_hint">This can take up to 1 minute</string>
+    <string name="prayer_up_to_date">Already up to date</string>
+    <string name="prayer_failed_since">Not found. Last: %1$s</string>
+    <string name="prayer_note">Calculated times. May differ from the official schedule by 1-2 minutes.</string>
+    <string name="prayer_intro">Your watch finds your city when this screen is open. Your location stays on the watch.</string>
+    <string name="prayer_use_location">Use location</string>
+    <string name="prayer_failed">Location not found</string>
+    <string name="prayer_failed_text">Try near a window or outdoors, or choose a city.</string>
+    <string name="prayer_retry">Try again</string>
+    <string name="prayer_denied">Location permission is off</string>
+    <string name="prayer_denied_text">Turn it on, or choose a city yourself.</string>
+    <string name="prayer_off">Watch location is off</string>
+    <string name="prayer_off_text">Turn it on in watch settings, or choose a city.</string>
+    <string name="prayer_outside">Outside Indonesia</string>
+    <string name="prayer_outside_text">Prayer times are only available for cities in Indonesia.</string>
+    <string name="prayer_zone">Different time zone</string>
+    <string name="prayer_zone_text">The nearest city is %1$s, but your watch uses another time zone. Check watch settings, or choose a city.</string>
+    <string name="reminder_prayer">Prayer</string>
+    <string name="reminder_need_place">Set your location first</string>
+    <string name="reminder_tips">Reminders late?</string>
+    <string name="reminder_tips_hint">Check Sleeping apps</string>
+    <string name="reminder_tips_title">To stay on time</string>
+    <string name="reminder_tips_text">In watch settings, open Battery, then Sleeping apps. If %1$s is listed, remove it.</string>
+    <string name="reminder_tips_open">Open settings</string>
+    <string name="reminder_tips_done">Got it</string>
+    <string name="prayer_reminder">Prayer reminders</string>
+    <string name="prayer_close">Dismiss reminder</string>
+    <string name="prayer_moved">Time zone changed</string>
+    <string name="prayer_moved_text">Prayer reminders are paused. Update your location.</string>
+    <string name="reminder_after">No dhikr yet since %1$s</string>
+    <string name="reminder_after_prayer">After %1$s</string>
+    <string name="reminder_by_prayer">After prayer times</string>
+    <string name="reminder_delay">Delay after prayer time</string>
+    <string name="reminder_minutes" tools:ignore="PluralsCandidate">%1$d minutes</string>
 </resources>

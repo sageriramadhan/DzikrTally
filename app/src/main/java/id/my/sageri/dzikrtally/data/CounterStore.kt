@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import id.my.sageri.dzikrtally.domain.CounterState
 import id.my.sageri.dzikrtally.domain.History
@@ -32,6 +33,7 @@ class CounterStore(private val dataStore: DataStore<Preferences>) {
                         key.name.removePrefix(HISTORY_PREFIX).toLong() to decodeDay(value as String)
                     },
             ),
+            lastCountAt = prefs[LAST_COUNT_AT] ?: 0,
         )
     }
 
@@ -40,6 +42,7 @@ class CounterStore(private val dataStore: DataStore<Preferences>) {
             prefs[ACTIVE_ID] = state.activeId
             prefs[COUNT] = state.count
             prefs[TARGET_REACHED] = state.targetReached
+            prefs[LAST_COUNT_AT] = state.lastCountAt
             state.customTargets.forEach { (id, target) ->
                 prefs[intPreferencesKey(TARGET_PREFIX + id)] = target
             }
@@ -58,6 +61,7 @@ class CounterStore(private val dataStore: DataStore<Preferences>) {
         val ACTIVE_ID = stringPreferencesKey("active_id")
         val COUNT = intPreferencesKey("count")
         val TARGET_REACHED = booleanPreferencesKey("reached")
+        val LAST_COUNT_AT = longPreferencesKey("last_count_at")
 
         /** Contoh: "tasbih=33,tahmid=20". */
         fun encodeDay(counts: Map<String, Int>) = counts.entries.joinToString(",") { "${it.key}=${it.value}" }

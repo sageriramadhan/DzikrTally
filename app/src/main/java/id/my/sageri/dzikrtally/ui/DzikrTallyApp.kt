@@ -1,5 +1,6 @@
 package id.my.sageri.dzikrtally.ui
 
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -21,11 +22,13 @@ import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.currentBackStackEntryAsState
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
+import id.my.sageri.dzikrtally.data.LocationSource
 import id.my.sageri.dzikrtally.domain.Phase
 import id.my.sageri.dzikrtally.domain.SessionFlow
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.ui.theme.DzikrTallyTheme
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -38,6 +41,12 @@ private const val SETTINGS_GROUP = "settings_group"
 private const val SETTING = "setting"
 private const val CUSTOM_MULTIPLE = "custom_multiple"
 private const val REMINDER = "reminder"
+private const val REMINDER_PRAYER = "reminder_prayer"
+private const val REMINDER_DZIKIR = "reminder_dzikir"
+private const val DZIKIR_DELAY = "dzikir_delay"
+private const val REMINDER_TIPS = "reminder_tips"
+private const val PRAYER = "prayer"
+private const val CITY = "city"
 private const val LANGUAGE = "language"
 private const val GUIDE = "guide"
 private const val GUIDE_HOW_TO = "guide_how_to"
@@ -50,13 +59,15 @@ fun DzikrTallyApp(
     flow: SessionFlow,
     settingsState: StateFlow<Settings>,
     systemPinch: StateFlow<Boolean>,
+    locations: LocationSource,
+    openPrayer: MutableStateFlow<Boolean>,
     onSettings: (Settings) -> Unit,
 ) {
     val settings by settingsState.collectAsState()
     Localized(settings.language) {
         DzikrTallyTheme(settings.accent) {
             CompositionLocalProvider(LocalReadingScale provides settings.readingScale()) {
-                if (settings.welcomed && settings.reminderAsked) MainContent(flow, settingsState, systemPinch, onSettings)
+                if (settings.welcomed && settings.reminderAsked) MainContent(flow, settingsState, systemPinch, locations, openPrayer, onSettings)
                 else if (settings.welcomed) {
                     // Pinch tidak boleh menghitung selama pertanyaan ini tampil.
                     LaunchedEffect(Unit) { flow.setCounterVisible(false) }
@@ -77,6 +88,8 @@ private fun MainContent(
     flow: SessionFlow,
     settingsState: StateFlow<Settings>,
     systemPinch: StateFlow<Boolean>,
+    locations: LocationSource,
+    openPrayer: MutableStateFlow<Boolean>,
     onSettings: (Settings) -> Unit,
 ) {
     val session = flow.session
@@ -129,6 +142,15 @@ private fun MainContent(
         }
     }
 
+    // Menunggu pertanyaan lanjut sesi dijawab, karena layar itu selalu kembali ke penghitung.
+    val prayerRequested by openPrayer.collectAsState()
+    LaunchedEffect(prayerRequested, phase) {
+        if (!prayerRequested || phase != Phase.Counting) return@LaunchedEffect
+        openPrayer.value = false
+        sheet.cancel()
+        nav.navigate(PRAYER) { launchSingleTop = true }
+    }
+
     val name = stringResource(nameOf(state.activeId))
     val dzikir = session.catalog.find(state.activeId)
     val target = session.target(state.activeId, state)
@@ -168,6 +190,7 @@ private fun MainContent(
             onPick = { flow.select(it); backToCounter() },
             onDetail = { nav.navigate("$DETAIL/$it") { launchSingleTop = true } },
             onHistory = { nav.navigate(HISTORY) { launchSingleTop = true } },
+            onPrayer = { nav.navigate(PRAYER) { launchSingleTop = true } },
             onSettings = { nav.navigate(SETTINGS) { launchSingleTop = true } },
             listState = listState,
         )
@@ -235,14 +258,65 @@ private fun MainContent(
                     onCustom = { nav.navigate(CUSTOM_MULTIPLE) { launchSingleTop = true } },
                 )
             }
+            composable(PRAYER) {
+                PrayerScreen(
+                    settings = settings,
+                    locations = locations,
+                    today = session.today,
+                    // Pencarian bisa lama, jadi perubahannya ditambahkan ke pengaturan terbaru.
+                    onChange = { change -> onSettings(settingsState.value.change()) },
+                    onBack = { nav.popBackStack() },
+                    onPickCity = { nav.navigate(CITY) { launchSingleTop = true } },
+                )
+            }
+            composable(CITY) {
+                ProvinceScreen(locations, onBack = { nav.popBackStack() }) { nav.navigate("$CITY/${Uri.encode(it)}") { launchSingleTop = true } }
+            }
+            composable("$CITY/{province}") { entry ->
+                val province = entry.arguments?.getString("province") ?: return@composable
+                CityScreen(province, settings.city, locations, onBack = { nav.popBackStack() }) {
+                    onSettings(settingsState.value.copy(city = it))
+                    nav.popBackStack(PRAYER, inclusive = false)
+                }
+            }
             composable(REMINDER) {
                 ReminderScreen(
                     settings = settings,
+                    locations = locations,
+                    onSettings = onSettings,
+                    onBack = { nav.popBackStack() },
+                    onPrayer = { nav.navigate(REMINDER_PRAYER) { launchSingleTop = true } },
+                    onDzikir = { nav.navigate(REMINDER_DZIKIR) { launchSingleTop = true } },
+                    onPlace = { nav.navigate(PRAYER) { launchSingleTop = true } },
+                    onTips = { nav.navigate(REMINDER_TIPS) { launchSingleTop = true } },
+                )
+            }
+            composable(REMINDER_PRAYER) {
+                PrayerReminderScreen(
+                    settings = settings,
+                    onSettings = onSettings,
+                    onBack = { nav.popBackStack() },
+                    onTips = { nav.navigate(REMINDER_TIPS) { launchSingleTop = true } },
+                )
+            }
+            composable(REMINDER_DZIKIR) {
+                DzikirReminderScreen(
+                    settings = settings,
+                    locations = locations,
                     onSettings = onSettings,
                     onBack = { nav.popBackStack() },
                     onTime = { nav.navigate("$REMINDER/$it") { launchSingleTop = true } },
+                    onDelay = { nav.navigate(DZIKIR_DELAY) { launchSingleTop = true } },
+                    onPlace = { nav.navigate(PRAYER) { launchSingleTop = true } },
                 )
             }
+            composable(DZIKIR_DELAY) {
+                DzikirDelayScreen(settings, onBack = { nav.popBackStack() }) {
+                    onSettings(settings.copy(dzikirDelay = it))
+                    nav.popBackStack()
+                }
+            }
+            composable(REMINDER_TIPS) { ReminderTipsScreen { nav.popBackStack() } }
             composable("$REMINDER/{index}") { entry ->
                 val index = entry.arguments?.getString("index")?.toIntOrNull()?.takeIf { it in settings.reminderTimes.indices }
                     ?: return@composable

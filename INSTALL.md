@@ -46,7 +46,7 @@ Langkah ini memunculkan menu tersembunyi yang diperlukan untuk memasang aplikasi
 
 #### A1. Unduh dua berkas
 
-1. **Aplikasinya:** buka [halaman rilis Dzikr Tally](https://github.com/sageriramadhan/DzikrTally/releases). Di rilis paling atas, buka **Assets**, lalu unduh berkas berakhiran `.apk`, misalnya `DzikrTally-1.2.1Beta.apk`.
+1. **Aplikasinya:** buka [halaman rilis Dzikr Tally](https://github.com/sageriramadhan/DzikrTally/releases). Di rilis paling atas, buka **Assets**, lalu unduh berkas berakhiran `.apk`, misalnya `DzikrTally-1.3.0Beta.apk`.
 2. **Alat pemasang dari Google** (SDK Platform-Tools): [untuk Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) atau [untuk Mac](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip). Tautan ini berasal dari [situs resmi Android](https://developer.android.com/tools/releases/platform-tools).
 
 #### A2. Satukan di satu folder
@@ -112,7 +112,7 @@ Setelah muncul `Successfully paired`, kembali satu layar di jam. Pakai alamat da
 Setelah muncul `connected to`, pasang aplikasinya. Sesuaikan nama berkasnya jika versinya berbeda.
 
 ```powershell
-.\adb install -r DzikrTally-1.2.1Beta.apk
+.\adb install -r DzikrTally-1.3.0Beta.apk
 ```
 
 **Mac**
@@ -130,7 +130,7 @@ Urutannya sama, tetapi perintahnya diawali `./`.
 ```
 
 ```bash
-./adb install -r DzikrTally-1.2.1Beta.apk
+./adb install -r DzikrTally-1.3.0Beta.apk
 ```
 
 Jika muncul **Success**, Dzikr Tally sudah terpasang. Lanjut ke [Setelah terpasang](#setelah-terpasang).
@@ -160,7 +160,7 @@ Salah satu pilihannya adalah [GeminiMan WearOS Manager](https://play.google.com/
 2. Demi keamanan, matikan **Debug nirkabel** dan **Debug ADB** di **Opsi pengembang**. Dzikr Tally tetap berjalan normal.
 3. Berkas `.apk` dan folder platform-tools boleh dihapus.
 
-Cara memakai aplikasinya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.2.1-A5.pdf).
+Cara memakai aplikasinya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.3.0-A5.pdf).
 
 #### Menambahkan kartu dan widget
 
@@ -174,23 +174,36 @@ Keduanya menampilkan jumlah dzikir hari ini. Ketuk salah satunya untuk membuka p
 
 Widget kecil hanya ada di Wear OS 7 atau lebih baru. Nama menunya mengikuti Galaxy Watch7 dan bisa berbeda di jam lain.
 
+#### Mengatur jadwal sholat
+
+Jadwal dihitung di jam tanpa internet, untuk kota dan kabupaten di Indonesia.
+
+![Simulasi membuka jadwal sholat dan mengizinkan lokasi](docs/gambar/pasang/8-jadwal-sholat-id.gif)
+
+1. Dari penghitung, geser ke atas untuk membuka daftar dzikir, lalu ketuk ikon **Jadwal sholat** di tengah.
+2. Pilih **Gunakan lokasi**, lalu izinkan. Pencarian pertama bisa sampai 1 menit, dan lebih mudah di dekat jendela.
+3. Tidak ingin memakai lokasi? Pilih **Pilih kota**, lalu provinsi dan kota Anda.
+
+Jadwalnya hasil perhitungan dan bisa berbeda 1-2 menit dari jadwal resmi.
+
 #### Mengatur pengingat
 
-Dzikr Tally bisa mengingatkan jika Anda belum dzikir hari itu, atau sesi hari itu belum tuntas. Jam bawaannya 12.30 dan 18.30.
+Ada dua pengingat. **Sholat** datang saat waktu sholat tiba, dan memerlukan lokasi atau kota di atas. **Dzikir** datang 20 menit setelah Dzuhur, Ashar, dan Maghrib, jika Anda belum dzikir sejak waktu itu atau sesinya belum tuntas. Tanpa lokasi atau kota, pengingat dzikir memakai pukul 12.30 dan 18.30.
 
 **Menyalakan dan memberi izin**
 
 ![Simulasi menyalakan pengingat dan mengizinkan notifikasi](docs/gambar/pasang/6-izin-pengingat-id.gif)
 
-**Mengubah jamnya**
+**Memilih waktunya**
 
-![Simulasi mengubah jam pengingat](docs/gambar/pasang/7-ubah-pengingat-id.gif)
+![Simulasi memilih waktu pengingat](docs/gambar/pasang/7-ubah-pengingat-id.gif)
 
 1. Setelah tur, pilih **Nyalakan**, lalu **Izinkan**. Jika memperbarui dari versi lama, pertanyaannya muncul sekali saat aplikasi dibuka.
-2. Untuk mengubah jamnya, buka daftar dzikir, ketuk ikon pengaturan, lalu pilih **Pengingat**.
-3. Di menu yang sama, ketuk **Ingatkan saya** untuk mematikan atau menyalakannya lagi.
+2. Untuk mengaturnya, buka daftar dzikir, ketuk ikon pengaturan, lalu pilih **Pengingat**.
+3. Ketuk sakelar di kanan untuk menyalakan atau mematikan **Sholat** dan **Dzikir**.
+4. Ketuk namanya untuk memilih waktu sholat. Di layar Dzikir, Anda juga bisa mengubah jedanya menjadi 10, 20, atau 30 menit.
 
-Pengingat bisa datang sampai sekitar 10 menit setelah jamnya. Jika aplikasi sedang terbuka, pengingat tidak muncul.
+Pengingat dzikir bisa terlambat sampai sekitar 10 menit, dan tidak muncul jika aplikasi sedang terbuka.
 
 **Memperbarui ke versi baru.** Unduh APK terbaru, nyalakan lagi **Debug ADB** dan **Debug nirkabel**, lalu ulangi `connect` dan `install -r`. Komputer yang sama biasanya tidak perlu dipasangkan lagi. Hitungan, riwayat, dan pengaturan Anda tetap ada.
 
@@ -208,9 +221,11 @@ Pengingat bisa datang sampai sekitar 10 menit setelah jamnya. Jika aplikasi seda
 | Gagal saat `connect` | Pastikan memakai port dari layar utama **Debug nirkabel**, bukan dari layar kode. Port ini berganti setiap kali Debug nirkabel dinyalakan. |
 | Tetap tidak tersambung | Pastikan Wi-Fi-nya sama, matikan VPN, dan jaga layar jam tetap menyala. Bisa juga mencoba lewat hotspot ponsel. |
 | Wi-Fi jam mati sendiri | Di **Opsi pengembang**, nyalakan pilihan untuk menonaktifkan Wi-Fi otomatis. Kembalikan setelah selesai. |
-| `more than one device/emulator` | Ada perangkat lain yang tersambung. Cabut ponsel dari kabel USB, atau tulis alamat jamnya: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.2.1Beta.apk` |
+| `more than one device/emulator` | Ada perangkat lain yang tersambung. Cabut ponsel dari kabel USB, atau tulis alamat jamnya: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.3.0Beta.apk` |
 | `failed to stat` atau berkas tidak ditemukan | Berkas `.apk` belum ada di folder platform-tools, atau namanya berbeda. Ketik `DzikrTally` lalu tekan **Tab** supaya namanya terisi sendiri. |
-| Pengingat tidak muncul atau tidak bergetar | Pakai jamnya di tangan, karena jam menahan getar saat dilepas atau diisi daya. Lalu buka **Pengingat** di pengaturan Dzikr Tally. Jika tertulis **Izin notifikasi mati**, ketuk **Ingatkan saya** dan nyalakan izinnya. |
+| Pengingat tidak muncul atau tidak bergetar | Pakai jamnya di tangan, karena jam menahan getar saat dilepas atau diisi daya. Lalu buka **Pengingat** di pengaturan Dzikr Tally. Jika tertulis **Izin notifikasi mati**, ketuk sakelarnya dan nyalakan izinnya. |
+| Pengingat datang terlambat (Galaxy Watch) | Di pengaturan jam, buka **Baterai → Aplikasi nonaktif**. Jika Dzikr Tally ada di sana, keluarkan. |
+| Lokasi belum didapat | Coba di dekat jendela atau di luar, dan pastikan lokasi jam menyala. Bisa juga memakai **Pilih kota**. |
 | `INSTALL_FAILED_MISSING_SHARED_LIBRARY` | Anda sedang memasangnya di ponsel, bukan di jam. |
 | `INSTALL_FAILED_OLDER_SDK` | Sistem jam terlalu lama. Dzikr Tally memerlukan Wear OS 3 atau lebih baru. |
 
@@ -262,7 +277,7 @@ This reveals a hidden menu that you need for installing the app.
 
 #### A1. Download two files
 
-1. **The app:** open the [Dzikr Tally releases page](https://github.com/sageriramadhan/DzikrTally/releases). In the top release, open **Assets** and download the file ending in `.apk`, for example `DzikrTally-1.2.1Beta.apk`.
+1. **The app:** open the [Dzikr Tally releases page](https://github.com/sageriramadhan/DzikrTally/releases). In the top release, open **Assets** and download the file ending in `.apk`, for example `DzikrTally-1.3.0Beta.apk`.
 2. **Google's install tool** (SDK Platform-Tools): [for Windows](https://dl.google.com/android/repository/platform-tools-latest-windows.zip) or [for Mac](https://dl.google.com/android/repository/platform-tools-latest-darwin.zip). These links come from the [official Android site](https://developer.android.com/tools/releases/platform-tools).
 
 #### A2. Put them in one folder
@@ -328,7 +343,7 @@ After `Successfully paired`, go back one screen on the watch. Use the address on
 After `connected to`, install the app. Adjust the file name if your version is different.
 
 ```powershell
-.\adb install -r DzikrTally-1.2.1Beta.apk
+.\adb install -r DzikrTally-1.3.0Beta.apk
 ```
 
 **Mac**
@@ -346,7 +361,7 @@ The order is the same, but the commands start with `./`.
 ```
 
 ```bash
-./adb install -r DzikrTally-1.2.1Beta.apk
+./adb install -r DzikrTally-1.3.0Beta.apk
 ```
 
 If you see **Success**, Dzikr Tally is installed. Continue to [After installing](#after-installing).
@@ -376,7 +391,7 @@ One option is [GeminiMan WearOS Manager](https://play.google.com/store/apps/deta
 2. For safety, turn off **Wireless debugging** and **ADB debugging** in **Developer options**. Dzikr Tally keeps working normally.
 3. You can delete the `.apk` file and the platform-tools folder.
 
-The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.2.1-A5.pdf) explains how to use the app. It is in Indonesian only.
+The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.3.0-A5.pdf) explains how to use the app. It is in Indonesian only.
 
 #### Adding the tile and widget
 
@@ -390,23 +405,36 @@ Both show how many dhikr you have counted today. Tap either one to open the coun
 
 The small widget needs Wear OS 7 or later. The steps follow the Galaxy Watch7 and may differ on other watches.
 
+#### Setting up prayer times
+
+Times are calculated on the watch without internet, for cities and regencies in Indonesia.
+
+![Simulation of opening prayer times and allowing location](docs/gambar/pasang/8-jadwal-sholat-en.gif)
+
+1. From the counter, swipe up to open the dzikr list, then tap the **Prayer times** icon in the middle.
+2. Choose **Use location**, then allow it. The first search can take up to 1 minute and works better near a window.
+3. Prefer not to share your location? Tap **Choose a city**, then pick your province and city.
+
+The times are calculated and can differ from the official schedule by 1-2 minutes.
+
 #### Setting up reminders
 
-Dzikr Tally can remind you if you haven't counted any dzikr that day, or if that day's session is unfinished. The default times are 12:30 and 18:30.
+There are two kinds. **Prayer** arrives at each prayer time and needs the location or city above. **Dhikr** arrives 20 minutes after Dhuhr, Asr, and Maghrib if you haven't counted any dzikr since then, or if your session is unfinished. Without a location or city, dzikr reminders use 12:30 and 18:30.
 
 **Turn on and allow**
 
 ![Simulation of turning on reminders and allowing notifications](docs/gambar/pasang/6-izin-pengingat-en.gif)
 
-**Change the times**
+**Choose when**
 
-![Simulation of changing a reminder time](docs/gambar/pasang/7-ubah-pengingat-en.gif)
+![Simulation of choosing reminder times](docs/gambar/pasang/7-ubah-pengingat-en.gif)
 
 1. After the tour, choose **Turn on**, then allow notifications. If you are updating from an older version, the app asks once when you open it.
-2. To change the times, open the dzikr list, tap the settings icon, then choose **Reminders**.
-3. In the same menu, tap **Remind me** to turn reminders off or on again.
+2. To adjust them, open the dzikr list, tap the settings icon, then choose **Reminders**.
+3. Tap the switch on the right to turn **Prayer** or **Dhikr** on or off.
+4. Tap the name to choose prayer times. On the Dhikr screen, you can also change the delay to 10, 20, or 30 minutes.
 
-A reminder can arrive up to about 10 minutes after its set time. No reminder appears while the app is open.
+Dzikr reminders can be up to about 10 minutes late, and don't appear while the app is open.
 
 **Updating to a new version.** Download the latest APK, turn **ADB debugging** and **Wireless debugging** back on, then repeat `connect` and `install -r`. You usually don't need to pair the same computer again. Your counts, history, and settings are kept.
 
@@ -424,9 +452,11 @@ A reminder can arrive up to about 10 minutes after its set time. No reminder app
 | `connect` fails | Use the port on the main **Wireless debugging** screen, not the one on the code screen. It changes every time Wireless debugging is turned on. |
 | Still no connection | Check that both are on the same Wi-Fi network, turn off any VPN, and keep the watch screen on. You can also try a phone hotspot. |
 | The watch turns its Wi-Fi off | In **Developer options**, turn on **Turn off automatic Wi-Fi**. Change it back when you are done. |
-| `more than one device/emulator` | Another device is connected. Unplug any phone from USB, or name the watch: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.2.1Beta.apk` |
+| `more than one device/emulator` | Another device is connected. Unplug any phone from USB, or name the watch: `.\adb -s 192.168.1.25:41235 install -r DzikrTally-1.3.0Beta.apk` |
 | `failed to stat` or file not found | The `.apk` file is not in the platform-tools folder, or its name is different. Type `DzikrTally` and press **Tab** to fill in the name. |
-| Reminders don't appear or vibrate | Wear the watch, because it holds back vibration while it is off your wrist or charging. Then open **Reminders** in the Dzikr Tally settings. If it says **Notifications are off**, tap **Remind me** and allow notifications. |
+| Reminders don't appear or vibrate | Wear the watch, because it holds back vibration while it is off your wrist or charging. Then open **Reminders** in the Dzikr Tally settings. If it says **Notifications are off**, tap the switch and allow notifications. |
+| Reminders arrive late (Galaxy Watch) | In the watch settings, open **Battery → Sleeping apps**. If Dzikr Tally is listed, remove it. |
+| Location not found | Try near a window or outdoors, and make sure the watch location is on. You can also use **Choose a city**. |
 | `INSTALL_FAILED_MISSING_SHARED_LIBRARY` | You are installing it on a phone, not on the watch. |
 | `INSTALL_FAILED_OLDER_SDK` | The watch software is too old. Dzikr Tally needs Wear OS 3 or later. |
 

@@ -79,5 +79,22 @@ Disepakati dengan Geri pada 27 Desember 2026 lewat simulasi di komputer.
 
 Ini notifikasi biasa. Keputusan tanpa Now Bar dan Ongoing Activity tetap berlaku.
 
+## Versi 1.3.0
+
+Disepakati dengan Geri pada 27 Desember 2026. Perinciannya di `RANCANGAN-1.3.0.md`.
+
+| Keputusan | Alasan |
+|---|---|
+| Jadwal sholat dihitung di jam, tanpa API | Permintaan Geri. Aplikasi tetap tanpa internet. |
+| Lokasi otomatis dari jam, hanya izin lokasi perkiraan, dan dicari paling sering sekali dalam 12 jam saat layar Jadwal terbuka | Geri memilih lokasi otomatis yang hemat baterai. Kota juga bisa dipilih sendiri. |
+| Pengingat sholat satu layar penuh dengan tombol centang dan cincin yang habis searah jarum jam dalam 7 detik | Permintaan Geri, seperti aplikasi Salaam. Mati sebagai bawaan. |
+| Pengingat sholat bergetar 5 kali, dan layar bercincin menyusul popup begitu layar dinyalakan | Geri ingin seperti Salaam. Jam memblokir layar penuh yang dibuka langsung saat layar mati, jadi popup terlihat sekejap lebih dulu. |
+| Sensor lepas-jam dibaca sesaat pada tiap waktu sholat, supaya pengingat diam saat jam dilepas | Diizinkan Geri sebagai pengecualian aturan sensor. Tanpa itu, jam yang tergeletak tetap bergetar 4 kali. |
+| Pengingat Sholat dan Dzikir di satu menu Pengingat | Permintaan Geri supaya menunya tidak bertambah. |
+| Pengingat dzikir bawaan setelah Dzuhur, Ashar, dan Maghrib, berjarak 20 menit | Waktunya dari Geri. Jaraknya usulan Claude yang disetujui. Tanpa lokasi tetap 12.30 dan 18.30. |
+| Syarat pengingat dzikir setelah sholat diperiksa per sholat, dan jedanya bisa 10, 20, atau 30 menit | Usulan Claude di rancangan yang disetujui Geri. Dzikir pagi tidak membuat pengingat setelah Ashar diam. |
+
+Ini bukan Ongoing Activity atau Now Bar. Keputusan itu tetap berlaku.
+
 ## Status pemeriksaan isi
 Teks dan target disetujui Geri sendiri, belum oleh ustadz. Terjemahan ditulis Claude dan belum diperiksa penutur asli. Sampaikan ini sebelum aplikasi dibagikan ke umum.

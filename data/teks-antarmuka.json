@@ -1142,13 +1142,6 @@
         "ar": "التذكيرات"
       },
       {
-        "kunci": "reminder_me",
-        "id": "Ingatkan saya",
-        "en": "Remind me",
-        "ms": "Ingatkan saya",
-        "ar": "ذكّرني"
-      },
-      {
         "kunci": "reminder_number",
         "id": "Pengingat %1$d",
         "en": "Reminder %1$d",
@@ -1175,6 +1168,360 @@
         "en": "Minute",
         "ms": "Minit",
         "ar": "الدقيقة"
+      },
+      {
+        "kunci": "reminder_after",
+        "id": "Anda belum dzikir setelah %1$s",
+        "en": "No dhikr yet since %1$s",
+        "ms": "Anda belum berzikir selepas %1$s",
+        "ar": "لم تبدأ الذكر منذ صلاة %1$s"
+      },
+      {
+        "kunci": "reminder_after_prayer",
+        "id": "Setelah %1$s",
+        "en": "After %1$s",
+        "ms": "Selepas %1$s",
+        "ar": "بعد %1$s"
+      },
+      {
+        "kunci": "reminder_by_prayer",
+        "id": "Setelah waktu sholat",
+        "en": "After prayer times",
+        "ms": "Selepas waktu solat",
+        "ar": "بعد أوقات الصلاة"
+      },
+      {
+        "kunci": "reminder_delay",
+        "id": "Jeda setelah masuk waktu",
+        "en": "Delay after prayer time",
+        "ms": "Selang selepas masuk waktu",
+        "ar": "المهلة بعد دخول الوقت"
+      },
+      {
+        "kunci": "reminder_minutes",
+        "id": "%1$d menit",
+        "en": "%1$d minutes",
+        "ms": "%1$d minit",
+        "ar": "الدقائق: %1$d"
+      }
+    ],
+    "Jadwal sholat": [
+      {
+        "kunci": "prayer_title",
+        "id": "Jadwal sholat",
+        "en": "Prayer times",
+        "ms": "Waktu solat",
+        "ar": "مواقيت الصلاة"
+      },
+      {
+        "kunci": "prayer_subuh",
+        "id": "Subuh",
+        "en": "Fajr",
+        "ms": "Subuh",
+        "ar": "الفجر"
+      },
+      {
+        "kunci": "prayer_sunrise",
+        "id": "Terbit",
+        "en": "Sunrise",
+        "ms": "Syuruk",
+        "ar": "الشروق"
+      },
+      {
+        "kunci": "prayer_dzuhur",
+        "id": "Dzuhur",
+        "en": "Dhuhr",
+        "ms": "Zohor",
+        "ar": "الظهر"
+      },
+      {
+        "kunci": "prayer_ashar",
+        "id": "Ashar",
+        "en": "Asr",
+        "ms": "Asar",
+        "ar": "العصر"
+      },
+      {
+        "kunci": "prayer_maghrib",
+        "id": "Maghrib",
+        "en": "Maghrib",
+        "ms": "Maghrib",
+        "ar": "المغرب"
+      },
+      {
+        "kunci": "prayer_isya",
+        "id": "Isya",
+        "en": "Isha",
+        "ms": "Isyak",
+        "ar": "العشاء"
+      },
+      {
+        "kunci": "prayer_tomorrow",
+        "id": "%1$s besok",
+        "en": "%1$s tomorrow",
+        "ms": "%1$s esok",
+        "ar": "%1$s غدًا"
+      },
+      {
+        "kunci": "prayer_in_minutes",
+        "id": "%1$d menit lagi",
+        "en": "in %1$d min",
+        "ms": "%1$d minit lagi",
+        "ar": "بعد %1$d د"
+      },
+      {
+        "kunci": "prayer_in_hours",
+        "id": "%1$d jam lagi",
+        "en": "in %1$d hr",
+        "ms": "%1$d jam lagi",
+        "ar": "بعد %1$d س"
+      },
+      {
+        "kunci": "prayer_in_both",
+        "id": "%1$d jam %2$d menit lagi",
+        "en": "in %1$d hr %2$d min",
+        "ms": "%1$d jam %2$d minit lagi",
+        "ar": "بعد %1$d س %2$d د"
+      },
+      {
+        "kunci": "prayer_update",
+        "id": "Perbarui lokasi",
+        "en": "Update location",
+        "ms": "Kemas kini lokasi",
+        "ar": "تحديث الموقع"
+      },
+      {
+        "kunci": "prayer_pick_city",
+        "id": "Pilih kota",
+        "en": "Choose a city",
+        "ms": "Pilih bandar",
+        "ar": "اختر مدينة"
+      },
+      {
+        "kunci": "prayer_pick_hint",
+        "id": "Kota lain di Indonesia",
+        "en": "Another city in Indonesia",
+        "ms": "Bandar lain di Indonesia",
+        "ar": "مدينة أخرى في إندونيسيا"
+      },
+      {
+        "kunci": "prayer_picked",
+        "id": "Memakai kota pilihan",
+        "en": "Using your chosen city",
+        "ms": "Menggunakan bandar pilihan",
+        "ar": "تُستخدم المدينة المختارة"
+      },
+      {
+        "kunci": "prayer_searching",
+        "id": "Mencari lokasi…",
+        "en": "Finding location…",
+        "ms": "Mencari lokasi…",
+        "ar": "جارٍ تحديد الموقع…"
+      },
+      {
+        "kunci": "prayer_searching_hint",
+        "id": "Bisa sampai 1 menit",
+        "en": "This can take up to 1 minute",
+        "ms": "Mungkin sehingga 1 minit",
+        "ar": "قد يستغرق حتى دقيقة"
+      },
+      {
+        "kunci": "prayer_up_to_date",
+        "id": "Sudah terbaru",
+        "en": "Already up to date",
+        "ms": "Sudah terkini",
+        "ar": "الموقع محدّث"
+      },
+      {
+        "kunci": "prayer_failed_since",
+        "id": "Tidak didapat. Terakhir %1$s",
+        "en": "Not found. Last: %1$s",
+        "ms": "Tidak ditemui. Terakhir %1$s",
+        "ar": "تعذّر التحديد. آخر موقع: %1$s"
+      },
+      {
+        "kunci": "prayer_note",
+        "id": "Hasil perhitungan. Bisa berbeda 1-2 menit dari jadwal resmi.",
+        "en": "Calculated times. May differ from the official schedule by 1-2 minutes.",
+        "ms": "Hasil pengiraan. Mungkin berbeza 1-2 minit daripada jadual rasmi.",
+        "ar": "أوقات محسوبة. قد تختلف عن الجدول الرسمي بدقيقة أو دقيقتين."
+      },
+      {
+        "kunci": "prayer_intro",
+        "id": "Jam mencari kota Anda saat layar ini dibuka. Lokasi hanya disimpan di jam.",
+        "en": "Your watch finds your city when this screen is open. Your location stays on the watch.",
+        "ms": "Jam mencari bandar anda apabila skrin ini dibuka. Lokasi hanya disimpan dalam jam.",
+        "ar": "تحدد الساعة مدينتك عند فتح هذه الشاشة. يبقى موقعك على الساعة فقط."
+      },
+      {
+        "kunci": "prayer_use_location",
+        "id": "Gunakan lokasi",
+        "en": "Use location",
+        "ms": "Guna lokasi",
+        "ar": "استخدم الموقع"
+      },
+      {
+        "kunci": "prayer_failed",
+        "id": "Lokasi belum didapat",
+        "en": "Location not found",
+        "ms": "Lokasi tidak ditemui",
+        "ar": "تعذّر تحديد الموقع"
+      },
+      {
+        "kunci": "prayer_failed_text",
+        "id": "Coba di dekat jendela atau di luar, atau pilih kota.",
+        "en": "Try near a window or outdoors, or choose a city.",
+        "ms": "Cuba berhampiran tingkap atau di luar, atau pilih bandar.",
+        "ar": "جرّب قرب نافذة أو في الخارج، أو اختر مدينة."
+      },
+      {
+        "kunci": "prayer_retry",
+        "id": "Coba lagi",
+        "en": "Try again",
+        "ms": "Cuba lagi",
+        "ar": "أعد المحاولة"
+      },
+      {
+        "kunci": "prayer_denied",
+        "id": "Izin lokasi mati",
+        "en": "Location permission is off",
+        "ms": "Kebenaran lokasi dimatikan",
+        "ar": "إذن الموقع متوقف"
+      },
+      {
+        "kunci": "prayer_denied_text",
+        "id": "Nyalakan izinnya, atau pilih kota sendiri.",
+        "en": "Turn it on, or choose a city yourself.",
+        "ms": "Hidupkan kebenaran, atau pilih bandar sendiri.",
+        "ar": "فعّل الإذن، أو اختر مدينة بنفسك."
+      },
+      {
+        "kunci": "prayer_off",
+        "id": "Lokasi jam mati",
+        "en": "Watch location is off",
+        "ms": "Lokasi jam dimatikan",
+        "ar": "موقع الساعة متوقف"
+      },
+      {
+        "kunci": "prayer_off_text",
+        "id": "Nyalakan di pengaturan jam, atau pilih kota.",
+        "en": "Turn it on in watch settings, or choose a city.",
+        "ms": "Hidupkan dalam tetapan jam, atau pilih bandar.",
+        "ar": "فعّله من إعدادات الساعة، أو اختر مدينة."
+      },
+      {
+        "kunci": "prayer_outside",
+        "id": "Di luar Indonesia",
+        "en": "Outside Indonesia",
+        "ms": "Di luar Indonesia",
+        "ar": "خارج إندونيسيا"
+      },
+      {
+        "kunci": "prayer_outside_text",
+        "id": "Jadwal baru tersedia untuk kota di Indonesia.",
+        "en": "Prayer times are only available for cities in Indonesia.",
+        "ms": "Jadual hanya tersedia untuk bandar di Indonesia.",
+        "ar": "المواقيت متاحة حاليًا لمدن إندونيسيا فقط."
+      },
+      {
+        "kunci": "prayer_zone",
+        "id": "Zona waktu berbeda",
+        "en": "Different time zone",
+        "ms": "Zon waktu berbeza",
+        "ar": "منطقة زمنية مختلفة"
+      },
+      {
+        "kunci": "prayer_zone_text",
+        "id": "Kota terdekat %1$s, tetapi zona waktu jam Anda lain. Periksa pengaturan jam, atau pilih kota.",
+        "en": "The nearest city is %1$s, but your watch uses another time zone. Check watch settings, or choose a city.",
+        "ms": "Bandar terdekat ialah %1$s, tetapi zon waktu jam anda lain. Semak tetapan jam, atau pilih bandar.",
+        "ar": "أقرب مدينة هي %1$s، لكن ساعتك على منطقة زمنية أخرى. راجع إعدادات الساعة، أو اختر مدينة."
+      }
+    ],
+    "Pengingat sholat": [
+      {
+        "kunci": "reminder_prayer",
+        "id": "Sholat",
+        "en": "Prayer",
+        "ms": "Solat",
+        "ar": "الصلاة"
+      },
+      {
+        "kunci": "reminder_need_place",
+        "id": "Atur lokasi dulu",
+        "en": "Set your location first",
+        "ms": "Tetapkan lokasi dahulu",
+        "ar": "حدّد موقعك أولًا"
+      },
+      {
+        "kunci": "reminder_tips",
+        "id": "Pengingat terlambat?",
+        "en": "Reminders late?",
+        "ms": "Peringatan lewat?",
+        "ar": "هل يتأخر التذكير؟"
+      },
+      {
+        "kunci": "reminder_tips_hint",
+        "id": "Periksa Aplikasi nonaktif",
+        "en": "Check Sleeping apps",
+        "ms": "Semak Aplikasi tidur",
+        "ar": "راجع التطبيقات الساكنة"
+      },
+      {
+        "kunci": "reminder_tips_title",
+        "id": "Supaya tepat waktu",
+        "en": "To stay on time",
+        "ms": "Supaya tepat masa",
+        "ar": "ليصل التذكير في وقته"
+      },
+      {
+        "kunci": "reminder_tips_text",
+        "id": "Di pengaturan jam, buka Baterai, lalu Aplikasi nonaktif. Jika %1$s ada di sana, keluarkan.",
+        "en": "In watch settings, open Battery, then Sleeping apps. If %1$s is listed, remove it.",
+        "ms": "Dalam tetapan jam, buka Bateri, kemudian Aplikasi tidur. Jika %1$s ada di situ, keluarkan.",
+        "ar": "في إعدادات الساعة، افتح البطارية ثم التطبيقات الساكنة. إذا كان %1$s هناك فأزله."
+      },
+      {
+        "kunci": "reminder_tips_open",
+        "id": "Buka pengaturan",
+        "en": "Open settings",
+        "ms": "Buka tetapan",
+        "ar": "فتح الإعدادات"
+      },
+      {
+        "kunci": "reminder_tips_done",
+        "id": "Mengerti",
+        "en": "Got it",
+        "ms": "Faham",
+        "ar": "حسنًا"
+      },
+      {
+        "kunci": "prayer_reminder",
+        "id": "Pengingat sholat",
+        "en": "Prayer reminders",
+        "ms": "Peringatan solat",
+        "ar": "تذكير بالصلاة"
+      },
+      {
+        "kunci": "prayer_close",
+        "id": "Tutup pengingat",
+        "en": "Dismiss reminder",
+        "ms": "Tutup peringatan",
+        "ar": "إغلاق التذكير"
+      },
+      {
+        "kunci": "prayer_moved",
+        "id": "Zona waktu berubah",
+        "en": "Time zone changed",
+        "ms": "Zon waktu berubah",
+        "ar": "تغيّرت المنطقة الزمنية"
+      },
+      {
+        "kunci": "prayer_moved_text",
+        "id": "Pengingat sholat berhenti. Perbarui lokasi Anda.",
+        "en": "Prayer reminders are paused. Update your location.",
+        "ms": "Peringatan solat dihentikan. Kemas kini lokasi anda.",
+        "ar": "توقف تذكير الصلاة. حدّث موقعك."
       }
     ]
   }

@@ -14,6 +14,8 @@ import id.my.sageri.dzikrtally.domain.DzikirSession
 import id.my.sageri.dzikrtally.domain.Language
 import id.my.sageri.dzikrtally.domain.PinchMode
 import id.my.sageri.dzikrtally.domain.PinchSensitivity
+import id.my.sageri.dzikrtally.domain.PrayerTime
+import id.my.sageri.dzikrtally.domain.SavedLocation
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.domain.TextScale
 import id.my.sageri.dzikrtally.domain.Vibration
@@ -104,9 +106,13 @@ class SettingsTest {
         val changed = Settings(
             Language.AR, true, Vibration.STRONG, 40, false, 30, 10_000, DimLevel.HIGH, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
             PinchMode.DOUBLE, PinchSensitivity.HIGH, Vibration.LIGHT, true, listOf(5 * 60, 23 * 60 + 59), true,
+            SavedLocation(-6.25, 106.80, 1_766_800_000_000, 420), "Jakarta Selatan", 5_000L, true, setOf(PrayerTime.SUBUH, PrayerTime.ISYA),
+            setOf(PrayerTime.ISYA), 30,
         )
         withStore { it.save(changed) }
         assertEquals(changed, withStore { it.load() })
+        withStore { it.save(changed.copy(location = null, city = null)) }
+        assertEquals(changed.copy(location = null, city = null), withStore { it.load() })
     }
 
     @Test
@@ -122,6 +128,9 @@ class SettingsTest {
             it[intPreferencesKey("dim_ms")] = 0
             it[stringPreferencesKey("dim_level")] = "GELAP"
             it[stringPreferencesKey("reminder_times")] = "750,1440"
+            it[stringPreferencesKey("location")] = "-6.25,206.80,0,420"
+            it[stringPreferencesKey("prayer_alert_times")] = "TERBIT,SUNRISE"
+            it[intPreferencesKey("dzikir_delay")] = 15
         }
         assertEquals(Settings(), SettingsStore(store).load())
         job.cancelAndJoin()

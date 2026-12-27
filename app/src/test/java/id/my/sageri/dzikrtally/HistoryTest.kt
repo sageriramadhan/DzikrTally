@@ -16,7 +16,7 @@ class HistoryTest {
     private lateinit var session: DzikirSession
 
     private fun start(state: CounterState = CounterState("tasbih")) {
-        session = DzikirSession(catalog, state, today = { today }, save = { saved += it }, buzz = {})
+        session = DzikirSession(catalog, state, today = { today }, now = { 7_000 }, save = { saved += it }, buzz = {})
     }
 
     private val days get() = session.state.value.history.days
@@ -98,5 +98,15 @@ class HistoryTest {
         start(CounterState("tidak_ada", 5, history = history))
         assertEquals(FREE_ID, session.state.value.activeId)
         assertEquals(history, session.state.value.history)
+    }
+
+    @Test
+    fun `waktu hitungan terakhir dicatat, dan tidak berubah oleh -1 atau Reset`() {
+        start(CounterState("tasbih", 5, lastCountAt = 1_000))
+        session.decrement()
+        session.reset()
+        assertEquals(1_000L, session.state.value.lastCountAt)
+        session.increment()
+        assertEquals(7_000L, session.state.value.lastCountAt)
     }
 }

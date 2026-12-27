@@ -7,19 +7,23 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import id.my.sageri.dzikrtally.data.CounterStore
 import id.my.sageri.dzikrtally.data.Haptics
+import id.my.sageri.dzikrtally.data.LocationSource
 import id.my.sageri.dzikrtally.data.PinchSensor
 import id.my.sageri.dzikrtally.data.SettingsStore
 import id.my.sageri.dzikrtally.data.SystemPinch
 import id.my.sageri.dzikrtally.domain.Buzz
 import id.my.sageri.dzikrtally.domain.CounterState
+import id.my.sageri.dzikrtally.domain.DzikirAlarm
 import id.my.sageri.dzikrtally.domain.DzikirCatalog
 import id.my.sageri.dzikrtally.domain.DzikirSession
 import id.my.sageri.dzikrtally.domain.Language
+import id.my.sageri.dzikrtally.domain.PrayerAlert
 import id.my.sageri.dzikrtally.domain.SessionFlow
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.glance.updateGlances
+import id.my.sageri.dzikrtally.reminder.alertPrayer
 import id.my.sageri.dzikrtally.reminder.remind
-import id.my.sageri.dzikrtally.reminder.scheduleReminder
+import id.my.sageri.dzikrtally.reminder.scheduleReminders
 import java.time.LocalDate
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
@@ -59,6 +63,7 @@ class DzikrTallyApplication : Application() {
     private val pendingSettings = Channel<Settings>(Channel.CONFLATED)
     val pinchSensor by lazy { PinchSensor(this) }
     val systemPinch by lazy { SystemPinch(this) }
+    val locations by lazy { LocationSource(this) }
     private val haptics by lazy { Haptics(this, onPlay = pinchSensor::disturb) { settings.value.vibrationOf(it) } }
 
     fun changeSettings(new: Settings) {
@@ -68,18 +73,29 @@ class DzikrTallyApplication : Application() {
         // Contoh getaran, supaya tingkatnya bisa langsung dirasakan.
         if (new.vibration != old.vibration) haptics.play(Buzz.MULTIPLE)
         if (new.pinchVibration != old.pinchVibration) haptics.play(Buzz.PINCH)
-        if (new.reminder != old.reminder || new.reminderTimes != old.reminderTimes) scheduleReminder(new)
+        if (new.reminderPart() != old.reminderPart()) scope.launch { scheduleReminders() }
     }
 
     /** Layar aplikasi sedang tampil. */
     @Volatile
     var appVisible = false
 
-    /** [day] null jika hanya perlu memasang ulang alarmnya. */
-    fun onReminder(day: Long?): Job = scope.launch {
+    /** Yang menentukan alarm pengingat. */
+    private fun Settings.reminderPart() =
+        listOf(reminder, reminderTimes, dzikirTimes, dzikirDelay, prayerAlert, prayerAlertTimes, location, city)
+
+    /** [alarm] null jika hanya perlu memasang ulang alarmnya, termasuk alarm waktu sholat. */
+    fun onReminder(alarm: DzikirAlarm?, zoneChanged: Boolean = false): Job = scope.launch {
         flow.filterNotNull().first()
-        scheduleReminder(settings.value)
-        if (day != null) remind(day)
+        scheduleReminders(zoneChanged)
+        if (alarm != null) remind(alarm)
+    }
+
+    /** Alarm berikutnya dipasang bersamaan, supaya tidak menunggu pengingatnya selesai. */
+    fun onPrayerAlarm(alert: PrayerAlert): Job = scope.launch {
+        flow.filterNotNull().first()
+        launch { scheduleReminders() }
+        alertPrayer(alert)
     }
 
     /** Kartu dan widget mengambil angka terbaru setelah penghitung ditutup dan saat hari berganti. */
@@ -100,6 +116,7 @@ class DzikrTallyApplication : Application() {
                 initial = store.load(),
                 settings = settings::value,
                 today = { LocalDate.now().toEpochDay() },
+                now = System::currentTimeMillis,
                 save = { pending.trySend(it) },
                 buzz = haptics::play,
             )

@@ -37,7 +37,7 @@ import id.my.sageri.dzikrtally.domain.History
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-private val rowStyle = TextStyle(fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)
+internal val rowStyle = TextStyle(fontSize = 14.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)
 private val noteStyle =
     TextStyle(fontSize = 12.sp, lineHeight = 15.sp, fontWeight = FontWeight.Normal, textAlign = TextAlign.Center)
 
@@ -122,7 +122,7 @@ internal fun ScrollList(header: @Composable (Modifier) -> Unit, content: Transfo
 }
 
 @Composable
-private fun Note(text: String, modifier: Modifier, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) =
+internal fun Note(text: String, modifier: Modifier, color: Color = MaterialTheme.colorScheme.onSurfaceVariant) =
     Styled(text, noteStyle, modifier.fillMaxWidth().padding(horizontal = 18.dp), color)
 
 /** Dibaca ulang saat layar kembali aktif, supaya "Hari ini" benar setelah tengah malam. */
@@ -137,7 +137,7 @@ private fun currentDay(today: () -> Long): Long {
 }
 
 @Composable
-private fun dayLabel(day: Long, today: Long): String = when (day) {
+internal fun dayLabel(day: Long, today: Long): String = when (day) {
     today -> stringResource(R.string.today)
     today - 1 -> stringResource(R.string.yesterday)
     else -> {

@@ -148,9 +148,60 @@
     <string name="reminder_turn_on">تفعيل</string>
     <string name="reminder_later">ليس الآن</string>
     <string name="settings_reminder">التذكيرات</string>
-    <string name="reminder_me">ذكّرني</string>
     <string name="reminder_number">التذكير %1$d</string>
     <string name="reminder_blocked">الإشعارات متوقفة</string>
     <string name="hour">الساعة</string>
     <string name="minute">الدقيقة</string>
+
+    <!-- Jadwal sholat -->
+    <string name="prayer_title">مواقيت الصلاة</string>
+    <string name="prayer_subuh">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dzuhur">الظهر</string>
+    <string name="prayer_ashar">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isya">العشاء</string>
+    <string name="prayer_tomorrow">%1$s غدًا</string>
+    <string name="prayer_in_minutes" tools:ignore="PluralsCandidate">بعد %1$d د</string>
+    <string name="prayer_in_hours" tools:ignore="PluralsCandidate">بعد %1$d س</string>
+    <string name="prayer_in_both" tools:ignore="PluralsCandidate">بعد %1$d س %2$d د</string>
+    <string name="prayer_update">تحديث الموقع</string>
+    <string name="prayer_pick_city">اختر مدينة</string>
+    <string name="prayer_pick_hint">مدينة أخرى في إندونيسيا</string>
+    <string name="prayer_picked">تُستخدم المدينة المختارة</string>
+    <string name="prayer_searching">جارٍ تحديد الموقع…</string>
+    <string name="prayer_searching_hint">قد يستغرق حتى دقيقة</string>
+    <string name="prayer_up_to_date">الموقع محدّث</string>
+    <string name="prayer_failed_since">تعذّر التحديد. آخر موقع: %1$s</string>
+    <string name="prayer_note">أوقات محسوبة. قد تختلف عن الجدول الرسمي بدقيقة أو دقيقتين.</string>
+    <string name="prayer_intro">تحدد الساعة مدينتك عند فتح هذه الشاشة. يبقى موقعك على الساعة فقط.</string>
+    <string name="prayer_use_location">استخدم الموقع</string>
+    <string name="prayer_failed">تعذّر تحديد الموقع</string>
+    <string name="prayer_failed_text">جرّب قرب نافذة أو في الخارج، أو اختر مدينة.</string>
+    <string name="prayer_retry">أعد المحاولة</string>
+    <string name="prayer_denied">إذن الموقع متوقف</string>
+    <string name="prayer_denied_text">فعّل الإذن، أو اختر مدينة بنفسك.</string>
+    <string name="prayer_off">موقع الساعة متوقف</string>
+    <string name="prayer_off_text">فعّله من إعدادات الساعة، أو اختر مدينة.</string>
+    <string name="prayer_outside">خارج إندونيسيا</string>
+    <string name="prayer_outside_text">المواقيت متاحة حاليًا لمدن إندونيسيا فقط.</string>
+    <string name="prayer_zone">منطقة زمنية مختلفة</string>
+    <string name="prayer_zone_text">أقرب مدينة هي %1$s، لكن ساعتك على منطقة زمنية أخرى. راجع إعدادات الساعة، أو اختر مدينة.</string>
+    <string name="reminder_prayer">الصلاة</string>
+    <string name="reminder_need_place">حدّد موقعك أولًا</string>
+    <string name="reminder_tips">هل يتأخر التذكير؟</string>
+    <string name="reminder_tips_hint">راجع التطبيقات الساكنة</string>
+    <string name="reminder_tips_title">ليصل التذكير في وقته</string>
+    <string name="reminder_tips_text">في إعدادات الساعة، افتح البطارية ثم التطبيقات الساكنة. إذا كان %1$s هناك فأزله.</string>
+    <string name="reminder_tips_open">فتح الإعدادات</string>
+    <string name="reminder_tips_done">حسنًا</string>
+    <string name="prayer_reminder">تذكير بالصلاة</string>
+    <string name="prayer_close">إغلاق التذكير</string>
+    <string name="prayer_moved">تغيّرت المنطقة الزمنية</string>
+    <string name="prayer_moved_text">توقف تذكير الصلاة. حدّث موقعك.</string>
+    <string name="reminder_after">لم تبدأ الذكر منذ صلاة %1$s</string>
+    <string name="reminder_after_prayer">بعد %1$s</string>
+    <string name="reminder_by_prayer">بعد أوقات الصلاة</string>
+    <string name="reminder_delay">المهلة بعد دخول الوقت</string>
+    <string name="reminder_minutes" tools:ignore="PluralsCandidate">الدقائق: %1$d</string>
 </resources>

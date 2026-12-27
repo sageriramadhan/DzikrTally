@@ -34,7 +34,7 @@ class CounterStoreTest {
 
     @Test
     fun `keadaan bertahan setelah dibuka ulang`() {
-        val state = CounterState("tasbih", 40, true, mapOf("tasbih" to 40, "istigfar" to 70))
+        val state = CounterState("tasbih", 40, true, mapOf("tasbih" to 40, "istigfar" to 70), lastCountAt = 1_766_800_000_000)
         withStore { it.save(state) }
         assertEquals(state, withStore { it.load() })
     }

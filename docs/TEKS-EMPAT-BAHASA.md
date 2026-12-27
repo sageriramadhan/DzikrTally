@@ -238,8 +238,67 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 147 | Nyalakan | Turn on | Hidupkan | تفعيل |
 | 148 | Nanti saja | Not now | Nanti dahulu | ليس الآن |
 | 149 | Pengingat | Reminders | Peringatan | التذكيرات |
-| 150 | Ingatkan saya | Remind me | Ingatkan saya | ذكّرني |
-| 151 | Pengingat … | Reminder … | Peringatan … | التذكير … |
-| 152 | Izin notifikasi mati | Notifications are off | Pemberitahuan dimatikan | الإشعارات متوقفة |
-| 153 | Jam | Hour | Jam | الساعة |
-| 154 | Menit | Minute | Minit | الدقيقة |
+| 150 | Pengingat … | Reminder … | Peringatan … | التذكير … |
+| 151 | Izin notifikasi mati | Notifications are off | Pemberitahuan dimatikan | الإشعارات متوقفة |
+| 152 | Jam | Hour | Jam | الساعة |
+| 153 | Menit | Minute | Minit | الدقيقة |
+| 154 | Anda belum dzikir setelah … | No dhikr yet since … | Anda belum berzikir selepas … | لم تبدأ الذكر منذ صلاة … |
+| 155 | Setelah … | After … | Selepas … | بعد … |
+| 156 | Setelah waktu sholat | After prayer times | Selepas waktu solat | بعد أوقات الصلاة |
+| 157 | Jeda setelah masuk waktu | Delay after prayer time | Selang selepas masuk waktu | المهلة بعد دخول الوقت |
+| 158 | … menit | … minutes | … minit | الدقائق: … |
+
+## Jadwal sholat
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 159 | Jadwal sholat | Prayer times | Waktu solat | مواقيت الصلاة |
+| 160 | Subuh | Fajr | Subuh | الفجر |
+| 161 | Terbit | Sunrise | Syuruk | الشروق |
+| 162 | Dzuhur | Dhuhr | Zohor | الظهر |
+| 163 | Ashar | Asr | Asar | العصر |
+| 164 | Maghrib | Maghrib | Maghrib | المغرب |
+| 165 | Isya | Isha | Isyak | العشاء |
+| 166 | … besok | … tomorrow | … esok | … غدًا |
+| 167 | … menit lagi | in … min | … minit lagi | بعد … د |
+| 168 | … jam lagi | in … hr | … jam lagi | بعد … س |
+| 169 | … jam … menit lagi | in … hr … min | … jam … minit lagi | بعد … س … د |
+| 170 | Perbarui lokasi | Update location | Kemas kini lokasi | تحديث الموقع |
+| 171 | Pilih kota | Choose a city | Pilih bandar | اختر مدينة |
+| 172 | Kota lain di Indonesia | Another city in Indonesia | Bandar lain di Indonesia | مدينة أخرى في إندونيسيا |
+| 173 | Memakai kota pilihan | Using your chosen city | Menggunakan bandar pilihan | تُستخدم المدينة المختارة |
+| 174 | Mencari lokasi… | Finding location… | Mencari lokasi… | جارٍ تحديد الموقع… |
+| 175 | Bisa sampai 1 menit | This can take up to 1 minute | Mungkin sehingga 1 minit | قد يستغرق حتى دقيقة |
+| 176 | Sudah terbaru | Already up to date | Sudah terkini | الموقع محدّث |
+| 177 | Tidak didapat. Terakhir … | Not found. Last: … | Tidak ditemui. Terakhir … | تعذّر التحديد. آخر موقع: … |
+| 178 | Hasil perhitungan. Bisa berbeda 1-2 menit dari jadwal resmi. | Calculated times. May differ from the official schedule by 1-2 minutes. | Hasil pengiraan. Mungkin berbeza 1-2 minit daripada jadual rasmi. | أوقات محسوبة. قد تختلف عن الجدول الرسمي بدقيقة أو دقيقتين. |
+| 179 | Jam mencari kota Anda saat layar ini dibuka. Lokasi hanya disimpan di jam. | Your watch finds your city when this screen is open. Your location stays on the watch. | Jam mencari bandar anda apabila skrin ini dibuka. Lokasi hanya disimpan dalam jam. | تحدد الساعة مدينتك عند فتح هذه الشاشة. يبقى موقعك على الساعة فقط. |
+| 180 | Gunakan lokasi | Use location | Guna lokasi | استخدم الموقع |
+| 181 | Lokasi belum didapat | Location not found | Lokasi tidak ditemui | تعذّر تحديد الموقع |
+| 182 | Coba di dekat jendela atau di luar, atau pilih kota. | Try near a window or outdoors, or choose a city. | Cuba berhampiran tingkap atau di luar, atau pilih bandar. | جرّب قرب نافذة أو في الخارج، أو اختر مدينة. |
+| 183 | Coba lagi | Try again | Cuba lagi | أعد المحاولة |
+| 184 | Izin lokasi mati | Location permission is off | Kebenaran lokasi dimatikan | إذن الموقع متوقف |
+| 185 | Nyalakan izinnya, atau pilih kota sendiri. | Turn it on, or choose a city yourself. | Hidupkan kebenaran, atau pilih bandar sendiri. | فعّل الإذن، أو اختر مدينة بنفسك. |
+| 186 | Lokasi jam mati | Watch location is off | Lokasi jam dimatikan | موقع الساعة متوقف |
+| 187 | Nyalakan di pengaturan jam, atau pilih kota. | Turn it on in watch settings, or choose a city. | Hidupkan dalam tetapan jam, atau pilih bandar. | فعّله من إعدادات الساعة، أو اختر مدينة. |
+| 188 | Di luar Indonesia | Outside Indonesia | Di luar Indonesia | خارج إندونيسيا |
+| 189 | Jadwal baru tersedia untuk kota di Indonesia. | Prayer times are only available for cities in Indonesia. | Jadual hanya tersedia untuk bandar di Indonesia. | المواقيت متاحة حاليًا لمدن إندونيسيا فقط. |
+| 190 | Zona waktu berbeda | Different time zone | Zon waktu berbeza | منطقة زمنية مختلفة |
+| 191 | Kota terdekat …, tetapi zona waktu jam Anda lain. Periksa pengaturan jam, atau pilih kota. | The nearest city is …, but your watch uses another time zone. Check watch settings, or choose a city. | Bandar terdekat ialah …, tetapi zon waktu jam anda lain. Semak tetapan jam, atau pilih bandar. | أقرب مدينة هي …، لكن ساعتك على منطقة زمنية أخرى. راجع إعدادات الساعة، أو اختر مدينة. |
+
+## Pengingat sholat
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 192 | Sholat | Prayer | Solat | الصلاة |
+| 193 | Atur lokasi dulu | Set your location first | Tetapkan lokasi dahulu | حدّد موقعك أولًا |
+| 194 | Pengingat terlambat? | Reminders late? | Peringatan lewat? | هل يتأخر التذكير؟ |
+| 195 | Periksa Aplikasi nonaktif | Check Sleeping apps | Semak Aplikasi tidur | راجع التطبيقات الساكنة |
+| 196 | Supaya tepat waktu | To stay on time | Supaya tepat masa | ليصل التذكير في وقته |
+| 197 | Di pengaturan jam, buka Baterai, lalu Aplikasi nonaktif. Jika … ada di sana, keluarkan. | In watch settings, open Battery, then Sleeping apps. If … is listed, remove it. | Dalam tetapan jam, buka Bateri, kemudian Aplikasi tidur. Jika … ada di situ, keluarkan. | في إعدادات الساعة، افتح البطارية ثم التطبيقات الساكنة. إذا كان … هناك فأزله. |
+| 198 | Buka pengaturan | Open settings | Buka tetapan | فتح الإعدادات |
+| 199 | Mengerti | Got it | Faham | حسنًا |
+| 200 | Pengingat sholat | Prayer reminders | Peringatan solat | تذكير بالصلاة |
+| 201 | Tutup pengingat | Dismiss reminder | Tutup peringatan | إغلاق التذكير |
+| 202 | Zona waktu berubah | Time zone changed | Zon waktu berubah | تغيّرت المنطقة الزمنية |
+| 203 | Pengingat sholat berhenti. Perbarui lokasi Anda. | Prayer reminders are paused. Update your location. | Peringatan solat dihentikan. Kemas kini lokasi anda. | توقف تذكير الصلاة. حدّث موقعك. |
