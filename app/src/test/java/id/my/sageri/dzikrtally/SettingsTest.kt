@@ -103,7 +103,7 @@ class SettingsTest {
     fun `pengaturan bertahan setelah dibuka ulang`() {
         val changed = Settings(
             Language.AR, true, Vibration.STRONG, 40, false, 30, 10_000, DimLevel.HIGH, Accent.GOLD, TextScale.LARGE, TextScale.SMALL, TextScale.LARGE,
-            PinchMode.DOUBLE, PinchSensitivity.HIGH, Vibration.LIGHT,
+            PinchMode.DOUBLE, PinchSensitivity.HIGH, Vibration.LIGHT, true, listOf(5 * 60, 23 * 60 + 59), true,
         )
         withStore { it.save(changed) }
         assertEquals(changed, withStore { it.load() })
@@ -121,6 +121,7 @@ class SettingsTest {
             it[intPreferencesKey("idle_seconds")] = 5
             it[intPreferencesKey("dim_ms")] = 0
             it[stringPreferencesKey("dim_level")] = "GELAP"
+            it[stringPreferencesKey("reminder_times")] = "750,1440"
         }
         assertEquals(Settings(), SettingsStore(store).load())
         job.cancelAndJoin()

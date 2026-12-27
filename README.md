@@ -12,7 +12,7 @@ Hitung dzikir dari pergelangan tangan. Tanpa ponsel, akun, atau internet.
 
 ![Wear OS 3+](https://img.shields.io/badge/Wear%20OS-3%2B-0B7A53)
 ![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF)
-![Version 1.2.0-beta](https://img.shields.io/badge/version-1.2.0--beta-1FC98B)
+![Version 1.2.1-beta](https://img.shields.io/badge/version-1.2.1--beta-1FC98B)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-6CB4FF)](LICENSE)
 
 <img src="docs/gambar/layar-readme.png" width="640" alt="Three watch screens: counting 12 of 33, the dimmed counter, and target reached">
@@ -50,12 +50,23 @@ Aplikasi ini masih versi beta. Tentunya Aplikasi ini memiliki [keterbatasannya](
 - **Menghitung dengan pinch.** Tambah hitungan dengan satu atau dua cubitan jari, tanpa menyentuh layar. Denyut lembut di pergelangan menandai setiap hitungan, dan bisa diatur atau dimatikan.
 - **Sesi dan riwayat.** Lanjutkan sesi yang belum tuntas, dan ada Riwayat untuk lihat kembali sampai 14 hari terakhir.
 - **Kartu dan Widget.** Lihat jumlah dzikir hari ini tanpa membuka aplikasi. Kartu (_tile_) satu layar penuh juga menampilkan grafik 7 hari terakhir. [Cara menambahkannya](INSTALL.md#menambahkan-kartu-dan-widget).
+- **Pengingat.** Jam mengingatkan pukul 12.30 dan 18.30 jika Anda belum dzikir hari itu, atau sesinya belum tuntas. Jamnya bisa diubah, dan pengingat hanya menyala jika Anda mengizinkannya. [Cara mengaturnya](INSTALL.md#mengatur-pengingat).
 - **Sesuaikan tampilannya.** Lima warna tema, serta ukuran huruf terpisah untuk Arab, latin, dan arti.
 - **Empat bahasa.** Indonesia, Inggris, Melayu, dan Arab.
 
 ### Privasi
 
-Semua data tetap di jam Anda. Tidak ada akun, _server_, iklan, atau analitik, dan aplikasi hanya meminta izin getar. Sensor gerak hanya aktif saat penghitung terbuka dan _pinch_ dinyalakan.
+Semua data tetap di jam Anda. Tidak ada akun, _server_, iklan, atau analitik, dan aplikasi tidak meminta izin internet. Sensor gerak hanya aktif saat penghitung terbuka dan _pinch_ dinyalakan.
+
+Izin yang dipakai:
+
+| Izin | Kegunaan |
+|---|---|
+| Getar | Tanda di setiap kelipatan, target, dan _pinch_ |
+| Notifikasi | Menampilkan pengingat. Ditanyakan dulu, dan boleh ditolak |
+| Berjalan setelah jam menyala | Memasang lagi jadwal pengingat setelah jam dinyalakan ulang |
+
+Pengingat dibuat di jam itu sendiri, tanpa server.
 
 ### Yang diperlukan
 
@@ -109,6 +120,7 @@ Anda juga memerlukan Android SDK. Android Studio mengatur lokasinya secara otoma
 - Di jam yang mendukung Google One Handed Gesture, Double Pinch memanfaatkan Fitur tersebut.
 - Kartu dan Widget baru diuji di Galaxy Watch7 dengan Wear OS 7. Widget kecil memakai _library_ Google yang masih alpha.
 - Setelah pukul 00.00, angka di Widget kecil bisa terlambat berganti sekitar 10 menit.
+- Pengingat bisa terlambat sampai sekitar 10 menit, dan baru diuji di Galaxy Watch7. Selama jam tidak dipakai di tangan, pengingat masuk ke daftar notifikasi tanpa getar.
 - Terjemahan yang ada pada Aplikasi belum diperiksa penutur asli.
 
 ---
@@ -136,12 +148,23 @@ This is a beta. Please read the [known limitations](#known-limitations) first, a
 - **Pinch to count.** Add a count with a single or double pinch, without touching the screen. A soft tick on your wrist confirms each one, and you can adjust it or turn it off.
 - **Sessions and history.** Resume an interrupted session, and look back over the last 14 days.
 - **Tile and widget.** See today's total without opening the app. The full-screen tile also charts the last 7 days. [How to add them](INSTALL.md#adding-the-tile-and-widget).
+- **Reminders.** The watch reminds you at 12:30 and 18:30 if you haven't counted any dzikr that day, or if your session is unfinished. You can change both times, and reminders stay off unless you allow them. [How to set them up](INSTALL.md#setting-up-reminders).
 - **Make it yours.** Five color themes, and a separate text size for the Arabic, transliteration, and meaning.
 - **Four languages.** Indonesian, English, Malay, and Arabic, with a right-to-left layout for Arabic.
 
 ### Privacy
 
-Everything stays on your watch. There are no accounts, servers, ads, or analytics, and the app only asks for the vibration permission. The motion sensors run only while the counter is open and pinch is turned on.
+Everything stays on your watch. There are no accounts, servers, ads, or analytics, and the app does not request internet access. The motion sensors run only while the counter is open and pinch is turned on.
+
+Permissions used:
+
+| Permission | Purpose |
+|---|---|
+| Vibration | Feedback at every multiple, at your target, and for pinches |
+| Notifications | Shows the reminders. The app asks first, and you can say no |
+| Run at startup | Restores the reminder schedule after the watch restarts |
+
+Reminders are created on the watch itself, without a server.
 
 ### Requirements
 
@@ -195,6 +218,7 @@ You also need the Android SDK. Android Studio sets its path for you. Without it,
 - On watches that support Google's one-handed gesture, double pinch uses it instead of the app's own detector. This has not been tested, because the test watch does not support it.
 - The tile and widget have only been tested on a Galaxy Watch7 running Wear OS 7. The small widget uses a Google library that is still in alpha.
 - After midnight, the small widget can take about 10 minutes to start the new day.
+- Reminders can be up to about 10 minutes late and have only been tested on a Galaxy Watch7. While the watch is off your wrist, they go to the notification list without vibrating.
 - The translations have not been checked by native speakers.
 
 ---

@@ -30,6 +30,10 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             pinch = prefs[PINCH].toEnum(default.pinch),
             pinchSensitivity = prefs[PINCH_SENSITIVITY].toEnum(default.pinchSensitivity),
             pinchVibration = prefs[PINCH_VIBRATION].toEnum(default.pinchVibration),
+            reminder = prefs[REMINDER] ?: default.reminder,
+            reminderTimes = prefs[REMINDER_TIMES]?.split(",")?.map { it.toIntOrNull() ?: -1 }
+                ?.takeIf { times -> times.all { it in Settings.MINUTES_OF_DAY } } ?: default.reminderTimes,
+            reminderAsked = prefs[REMINDER_ASKED] ?: default.reminderAsked,
         )
     }
 
@@ -50,6 +54,9 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
             prefs[PINCH] = settings.pinch.name
             prefs[PINCH_SENSITIVITY] = settings.pinchSensitivity.name
             prefs[PINCH_VIBRATION] = settings.pinchVibration.name
+            prefs[REMINDER] = settings.reminder
+            prefs[REMINDER_TIMES] = settings.reminderTimes.joinToString(",")
+            prefs[REMINDER_ASKED] = settings.reminderAsked
         }
     }
 
@@ -72,5 +79,10 @@ class SettingsStore(private val dataStore: DataStore<Preferences>) {
         val PINCH = stringPreferencesKey("pinch")
         val PINCH_SENSITIVITY = stringPreferencesKey("pinch_sensitivity")
         val PINCH_VIBRATION = stringPreferencesKey("pinch_vibration")
+        val REMINDER = booleanPreferencesKey("reminder")
+
+        /** Contoh: "750,1110". */
+        val REMINDER_TIMES = stringPreferencesKey("reminder_times")
+        val REMINDER_ASKED = booleanPreferencesKey("reminder_asked")
     }
 }

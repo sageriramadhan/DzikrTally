@@ -63,5 +63,21 @@ Disepakati dengan Geri pada 26 Desember 2026 lewat simulasi di komputer.
 | Tidak ada bagian kartu yang terpotong lengkung jam | Permintaan Geri. Di simulasi, bagian terjauh 207 px dari pusat (tepi layar 216 px). |
 | Huruf dzal di logo widget tepat di tengah, ukurannya sama dengan ikon aplikasi | Permintaan Geri. Sempat dicoba lebih besar (78% lingkaran), ternyata terlalu besar. Memakai bentuk asli dari ikon aplikasi, bukan huruf dari font. Ikon aplikasi tidak diubah. |
 
+## Versi 1.2.1 Beta
+
+Disepakati dengan Geri pada 27 Desember 2026 lewat simulasi di komputer.
+
+| Keputusan | Alasan |
+|---|---|
+| Pengingat pada jam tertentu jika hari itu belum ada dzikir, atau sesi hari ini belum tuntas | Permintaan Geri. Jika sudah dzikir dan tidak ada sisa sesi, tidak ada notifikasi. |
+| Jam bawaan 12.30 dan 18.30, mengikuti waktu di jam pengguna, dan bisa diubah | Jam dari Geri. Tidak dikunci ke WIB supaya tidak bergeser di zona waktu lain. |
+| Sesi dari hari sebelumnya tidak diingatkan | Keputusan Geri. Aplikasi hanya menyimpan satu sesi, jadi yang diperiksa dzikir yang sedang aktif dan riwayatnya hari ini. |
+| Dzikir bebas tidak diingatkan untuk dilanjutkan | Tidak punya target. |
+| Izin diminta setelah Cara pakai. Jika ditolak, bisa dinyalakan di Pengaturan | Keputusan Geri. |
+| Pengguna 1.2.0 yang memperbarui ditanya sekali | Mereka tidak melewati Cara pakai lagi. |
+| Alarm boleh terlambat, tanpa izin alarm tepat waktu | Pengingat dzikir tidak perlu tepat sampai menit. |
+
+Ini notifikasi biasa. Keputusan tanpa Now Bar dan Ongoing Activity tetap berlaku.
+
 ## Status pemeriksaan isi
 Teks dan target disetujui Geri sendiri, belum oleh ustadz. Terjemahan ditulis Claude dan belum diperiksa penutur asli. Sampaikan ini sebelum aplikasi dibagikan ke umum.

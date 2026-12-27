@@ -138,4 +138,19 @@
     <string name="today_empty">لم تبدأ الذكر\nاليوم بعد</string>
     <string name="weekday_letters">حنثرخجس</string>
     <string name="surface_hint">إجمالي أذكار اليوم</string>
+
+    <!-- Pengingat -->
+    <string name="reminder_channel">تذكير بالذكر</string>
+    <string name="reminder_start">ابدأ الذكر</string>
+    <string name="reminder_continue" tools:ignore="PluralsCandidate">تابع %1$s، %2$d من %3$d</string>
+    <string name="reminder_prompt_title">هل نذكّرك بالذكر؟</string>
+    <string name="reminder_prompt_text">في %1$s و%2$s، إذا لم تبدأ الذكر أو لم تكمله</string>
+    <string name="reminder_turn_on">تفعيل</string>
+    <string name="reminder_later">ليس الآن</string>
+    <string name="settings_reminder">التذكيرات</string>
+    <string name="reminder_me">ذكّرني</string>
+    <string name="reminder_number">التذكير %1$d</string>
+    <string name="reminder_blocked">الإشعارات متوقفة</string>
+    <string name="hour">الساعة</string>
+    <string name="minute">الدقيقة</string>
 </resources>

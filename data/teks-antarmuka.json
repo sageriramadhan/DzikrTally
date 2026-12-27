@@ -1083,6 +1083,99 @@
         "ms": "Jumlah zikir hari ini",
         "ar": "إجمالي أذكار اليوم"
       }
+    ],
+    "Pengingat": [
+      {
+        "kunci": "reminder_channel",
+        "id": "Pengingat dzikir",
+        "en": "Dhikr reminders",
+        "ms": "Peringatan zikir",
+        "ar": "تذكير بالذكر"
+      },
+      {
+        "kunci": "reminder_start",
+        "id": "Mulai dzikir",
+        "en": "Start dhikr",
+        "ms": "Mula berzikir",
+        "ar": "ابدأ الذكر"
+      },
+      {
+        "kunci": "reminder_continue",
+        "id": "Lanjutkan %1$s, %2$d dari %3$d",
+        "en": "Continue %1$s, %2$d of %3$d",
+        "ms": "Sambung %1$s, %2$d dari %3$d",
+        "ar": "تابع %1$s، %2$d من %3$d"
+      },
+      {
+        "kunci": "reminder_prompt_title",
+        "id": "Ingatkan dzikir?",
+        "en": "Want dhikr reminders?",
+        "ms": "Ingatkan zikir?",
+        "ar": "هل نذكّرك بالذكر؟"
+      },
+      {
+        "kunci": "reminder_prompt_text",
+        "id": "Setiap %1$s dan %2$s, jika Anda belum dzikir atau sesi belum tuntas",
+        "en": "At %1$s and %2$s, if you haven’t started or finished your dhikr",
+        "ms": "Setiap %1$s dan %2$s, jika anda belum berzikir atau sesi belum selesai",
+        "ar": "في %1$s و%2$s، إذا لم تبدأ الذكر أو لم تكمله"
+      },
+      {
+        "kunci": "reminder_turn_on",
+        "id": "Nyalakan",
+        "en": "Turn on",
+        "ms": "Hidupkan",
+        "ar": "تفعيل"
+      },
+      {
+        "kunci": "reminder_later",
+        "id": "Nanti saja",
+        "en": "Not now",
+        "ms": "Nanti dahulu",
+        "ar": "ليس الآن"
+      },
+      {
+        "kunci": "settings_reminder",
+        "id": "Pengingat",
+        "en": "Reminders",
+        "ms": "Peringatan",
+        "ar": "التذكيرات"
+      },
+      {
+        "kunci": "reminder_me",
+        "id": "Ingatkan saya",
+        "en": "Remind me",
+        "ms": "Ingatkan saya",
+        "ar": "ذكّرني"
+      },
+      {
+        "kunci": "reminder_number",
+        "id": "Pengingat %1$d",
+        "en": "Reminder %1$d",
+        "ms": "Peringatan %1$d",
+        "ar": "التذكير %1$d"
+      },
+      {
+        "kunci": "reminder_blocked",
+        "id": "Izin notifikasi mati",
+        "en": "Notifications are off",
+        "ms": "Pemberitahuan dimatikan",
+        "ar": "الإشعارات متوقفة"
+      },
+      {
+        "kunci": "hour",
+        "id": "Jam",
+        "en": "Hour",
+        "ms": "Jam",
+        "ar": "الساعة"
+      },
+      {
+        "kunci": "minute",
+        "id": "Menit",
+        "en": "Minute",
+        "ms": "Minit",
+        "ar": "الدقيقة"
+      }
     ]
   }
 }

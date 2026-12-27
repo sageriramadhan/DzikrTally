@@ -18,6 +18,8 @@ import id.my.sageri.dzikrtally.domain.Language
 import id.my.sageri.dzikrtally.domain.SessionFlow
 import id.my.sageri.dzikrtally.domain.Settings
 import id.my.sageri.dzikrtally.glance.updateGlances
+import id.my.sageri.dzikrtally.reminder.remind
+import id.my.sageri.dzikrtally.reminder.scheduleReminder
 import java.time.LocalDate
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
@@ -27,6 +29,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 private val Application.counterDataStore by preferencesDataStore(
@@ -64,6 +68,18 @@ class DzikrTallyApplication : Application() {
         // Contoh getaran, supaya tingkatnya bisa langsung dirasakan.
         if (new.vibration != old.vibration) haptics.play(Buzz.MULTIPLE)
         if (new.pinchVibration != old.pinchVibration) haptics.play(Buzz.PINCH)
+        if (new.reminder != old.reminder || new.reminderTimes != old.reminderTimes) scheduleReminder(new)
+    }
+
+    /** Layar aplikasi sedang tampil. */
+    @Volatile
+    var appVisible = false
+
+    /** [day] null jika hanya perlu memasang ulang alarmnya. */
+    fun onReminder(day: Long?): Job = scope.launch {
+        flow.filterNotNull().first()
+        scheduleReminder(settings.value)
+        if (day != null) remind(day)
     }
 
     /** Kartu dan widget mengambil angka terbaru setelah penghitung ditutup dan saat hari berganti. */

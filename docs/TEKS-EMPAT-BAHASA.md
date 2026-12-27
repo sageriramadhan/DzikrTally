@@ -225,3 +225,21 @@ Terjemahan ditulis Claude dan **belum diperiksa penutur asli**. Kolom Indonesia 
 | 139 | Anda belum dzikir hari ini | No dhikr yet today | Anda belum berzikir hari ini | لم تبدأ الذكر اليوم بعد |
 | 140 | MSSRKJS | SMTWTFS | AISRKJS | حنثرخجس |
 | 141 | Total dzikir hari ini | Total dhikr today | Jumlah zikir hari ini | إجمالي أذكار اليوم |
+
+## Pengingat
+
+| No | Indonesia | Inggris | Melayu | Arab |
+|---|---|---|---|---|
+| 142 | Pengingat dzikir | Dhikr reminders | Peringatan zikir | تذكير بالذكر |
+| 143 | Mulai dzikir | Start dhikr | Mula berzikir | ابدأ الذكر |
+| 144 | Lanjutkan …, … dari … | Continue …, … of … | Sambung …, … dari … | تابع …، … من … |
+| 145 | Ingatkan dzikir? | Want dhikr reminders? | Ingatkan zikir? | هل نذكّرك بالذكر؟ |
+| 146 | Setiap … dan …, jika Anda belum dzikir atau sesi belum tuntas | At … and …, if you haven’t started or finished your dhikr | Setiap … dan …, jika anda belum berzikir atau sesi belum selesai | في … و…، إذا لم تبدأ الذكر أو لم تكمله |
+| 147 | Nyalakan | Turn on | Hidupkan | تفعيل |
+| 148 | Nanti saja | Not now | Nanti dahulu | ليس الآن |
+| 149 | Pengingat | Reminders | Peringatan | التذكيرات |
+| 150 | Ingatkan saya | Remind me | Ingatkan saya | ذكّرني |
+| 151 | Pengingat … | Reminder … | Peringatan … | التذكير … |
+| 152 | Izin notifikasi mati | Notifications are off | Pemberitahuan dimatikan | الإشعارات متوقفة |
+| 153 | Jam | Hour | Jam | الساعة |
+| 154 | Menit | Minute | Minit | الدقيقة |

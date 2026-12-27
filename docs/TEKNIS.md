@@ -43,3 +43,9 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 - Ganti hari: kartu membawa dua isi dalam satu timeline, jadi jam menukarnya sendiri. Widget memakai `AlarmManager.RTC` dengan jendela 10 menit, yang dipasang ulang setiap kali isi diminta.
 - Library widget memakai dua jalur pembaruan. Mode pengembang menyala: jam meminta isi. Mode pengembang mati: aplikasi mengirim isi. Jalur kedua diuji dengan memanggilnya langsung di versi sementara, bukan dengan mematikan mode pengembang.
 - Aturan R8 untuk widget ada di `keepRules/rules.keep`.
+
+## Pengingat
+- Kode ada di `reminder/`, logikanya di `domain/Reminder.kt`. Alarm memakai `AlarmManager.setWindow` dengan jendela 10 menit, tanpa izin alarm tepat waktu. Di jam Geri, alarm 09.25 berbunyi pukul 09.35.
+- Alarm dipasang ulang setelah berbunyi, saat pengaturan berubah, saat aplikasi ditutup, dan setelah jam menyala, diperbarui, atau diubah waktunya. Jangan memasangnya saat proses baru dimulai, karena alarm yang tertunda ikut terganti.
+- Jam menahan popup dan getar selama tidak dipakai di tangan (log: "Not alerting: Device is off-body"). Uji pengingat harus dengan jam terpasang di pergelangan.
+- Menguji dari adb: `ReminderTestReceiver`, hanya di versi debug.

@@ -163,4 +163,19 @@
     <string name="today_empty">Anda belum\nberzikir hari ini</string>
     <string name="weekday_letters">AISRKJS</string>
     <string name="surface_hint">Jumlah zikir hari ini</string>
+
+    <!-- Pengingat -->
+    <string name="reminder_channel">Peringatan zikir</string>
+    <string name="reminder_start">Mula berzikir</string>
+    <string name="reminder_continue" tools:ignore="PluralsCandidate">Sambung %1$s, %2$d dari %3$d</string>
+    <string name="reminder_prompt_title">Ingatkan zikir?</string>
+    <string name="reminder_prompt_text">Setiap %1$s dan %2$s, jika anda belum berzikir atau sesi belum selesai</string>
+    <string name="reminder_turn_on">Hidupkan</string>
+    <string name="reminder_later">Nanti dahulu</string>
+    <string name="settings_reminder">Peringatan</string>
+    <string name="reminder_me">Ingatkan saya</string>
+    <string name="reminder_number">Peringatan %1$d</string>
+    <string name="reminder_blocked">Pemberitahuan dimatikan</string>
+    <string name="hour">Jam</string>
+    <string name="minute">Minit</string>
 </resources>

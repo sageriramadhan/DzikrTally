@@ -1,5 +1,6 @@
 package id.my.sageri.dzikrtally
 
+import android.content.Intent
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.MotionEvent
@@ -18,8 +19,11 @@ import id.my.sageri.dzikrtally.domain.PinchMode
 import id.my.sageri.dzikrtally.domain.PinchSource
 import id.my.sageri.dzikrtally.domain.SessionFlow
 import id.my.sageri.dzikrtally.domain.pinchSource
+import id.my.sageri.dzikrtally.reminder.cancelReminder
 import id.my.sageri.dzikrtally.ui.DzikrTallyApp
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -32,10 +36,14 @@ class MainActivity : ComponentActivity() {
     private val app get() = application as DzikrTallyApplication
     private val flow get() = app.flow
 
+    /** Dibuka dari pengingat, jadi pertanyaan lanjut sesi sudah terjawab. */
+    private val resumeSession = MutableStateFlow(false)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         splash.setKeepOnScreenCondition { flow.value == null }
+        if (savedInstanceState == null) resumeSession.value = intent.getBooleanExtra(EXTRA_RESUME, false)
         lifecycleScope.launch {
             val loaded = flow.filterNotNull().first()
             repeatOnLifecycle(Lifecycle.State.STARTED) { drive(loaded) }
@@ -53,9 +61,23 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_RESUME, false)) resumeSession.value = true
+    }
+
+    override fun onStart() {
+        super.onStart()
+        app.appVisible = true
+        cancelReminder()
+    }
+
     override fun onStop() {
         flow.value?.onStop()
+        app.appVisible = false
         app.refreshGlances()
+        // Alarm hilang jika aplikasi pernah dihentikan paksa.
+        app.onReminder(day = null)
         super.onStop()
     }
 
@@ -82,8 +104,15 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-    private suspend fun drive(flow: SessionFlow) {
+    private suspend fun drive(flow: SessionFlow) = coroutineScope {
         flow.onStart()
+        // Permintaan dari pengingat bisa tiba sebelum atau sesudah sesi dimuat.
+        launch {
+            resumeSession.collect { requested ->
+                if (requested) flow.resume()
+                resumeSession.value = false
+            }
+        }
         // Batas waktu yang dipersingkat di Pengaturan harus membatalkan penantian yang lama.
         val idle = app.settings.map { it.idleSeconds }.distinctUntilChanged()
         combine(flow.state, idle) { state, _ -> state }.collectLatest { state ->
@@ -106,5 +135,9 @@ class MainActivity : ComponentActivity() {
                 if (state.phase == Phase.Dim) app.settings.value.dimLevel.brightness
                 else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
         }
+    }
+
+    companion object {
+        const val EXTRA_RESUME = "resume"
     }
 }

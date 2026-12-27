@@ -37,6 +37,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -93,6 +95,8 @@ fun SettingsScreen(
     language: Language,
     onBack: () -> Unit,
     onGroup: (SettingsGroup) -> Unit,
+    reminder: String,
+    onReminder: () -> Unit,
     onLanguage: () -> Unit,
     onGuide: () -> Unit,
     onAbout: () -> Unit,
@@ -103,15 +107,18 @@ fun SettingsScreen(
             SettingRow(stringResource(group.title), stringResource(group.hint), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec)) { onGroup(group) }
         }
         item {
-            SettingRow(stringResource(R.string.settings_language), language.nativeName, Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onLanguage)
+            SettingRow(stringResource(R.string.settings_reminder), reminder, Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onClick = onReminder)
         }
         item {
-            SettingRow(stringResource(R.string.settings_guide), stringResource(R.string.settings_guide_hint), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onGuide)
+            SettingRow(stringResource(R.string.settings_language), language.nativeName, Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onClick = onLanguage)
+        }
+        item {
+            SettingRow(stringResource(R.string.settings_guide), stringResource(R.string.settings_guide_hint), Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onClick = onGuide)
         }
         item {
             SettingRow(
                 stringResource(R.string.settings_about), "${stringResource(R.string.app_name)} ${appVersion()}",
-                Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onAbout,
+                Modifier.transformedHeight(this, spec), SurfaceTransformation(spec), onClick = onAbout,
             )
         }
     }
@@ -259,28 +266,39 @@ private fun ReadingPreview(arabic: String, modifier: Modifier) {
     }
 }
 
+/** [checked] null berarti baris biasa, bukan saklar. */
 @Composable
-private fun SettingRow(
+internal fun SettingRow(
     label: String,
     value: String,
     modifier: Modifier,
     transformation: SurfaceTransformation,
+    checked: Boolean? = null,
     onClick: () -> Unit,
-) = Button(
-    onClick = onClick,
-    modifier = modifier.fillMaxWidth().heightIn(min = RowMinHeight),
-    transformation = transformation,
-    colors = ButtonDefaults.buttonColors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainer,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-    ),
 ) {
-    Column(Modifier.weight(1f)) {
-        Styled(label, TextStyle(fontSize = 13.5.sp, lineHeight = 16.2.sp, fontWeight = FontWeight.SemiBold))
-        Styled(
-            value, TextStyle(fontSize = 12.sp, lineHeight = 14.4.sp, fontWeight = FontWeight.Medium),
-            color = MaterialTheme.colorScheme.secondary,
-        )
+    val colors = MaterialTheme.colorScheme
+    val content = if (checked == true) colors.onPrimary else colors.onSurface
+    Button(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().heightIn(min = RowMinHeight).semantics {
+            if (checked != null) {
+                role = Role.Switch
+                toggleableState = ToggleableState(checked)
+            }
+        },
+        transformation = transformation,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = if (checked == true) colors.primary else colors.surfaceContainer,
+            contentColor = content,
+        ),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Styled(label, TextStyle(fontSize = 13.5.sp, lineHeight = 16.2.sp, fontWeight = FontWeight.SemiBold), color = content)
+            Styled(
+                value, TextStyle(fontSize = 12.sp, lineHeight = 14.4.sp, fontWeight = FontWeight.Medium),
+                color = if (checked == true) content else colors.secondary,
+            )
+        }
     }
 }
 

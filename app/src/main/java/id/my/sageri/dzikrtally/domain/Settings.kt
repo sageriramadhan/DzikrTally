@@ -54,10 +54,19 @@ data class Settings(
     val pinchSensitivity: PinchSensitivity = PinchSensitivity.MEDIUM,
     /** Denyut setiap pinch terhitung. Terpisah dari [vibration]. */
     val pinchVibration: Vibration = Vibration.MEDIUM,
+    /** Mati sampai pengguna menyetujuinya. */
+    val reminder: Boolean = false,
+    /** Menit sejak 00.00 waktu jam. */
+    val reminderTimes: List<Int> = REMINDER_TIMES,
+    /** Pertanyaan pengingat sudah dijawab dan tidak ditampilkan lagi. */
+    val reminderAsked: Boolean = false,
 ) {
     fun vibrationOf(buzz: Buzz) = if (buzz == Buzz.PINCH) pinchVibration else vibration
 
     companion object {
+        /** 12.30 dan 18.30. */
+        val REMINDER_TIMES = listOf(12 * 60 + 30, 18 * 60 + 30)
+        val MINUTES_OF_DAY = 0 until 24 * 60
         val MULTIPLES = listOf(11, 33, 99, 100)
         val MULTIPLE_RANGE = 1..999
         val IDLE_SECONDS = listOf(30, 60)

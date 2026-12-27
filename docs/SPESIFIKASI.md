@@ -1,4 +1,4 @@
-# Spesifikasi Dzikr Tally 1.2.0
+# Spesifikasi Dzikr Tally 1.2.1
 
 Ukuran di prototipe memakai kanvas 432 x 432 px. Ubah ke dp sesuai kepadatan layar jam, dan uji di jam sungguhan.
 
@@ -63,11 +63,12 @@ Pilihan warna lain: Biru #6CB4FF, Ungu #B79CFF, Emas #F2C14E, Putih #F1F7F4.
 - Memilih dzikir yang sedang aktif melanjutkan hitungan. Memilih yang lain mulai dari 0.
 
 ## 7. Sambutan (hanya saat pertama dibuka)
-Pilih bahasa > Salam > Sekilas pandang > Tur > Penghitung. Bingkai 33 butir terisi 11, 22, lalu 33.
+Pilih bahasa > Salam > Sekilas pandang > Tur > Pertanyaan pengingat > Penghitung. Bingkai 33 butir terisi 11, 22, lalu 33.
 - Bahasa yang disorot mengikuti bahasa jam. Jika belum didukung, Inggris.
 - Tur: empat langkah di layar penghitung, masing-masing dengan satu bagian yang disorot dan satu kalimat. Tur maju setelah gerakannya dilakukan: ketuk untuk menghitung, ketuk setelah membaca -1 dan Reset, geser ke atas saat redup, lalu geser ke atas untuk membuka daftar. Penutupnya menyebut pinch ada di Pengaturan.
 - Hitungan selama tur hanya latihan, tidak masuk ke sesi atau riwayat. "Lewati" selalu tampil. Tur bisa diulang dari Pengaturan > Panduan. Pengguna versi lama tidak dipaksa mengikutinya.
 - Jika pembaca layar menyala, tur diganti layar teks Cara pakai: ketuk untuk menghitung, geser ke atas untuk mengganti bacaan, dan saat redup geser ke atas agar terang. Ketuk nama dzikir tetap membuka daftar. Baris keempat menyebut pinch ada di Pengaturan.
+- Pertanyaan "Ingatkan dzikir?" tampil sekali, juga setelah "Lewati" dan untuk pengguna yang memperbarui dari versi tanpa pengingat. Rinciannya di bagian 11.
 - Sambutan dianggap selesai setelah tombol terakhir ditekan. Pertanyaan lanjut sesi muncul sesudahnya.
 
 ## 8. Riwayat
@@ -91,6 +92,7 @@ Pilih bahasa > Salam > Sekilas pandang > Tur > Penghitung. Bingkai 33 butir teri
 | Tampilan | Warna | Hijau zamrud |
 | Tampilan | Kecerahan redup: Sangat redup (10%), Redup (25%), Sedang (35%), Terang (50%). Memilih salah satunya menampilkan contoh selama 2 detik | Sangat redup |
 | Tampilan | Ukuran Arab, latin, arti: Kecil, Sedang, Besar, Sembunyikan, dengan pratinjau | Sedang |
+| Pengingat | Ingatkan saya: Mati, Nyala. Dua jam pengingat, tampil jika nyala | Mati, 12.30 dan 18.30 |
 | Bahasa | Lihat bagian Bahasa | Pilihan saat sambutan |
 | Panduan | Membuka lagi Sekilas pandang dan Cara pakai | |
 | Tentang aplikasi | Ikon, nama, versi, pembuat, tombol sageri.my.id | |
@@ -129,6 +131,14 @@ Keduanya menampilkan gabungan semua dzikir hari ini, sama dengan "Hari ini" di R
 - Angka panjang mengecil sendiri. Ukuran huruf tidak mengikuti pengaturan huruf jam, karena ruangnya tetap.
 - Bahasa Arab dicerminkan: logo di kanan, dan hari ini di ujung kiri grafik.
 - Isi diperbarui saat penghitung ditutup dan saat hari berganti.
+
+## 11. Pengingat
+- Pada jam pengingat, satu notifikasi muncul jika hari itu belum ada dzikir ("Anda belum dzikir hari ini", tombol Mulai dzikir), atau sesi hari itu belum tuntas ("Lanjutkan Istigfar, 5 dari 100", tombol Lanjutkan yang langsung membuka hitungannya).
+- Tidak ada notifikasi jika sudah dzikir tanpa sisa sesi, atau aplikasi sedang terbuka. Sesi hari sebelumnya dan Dzikir bebas tidak diingatkan untuk dilanjutkan.
+- Notifikasi hilang saat aplikasi dibuka atau hari berganti. Pengingat baru menggantikan yang lama.
+- Jam mengikuti waktu di jam pengguna, ditulis 24 jam. Pemisahnya titik di bahasa Indonesia dan titik dua di bahasa lain. Boleh terlambat sampai 10 menit.
+- Pengubah jam: ketuk angka jam atau menit, lalu tombol − dan + atau bezel. Menit berubah per 5 dan tidak mengubah jamnya.
+- Izin notifikasi ditolak: pengingat mati. Jika sistem tidak menampilkan dialognya lagi, saklar membuka halaman notifikasi di pengaturan jam, dan menunya menulis "Izin notifikasi mati".
 
 ## Bahasa
 - Versi pertama: Indonesia, Inggris, Melayu, Arab. Delapan lainnya (Thai, Tagalog, Vietnam, Mandarin sederhana, Jepang, Korea, Spanyol, Portugis Brasil) menyusul setelah diperiksa, jadi jangan bisa dipilih dulu.

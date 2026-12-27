@@ -37,6 +37,7 @@ private const val SETTINGS = "settings"
 private const val SETTINGS_GROUP = "settings_group"
 private const val SETTING = "setting"
 private const val CUSTOM_MULTIPLE = "custom_multiple"
+private const val REMINDER = "reminder"
 private const val LANGUAGE = "language"
 private const val GUIDE = "guide"
 private const val GUIDE_HOW_TO = "guide_how_to"
@@ -55,8 +56,12 @@ fun DzikrTallyApp(
     Localized(settings.language) {
         DzikrTallyTheme(settings.accent) {
             CompositionLocalProvider(LocalReadingScale provides settings.readingScale()) {
-                if (settings.welcomed) MainContent(flow, settingsState, systemPinch, onSettings)
-                else WelcomeFlow(
+                if (settings.welcomed && settings.reminderAsked) MainContent(flow, settingsState, systemPinch, onSettings)
+                else if (settings.welcomed) {
+                    // Pinch tidak boleh menghitung selama pertanyaan ini tampil.
+                    LaunchedEffect(Unit) { flow.setCounterVisible(false) }
+                    ReminderPromptScreen(settings) { onSettings(settingsState.value.copy(reminder = it, reminderAsked = true)) }
+                } else WelcomeFlow(
                     catalog = flow.session.catalog,
                     language = settings.language,
                     onLanguage = { onSettings(settings.copy(language = it)) },
@@ -196,6 +201,8 @@ private fun MainContent(
             composable(SETTINGS) {
                 SettingsScreen(
                     language = settings.language,
+                    reminder = reminderSummary(settings),
+                    onReminder = { nav.navigate(REMINDER) { launchSingleTop = true } },
                     onLanguage = { nav.navigate(LANGUAGE) { launchSingleTop = true } },
                     onGuide = { nav.navigate(GUIDE) { launchSingleTop = true } },
                     onAbout = { nav.navigate(ABOUT) { launchSingleTop = true } },
@@ -226,6 +233,27 @@ private fun MainContent(
                         if (setting != Setting.DIM_LEVEL) nav.popBackStack()
                     },
                     onCustom = { nav.navigate(CUSTOM_MULTIPLE) { launchSingleTop = true } },
+                )
+            }
+            composable(REMINDER) {
+                ReminderScreen(
+                    settings = settings,
+                    onSettings = onSettings,
+                    onBack = { nav.popBackStack() },
+                    onTime = { nav.navigate("$REMINDER/$it") { launchSingleTop = true } },
+                )
+            }
+            composable("$REMINDER/{index}") { entry ->
+                val index = entry.arguments?.getString("index")?.toIntOrNull()?.takeIf { it in settings.reminderTimes.indices }
+                    ?: return@composable
+                ReminderTimeScreen(
+                    index = index,
+                    settings = settings,
+                    onBack = { nav.popBackStack() },
+                    onSave = { time ->
+                        onSettings(settings.copy(reminderTimes = settings.reminderTimes.mapIndexed { i, old -> if (i == index) time else old }))
+                        nav.popBackStack()
+                    },
                 )
             }
             composable(LANGUAGE) {

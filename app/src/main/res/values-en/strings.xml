@@ -163,4 +163,19 @@
     <string name="today_empty">No dhikr yet\ntoday</string>
     <string name="weekday_letters">SMTWTFS</string>
     <string name="surface_hint">Total dhikr today</string>
+
+    <!-- Pengingat -->
+    <string name="reminder_channel">Dhikr reminders</string>
+    <string name="reminder_start">Start dhikr</string>
+    <string name="reminder_continue" tools:ignore="PluralsCandidate">Continue %1$s, %2$d of %3$d</string>
+    <string name="reminder_prompt_title">Want dhikr reminders?</string>
+    <string name="reminder_prompt_text">At %1$s and %2$s, if you haven’t started or finished your dhikr</string>
+    <string name="reminder_turn_on">Turn on</string>
+    <string name="reminder_later">Not now</string>
+    <string name="settings_reminder">Reminders</string>
+    <string name="reminder_me">Remind me</string>
+    <string name="reminder_number">Reminder %1$d</string>
+    <string name="reminder_blocked">Notifications are off</string>
+    <string name="hour">Hour</string>
+    <string name="minute">Minute</string>
 </resources>

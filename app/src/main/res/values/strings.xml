@@ -139,4 +139,19 @@
     <string name="today_empty">Anda belum\ndzikir hari ini</string>
     <string name="weekday_letters">MSSRKJS</string>
     <string name="surface_hint">Total dzikir hari ini</string>
+
+    <!-- Pengingat -->
+    <string name="reminder_channel">Pengingat dzikir</string>
+    <string name="reminder_start">Mulai dzikir</string>
+    <string name="reminder_continue" tools:ignore="PluralsCandidate">Lanjutkan %1$s, %2$d dari %3$d</string>
+    <string name="reminder_prompt_title">Ingatkan dzikir?</string>
+    <string name="reminder_prompt_text">Setiap %1$s dan %2$s, jika Anda belum dzikir atau sesi belum tuntas</string>
+    <string name="reminder_turn_on">Nyalakan</string>
+    <string name="reminder_later">Nanti saja</string>
+    <string name="settings_reminder">Pengingat</string>
+    <string name="reminder_me">Ingatkan saya</string>
+    <string name="reminder_number">Pengingat %1$d</string>
+    <string name="reminder_blocked">Izin notifikasi mati</string>
+    <string name="hour">Jam</string>
+    <string name="minute">Menit</string>
 </resources>
