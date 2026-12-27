@@ -41,6 +41,7 @@ Fakta di bawah dicek 24 Desember 2026. Periksa lagi dokumentasi resmi sebelum di
 ## Kartu dan widget
 - Kode ada di `glance/`. Kartu memakai `Material3TileService` (stabil), widget memakai `GlanceWearWidget` (alpha). Jangan beri atribut `group`, karena itu membuat widget menggantikan kartu.
 - Ganti hari: kartu membawa dua isi dalam satu timeline, jadi jam menukarnya sendiri. Widget memakai `AlarmManager.RTC` dengan jendela 10 menit, yang dipasang ulang setiap kali isi diminta.
+- Animasi kartu (1.3.1) memakai ekspresi dinamis ProtoLayout dari jam sistem, jadi berjalan tanpa proses aplikasi. Isi kartu dipotong di tiap waktu sholat dan di pukul 00.00 (`domain/CardEntry.kt`) sampai akhir besok. Setelah itu kartu hanya berisi dzikir sampai isinya diminta ulang.
 - Library widget memakai dua jalur pembaruan. Mode pengembang menyala: jam meminta isi. Mode pengembang mati: aplikasi mengirim isi. Jalur kedua diuji dengan memanggilnya langsung di versi sementara, bukan dengan mematikan mode pengembang.
 - Aturan R8 untuk widget ada di `keepRules/rules.keep`.
 

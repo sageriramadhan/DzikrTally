@@ -96,5 +96,14 @@ Disepakati dengan Geri pada 27 Desember 2026. Perinciannya di `RANCANGAN-1.3.0.m
 
 Ini bukan Ongoing Activity atau Now Bar. Keputusan itu tetap berlaku.
 
+## Versi 1.3.1
+
+Disepakati dengan Geri pada 27 Desember 2026.
+
+| Keputusan | Alasan |
+|---|---|
+| Kartu bergantian antara jumlah dzikir dan sholat berikutnya, dengan geser samping tiap 5 detik | Permintaan Geri, dipilih dari tiga animasi di simulasi. |
+| Ikon jadwal sholat diganti Kubah dan menara, di kartu dan di tombol daftar dzikir | Pilihan Geri dari enam ikon. |
+
 ## Status pemeriksaan isi
 Teks dan target disetujui Geri sendiri, belum oleh ustadz. Terjemahan ditulis Claude dan belum diperiksa penutur asli. Sampaikan ini sebelum aplikasi dibagikan ke umum.

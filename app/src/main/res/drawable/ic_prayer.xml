@@ -1,12 +1,13 @@
+<!-- Masjid dengan kubah dan dua menara. Diwarnai saat dipakai di tombol dan kartu. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M12,3v3.5M6,12.5a6,6 0 0,1 12,0M3.5,12.5h17M5.5,12.5v8h13v-8M12,20.5v-3"
-        android:strokeWidth="2.2"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M2.2,8.2L3.6,4.4L5,8.2V20.6H2.2ZM19,8.2L20.4,4.4L21.8,8.2V20.6H19ZM6.4,13C6.4,9.6 9.8,9 12,5.6C14.2,9 17.6,9.6 17.6,13ZM6.4,14.3h11.2v6.3h-3.3v-2a2.3,2.3 0 0,0 -4.6,0v2H6.4Z"
+        android:strokeWidth="0.5"
         android:strokeColor="#FFFFFFFF"
-        android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

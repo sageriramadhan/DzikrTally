@@ -12,7 +12,7 @@ Hitung dzikir dari pergelangan tangan. Tanpa ponsel, akun, atau internet.
 
 ![Wear OS 3+](https://img.shields.io/badge/Wear%20OS-3%2B-0B7A53)
 ![Kotlin 2.5.0](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF)
-![Version 1.3.0-beta](https://img.shields.io/badge/version-1.3.0--beta-1FC98B)
+![Version 1.3.1-beta](https://img.shields.io/badge/version-1.3.1--beta-1FC98B)
 [![License: GPL v3](https://img.shields.io/badge/license-GPL%20v3-6CB4FF)](LICENSE)
 
 <img src="docs/gambar/layar-readme.png" width="640" alt="Three watch screens: counting 12 of 33, the dimmed counter, and target reached">
@@ -37,7 +37,7 @@ Hitung dzikir dari pergelangan tangan. Tanpa ponsel, akun, atau internet.
 
 Unduh APK beta di [_Releases_](https://github.com/sageriramadhan/DzikrTally/releases). Ingat! Ini aplikasi jam, jadi pasang di jam, bukan di ponsel. [Panduan Lengkapnya bisa cek disini](INSTALL.md#bahasa-indonesia) Panduan tersebut menjelaskan caranya lewat Windows, Mac, dan ponsel Android.
 
-Cara memakai aplikasinya ada di [Buku Panduan Pengguna (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.3.0-A5.pdf).
+Cara memakai aplikasinya ada di [Buku Panduan Pengguna (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.3.1-A5.pdf).
 
 Aplikasi ini masih versi beta. Tentunya Aplikasi ini memiliki [keterbatasannya](#keterbatasan-saat-ini), anda dapat melakukan [_Report_](https://github.com/sageriramadhan/DzikrTally/issues) jika menemui Kendala.
 
@@ -49,7 +49,7 @@ Aplikasi ini masih versi beta. Tentunya Aplikasi ini memiliki [keterbatasannya](
 - **Sepuluh dzikir dan penghitung bebas.** Teks Arab, latin, dan arti, dengan target 1 sampai 999 untuk setiap dzikir.
 - **Menghitung dengan pinch.** Tambah hitungan dengan satu atau dua cubitan jari, tanpa menyentuh layar. Denyut lembut di pergelangan menandai setiap hitungan, dan bisa diatur atau dimatikan.
 - **Sesi dan riwayat.** Lanjutkan sesi yang belum tuntas, dan ada Riwayat untuk lihat kembali sampai 14 hari terakhir.
-- **Kartu dan Widget.** Lihat jumlah dzikir hari ini tanpa membuka aplikasi. Kartu (_tile_) satu layar penuh juga menampilkan grafik 7 hari terakhir. [Cara menambahkannya](INSTALL.md#menambahkan-kartu-dan-widget).
+- **Kartu dan Widget.** Lihat jumlah dzikir hari ini tanpa membuka aplikasi. Kartu (_tile_) satu layar penuh bergantian menampilkan jumlah dzikir dan waktu sholat berikutnya tiap 5 detik, dengan grafik 7 hari terakhir. [Cara menambahkannya](INSTALL.md#menambahkan-kartu-dan-widget).
 - **Jadwal sholat tanpa internet.** Waktu sholat untuk 514 kota dan kabupaten di Indonesia, dihitung langsung di jam. Kota ditemukan otomatis, atau Anda pilih sendiri. [Cara mengaturnya](INSTALL.md#mengatur-jadwal-sholat).
 - **Pengingat sholat.** Saat waktu sholat tiba, jam bergetar dan menampilkan satu layar penuh. Tanpa suara adzan, dan mati sampai Anda menyalakannya.
 - **Pengingat dzikir.** Datang 20 menit setelah Dzuhur, Ashar, dan Maghrib, jika Anda belum dzikir sejak waktu itu atau sesinya belum tuntas. Tanpa lokasi atau kota, pengingat memakai pukul 12.30 dan 18.30. [Cara mengaturnya](INSTALL.md#mengatur-pengingat).
@@ -147,7 +147,7 @@ Anda juga memerlukan Android SDK. Android Studio mengatur lokasinya secara otoma
 
 Get the beta APK from the [Releases page](https://github.com/sageriramadhan/DzikrTally/releases). Attention! It is a watch app, so install it on your watch, not on your phone. The [step-by-step install guide](INSTALL.md#english) covers Windows, Mac, and Android phones, in English and Indonesian.
 
-The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.3.0-A5.pdf) explains how to use the app. It is in Indonesian only.
+The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.3.1-A5.pdf) explains how to use the app. It is in Indonesian only.
 
 This is a beta. Please read the [known limitations](#known-limitations) first, and [report any problems](https://github.com/sageriramadhan/DzikrTally/issues).
 
@@ -159,7 +159,7 @@ This is a beta. Please read the [known limitations](#known-limitations) first, a
 - **Ten dzikr plus a free counter.** Arabic text, transliteration, and meaning, with a target from 1 to 999 for each.
 - **Pinch to count.** Add a count with a single or double pinch, without touching the screen. A soft tick on your wrist confirms each one, and you can adjust it or turn it off.
 - **Sessions and history.** Resume an interrupted session, and look back over the last 14 days.
-- **Tile and widget.** See today's total without opening the app. The full-screen tile also charts the last 7 days. [How to add them](INSTALL.md#adding-the-tile-and-widget).
+- **Tile and widget.** See today's total without opening the app. The full-screen tile alternates between your count and the next prayer time every 5 seconds, and charts the last 7 days. [How to add them](INSTALL.md#adding-the-tile-and-widget).
 - **Prayer times without internet.** Times for 514 cities and regencies in Indonesia, calculated on the watch. It finds your city, or you can choose one. [How to set it up](INSTALL.md#setting-up-prayer-times).
 - **Prayer reminders.** At each prayer time, the watch vibrates and shows a full-screen reminder. There is no adhan sound, and reminders stay off until you turn them on.
 - **Dzikr reminders.** They arrive 20 minutes after Dhuhr, Asr, and Maghrib if you haven't counted any dzikr since then, or if your session is unfinished. Without a location or city, they use 12:30 and 18:30. [How to set them up](INSTALL.md#setting-up-reminders).

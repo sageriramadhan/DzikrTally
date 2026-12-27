@@ -154,3 +154,10 @@ Rancangan dan pembagian tahapnya ada di `RANCANGAN-1.3.0.md`. Berhenti setelah t
   - Gambar layar baru di panduan diambil dari emulator ponsel berukuran 432 x 432 memakai manifes sementara, dengan kota contoh Jakarta Pusat. Jam sedang tidak tersambung.
   - APK bertanda tangan Geri memakai sertifikat yang sama dengan 1.2.1, tanpa alat uji dan izin internet. Dipasang di jam sebagai pembaruan dari 1.2.1: terbuka tanpa crash, sesi tersimpan muncul, izin layar penuh langsung aktif, dan alarm dzikir 12.30 dipasang ulang. Riwayat, pengaturan, jadwal, dan pengingat sholat di versi rilis belum diperiksa Geri.
   - Belum dilakukan: pencocokan jadwal dengan sumber resmi Kemenag, dan tinjauan ustadz atau ahli falak.
+
+# Versi 1.3.1
+
+- 27 Desember 2026: versi 1.3.1-beta (kode 6). Kartu bergantian antara jumlah dzikir dan sholat berikutnya, dan ikon jadwal sholat baru. 173 unit test, lint, dan build rilis R8 lolos.
+  - Dilihat di Galaxy Watch7 lewat Dzikr Uji dengan kota contoh Jakarta Selatan: animasi berganti tiap 5 detik, hitung mundur berjalan, dan keempat bahasa tampil benar. Dzikr Uji lalu dihapus.
+  - Belum diuji: pergantian ke sholat berikutnya pada waktu sebenarnya dan pengaruh ke baterai.
+  - APK bertanda tangan Geri dipasang di jam sebagai pembaruan dari 1.3.0. Animasinya berjalan di versi rilis, dan hitungan, grafik, serta izinnya tetap ada.
