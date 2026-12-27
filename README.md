@@ -37,7 +37,7 @@ Hitung dzikir dari pergelangan tangan. Tanpa ponsel, akun, atau internet.
 
 Unduh APK beta di [_Releases_](https://github.com/sageriramadhan/DzikrTally/releases). Ingat! Ini aplikasi jam, jadi pasang di jam, bukan di ponsel. [Panduan Lengkapnya bisa cek disini](INSTALL.md#bahasa-indonesia) Panduan tersebut menjelaskan caranya lewat Windows, Mac, dan ponsel Android.
 
-Cara memakai aplikasinya ada di [Buku Panduan Pengguna (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf).
+Cara memakai aplikasinya ada di [Buku Panduan Pengguna (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.2.1-A5.pdf).
 
 Aplikasi ini masih versi beta. Tentunya Aplikasi ini memiliki [keterbatasannya](#keterbatasan-saat-ini), anda dapat melakukan [_Report_](https://github.com/sageriramadhan/DzikrTally/issues) jika menemui Kendala.
 
@@ -135,7 +135,7 @@ Anda juga memerlukan Android SDK. Android Studio mengatur lokasinya secara otoma
 
 Get the beta APK from the [Releases page](https://github.com/sageriramadhan/DzikrTally/releases). Attention! It is a watch app, so install it on your watch, not on your phone. The [step-by-step install guide](INSTALL.md#english) covers Windows, Mac, and Android phones, in English and Indonesian.
 
-The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf) explains how to use the app. It is in Indonesian only.
+The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.2.1-A5.pdf) explains how to use the app. It is in Indonesian only.
 
 This is a beta. Please read the [known limitations](#known-limitations) first, and [report any problems](https://github.com/sageriramadhan/DzikrTally/issues).
 

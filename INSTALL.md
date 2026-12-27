@@ -160,11 +160,13 @@ Salah satu pilihannya adalah [GeminiMan WearOS Manager](https://play.google.com/
 2. Demi keamanan, matikan **Debug nirkabel** dan **Debug ADB** di **Opsi pengembang**. Dzikr Tally tetap berjalan normal.
 3. Berkas `.apk` dan folder platform-tools boleh dihapus.
 
-Cara memakai aplikasinya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf).
+Cara memakai aplikasinya ada di [buku panduan (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.2.1-A5.pdf).
 
 #### Menambahkan kartu dan widget
 
 Keduanya menampilkan jumlah dzikir hari ini. Ketuk salah satunya untuk membuka penghitung.
+
+![Simulasi menambahkan kartu dan widget Dzikr Tally](docs/gambar/pasang/5-kartu-widget-id.gif)
 
 1. Di muka jam, geser ke kiri sampai halaman terakhir, lalu ketuk **+** (**Tambahkan tile**).
 2. Gulir ke **Dzikr Tally**, lalu ketuk.
@@ -175,6 +177,14 @@ Widget kecil hanya ada di Wear OS 7 atau lebih baru. Nama menunya mengikuti Gala
 #### Mengatur pengingat
 
 Dzikr Tally bisa mengingatkan jika Anda belum dzikir hari itu, atau sesi hari itu belum tuntas. Jam bawaannya 12.30 dan 18.30.
+
+**Menyalakan dan memberi izin**
+
+![Simulasi menyalakan pengingat dan mengizinkan notifikasi](docs/gambar/pasang/6-izin-pengingat-id.gif)
+
+**Mengubah jamnya**
+
+![Simulasi mengubah jam pengingat](docs/gambar/pasang/7-ubah-pengingat-id.gif)
 
 1. Setelah tur, pilih **Nyalakan**, lalu **Izinkan**. Jika memperbarui dari versi lama, pertanyaannya muncul sekali saat aplikasi dibuka.
 2. Untuk mengubah jamnya, buka daftar dzikir, ketuk ikon pengaturan, lalu pilih **Pengingat**.
@@ -366,11 +376,13 @@ One option is [GeminiMan WearOS Manager](https://play.google.com/store/apps/deta
 2. For safety, turn off **Wireless debugging** and **ADB debugging** in **Developer options**. Dzikr Tally keeps working normally.
 3. You can delete the `.apk` file and the platform-tools folder.
 
-The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.1.0-A5.pdf) explains how to use the app. It is in Indonesian only.
+The [user guide (PDF)](buku-panduan/Panduan-Dzikr-Tally-1.2.1-A5.pdf) explains how to use the app. It is in Indonesian only.
 
 #### Adding the tile and widget
 
 Both show how many dhikr you have counted today. Tap either one to open the counter.
+
+![Simulation of adding the Dzikr Tally tile and widget](docs/gambar/pasang/5-kartu-widget-en.gif)
 
 1. On the watch face, swipe left to the last page, then tap **+** to add a tile.
 2. Scroll to **Dzikr Tally** and tap it.
@@ -381,6 +393,14 @@ The small widget needs Wear OS 7 or later. The steps follow the Galaxy Watch7 an
 #### Setting up reminders
 
 Dzikr Tally can remind you if you haven't counted any dzikr that day, or if that day's session is unfinished. The default times are 12:30 and 18:30.
+
+**Turn on and allow**
+
+![Simulation of turning on reminders and allowing notifications](docs/gambar/pasang/6-izin-pengingat-en.gif)
+
+**Change the times**
+
+![Simulation of changing a reminder time](docs/gambar/pasang/7-ubah-pengingat-en.gif)
 
 1. After the tour, choose **Turn on**, then allow notifications. If you are updating from an older version, the app asks once when you open it.
 2. To change the times, open the dzikr list, tap the settings icon, then choose **Reminders**.
